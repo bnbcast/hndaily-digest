@@ -1,0 +1,6 @@
+{
+  "name": "Hao Grid — 24/7 Intelligence Network Architect",
+  "description": "Interactive blueprint, architecture planner, and live operations console for building a decentralized 24/7 Hao Sect-style intelligence and OSINT information system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

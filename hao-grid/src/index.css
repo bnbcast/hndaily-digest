@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+/*
+ * Hao Grid — Apple HIG design system (macOS + iOS), Dec 2026 rebuild.
+ * Tokens follow Apple system colors: label/secondary/tertiary/quaternary,
+ * systemGroupedBackground, separator, fills, systemBlue/Green/Red/Orange.
+ * Light is the base; dark follows prefers-color-scheme (HIG: support both,
+ * never just invert). See https://developer.apple.com/design/human-interface-guidelines/color
+ */
+@theme inline {
+  --color-app: var(--app);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface2);
+  --color-inset: var(--inset);
+  --color-input: var(--input);
+  --color-label: var(--label);
+  --color-secondary: var(--secondary);
+  --color-tertiary: var(--tertiary);
+  --color-quaternary: var(--quaternary);
+  --color-separator: var(--separator);
+  --color-fill: var(--fill);
+  --color-fill2: var(--fill2);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-sysgreen: var(--sysgreen);
+  --color-sysorange: var(--sysorange);
+  --color-sysred: var(--sysred);
+  --color-sysyellow: var(--sysyellow);
+  --color-sidebar: var(--sidebar);
+  --color-toolbar: var(--toolbar);
+  --color-selected: var(--selected);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* iOS/macOS light system colors */
+  --app: #f2f2f7; /* systemGroupedBackground */
+  --surface: #ffffff; /* secondarySystemGroupedBackground / controlBackground */
+  --surface2: #e5e5ea; /* tertiarySystemGroupedBackground */
+  --inset: #f2f2f7;
+  --input: #ffffff;
+  --label: #000000;
+  --secondary: rgba(60, 60, 67, 0.6);
+  --tertiary: rgba(60, 60, 67, 0.3);
+  --quaternary: rgba(60, 60, 67, 0.18);
+  --separator: rgba(60, 60, 67, 0.29);
+  --fill: rgba(120, 120, 128, 0.12); /* tertiarySystemFill */
+  --fill2: rgba(120, 120, 128, 0.08); /* quaternarySystemFill */
+  --accent: #0088ff; /* systemBlue (unified palette, Jun 2025 HIG) */
+  --accent-hover: #0070d6;
+  --sysgreen: #34c759;
+  --sysorange: #ff8d28;
+  --sysred: #ff383c;
+  --sysyellow: #ffcc00;
+  --sidebar: rgba(238, 238, 242, 0.72); /* sidebar material over wallpaper */
+  --toolbar: rgba(246, 246, 248, 0.78); /* toolbar material */
+  --selected: rgba(0, 0, 0, 0.08); /* source-list selection */
+  --wallpaper:
+    radial-gradient(1100px 700px at 12% -10%, rgba(0, 150, 255, 0.32), transparent 60%),
+    radial-gradient(900px 640px at 88% 0%, rgba(191, 90, 242, 0.28), transparent 55%),
+    radial-gradient(1000px 800px at 55% 110%, rgba(255, 159, 10, 0.2), transparent 60%),
+    linear-gradient(160deg, #dfeaff 0%, #eef1f8 45%, #f6eef6 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* iOS/macOS dark system colors */
+    --app: #000000;
+    --surface: #1c1c1e; /* secondarySystemBackground (dark) */
+    --surface2: #2c2c2e; /* tertiarySystemBackground (dark) */
+    --inset: #101012;
+    --input: #1c1c1e;
+    --label: #ffffff;
+    --secondary: rgba(235, 235, 245, 0.6);
+    --tertiary: rgba(235, 235, 245, 0.3);
+    --quaternary: rgba(235, 235, 245, 0.16);
+    --separator: rgba(235, 235, 245, 0.15);
+    --fill: rgba(120, 120, 128, 0.24);
+    --fill2: rgba(120, 120, 128, 0.16);
+    --accent: #0091ff;
+    --accent-hover: #4da3ff;
+    --sysgreen: #30d158;
+    --sysorange: #ff9230;
+    --sysred: #ff4245;
+    --sysyellow: #ffd600;
+    --sidebar: rgba(30, 30, 34, 0.62);
+    --toolbar: rgba(28, 28, 30, 0.72);
+    --selected: rgba(255, 255, 255, 0.13);
+    --wallpaper:
+      radial-gradient(1100px 700px at 12% -10%, rgba(10, 132, 255, 0.34), transparent 60%),
+      radial-gradient(900px 640px at 88% 0%, rgba(191, 90, 242, 0.26), transparent 55%),
+      radial-gradient(1000px 800px at 55% 110%, rgba(255, 159, 10, 0.16), transparent 60%),
+      linear-gradient(160deg, #0b1220 0%, #11131c 45%, #171019 100%);
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    /* SF Pro optical sizing + Dynamic Type-friendly rem scale */
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--wallpaper);
+    background-attachment: fixed;
+    color: var(--label);
+    font-size: 13px; /* macOS Body 13/16 (HIG Typography) */
+    letter-spacing: -0.01em;
+  }
+
+  /* Contain wide content (tables, matrices, mono snippets) inside their
+     * own scroll areas instead of blowing out the page width. `clip` (not
+     * `hidden`) keeps position:sticky working. */
+  body {
+    overflow-x: clip;
+  }
+  pre {
+    overflow-x: auto;
+  }
+  input,
+  select,
+  textarea {
+    min-width: 0;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 28%, transparent);
+  }
+
+  /* macOS focus ring: 3px systemBlue halo (HIG Focus) */
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent), 0 0 0 1px var(--accent);
+  }
+
+  /* Quiet overlay-style scrollbars (macOS-like, appear-on-scroll metaphor) */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--tertiary);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary);
+    background-clip: padding-box;
+  }
+
+  /* iOS: 44pt minimum touch targets on coarse pointers (HIG Accessibility) */
+  @media (pointer: coarse) {
+    button,
+    a,
+    input,
+    select,
+    textarea,
+    [role="tab"] {
+      min-height: 44px;
+    }
+    input,
+    select,
+    textarea {
+      font-size: 16px; /* prevents iOS Safari focus-zoom */
+    }
+  }
+}
+
+@layer components {
+  /* Vibrancy materials: translucent + blur + saturation boost (HIG Materials) */
+  .material-sidebar {
+    background: var(--sidebar);
+    backdrop-filter: blur(30px) saturate(1.8);
+    -webkit-backdrop-filter: blur(30px) saturate(1.8);
+  }
+  .material-toolbar {
+    background: var(--toolbar);
+    backdrop-filter: blur(20px) saturate(1.8);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  }
+  .material-sheet {
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(28px) saturate(1.8);
+    -webkit-backdrop-filter: blur(28px) saturate(1.8);
+  }
+  .material-tabbar {
+    background: var(--toolbar);
+    backdrop-filter: blur(20px) saturate(1.8) brightness(1.04);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8) brightness(1.04);
+  }
+
+  /* Sheet + notification entrances (HIG Motion: ~0.35s ease-out) */
+  .animate-sheet-in {
+    animation: sheet-in 0.35s cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+  .animate-banner-in {
+    animation: banner-in 0.35s cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+  .animate-fade-in {
+    animation: fade-in 0.25s ease-out both;
+  }
+}
+
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes banner-in {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

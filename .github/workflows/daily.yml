@@ -16,10 +16,18 @@ jobs:
         with:
           python-version: '3.12'
       - run: python bot.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Hao Grid daily update (HN/USGS/Bluesky -> daily.json)
+        run: |
+          node hao-grid/scripts/daily-update.mjs
+          mkdir -p public
+          cp hao-grid/public/daily.json public/daily.json
       - name: Commit
         run: |
           git config user.name "bnbcast"
           git config user.email "127808721+bnbcast@users.noreply.github.com"
-          git add digest
+          git add digest public hao-grid/public
           git diff --cached --quiet || git commit -F msg.txt
           git push

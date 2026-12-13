@@ -1,0 +1,26 @@
+# Hao Grid — Cloudflare Worker (free tier). Copy to wrangler.toml, fill database_id.
+# Verify quotas before scaling: https://developers.cloudflare.com/workers/platform/limits/
+# Free: 100k req/day, 10 ms CPU/invocation, 50 subrequests/invocation, 5 cron triggers.
+
+name = "hao-grid-poller"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+# Poll every minute (1,440 req/day = 1.4% of free quota). Per-feed cadence
+# (pollMinutes) is applied inside the Worker with a deterministic per-feed
+# stagger, so 60-min feeds fetch 1×/hour without a trigger per feed and
+# without the minute-0 thundering herd a */5 schedule + run cap creates.
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hao-grid"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+# table: see schema.sql (npx wrangler d1 execute hao-grid --file=cloudflare/schema.sql)
+
+# Secrets (wrangler secret put …) — NEVER commit values:
+#   INGEST_TOKEN          same contract as local INGEST_WEBHOOK_TOKEN
+#   HEALTHCHECKS_PING_URL optional dead-man ping after each successful cycle
+#   DISCORD_WEBHOOK_URL   optional outbound alert dispatch
+#   TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID  optional

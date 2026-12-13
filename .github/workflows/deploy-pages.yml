@@ -37,7 +37,19 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Build
+        run: |
+          set +e
+          npm run build 2>&1 | tee build-output.txt
+          code=${PIPESTATUS[0]}
+          {
+            echo "## Build log"
+            echo '```'
+            cat build-output.txt
+            echo '```'
+            echo "exit_code=$code"
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $code
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

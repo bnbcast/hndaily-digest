@@ -5,14 +5,13 @@ on:
     branches:
       - main
     paths:
-      - App.jsx
+      - 'src/**'
       - favicon.svg
-      - index.css
       - index.html
-      - main.jsx
       - package.json
       - package-lock.json
-      - vite.config.js
+      - vite.config.ts
+      - public/daily.json
       - .github/workflows/deploy-pages.yml
   workflow_dispatch:
 

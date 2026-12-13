@@ -1,6 +1,7 @@
 export type ViewId =
   | 'feed'
   | 'signals'
+  | 'digest'
   | 'planner';
 
 export type ReliabilityGrade = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';

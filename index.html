@@ -1,17 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1a1a2e">
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="alternate icon" href="./favicon.svg">
-  <link rel="apple-touch-icon" href="./favicon.svg">
-  <title>The Daily Digest — Tech Newspaper</title>
-  <meta name="description" content="A browser-based newspaper consuming the daily Hacker News digest plus niche tech sources, rendered in a classic multi-column newspaper layout with print-ready CSS.">
-</head>
-<body>
-  <div id="root"></div>
-  <script type="module" src="./main.jsx"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Hao Grid — Daily Digest &amp; 24/7 Intelligence Network</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta
+      name="description"
+      content="Interactive blueprint, architecture planner, and live operations console for building a decentralized 24/7 Hao Sect-style intelligence and OSINT information system."
+    />
+    <meta property="og:title" content="Hao Grid — Daily Digest &amp; 24/7 Intelligence Network" />
+    <meta
+      property="og:description"
+      content="Interactive blueprint, architecture planner, and live operations console for building a decentralized 24/7 Hao Sect-style intelligence and OSINT information system."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Apple HIG web shell: native SF font stack (no webfont downloads),
+         light/dark via prefers-color-scheme, iOS safe-area + standalone feel. -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0088ff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0091ff" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

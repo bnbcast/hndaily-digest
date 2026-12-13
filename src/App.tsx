@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronRight,
   Layers,
+  Newspaper,
   PanelLeft,
   Plus,
   Rss,
@@ -11,6 +12,7 @@ import {
 } from 'lucide-react';
 import { CommandPalette } from './components/CommandPalette';
 import { FeedView } from './components/FeedView';
+import { DigestView } from './components/DigestView';
 import { LogSignalModal } from './components/LogSignalModal';
 import { useSheet } from './components/ui/useSheet';
 import { SignalDeskView } from './components/SignalDeskView';
@@ -52,6 +54,13 @@ const NAV_ITEMS: {
     icon: Radio,
   },
   {
+    id: 'digest',
+    label: 'Daily Digest',
+    tabLabel: 'Digest',
+    section: '24/7 Operations',
+    icon: Newspaper,
+  },
+  {
     id: 'planner',
     label: 'Alert Dispatch & Stack',
     tabLabel: 'Alerts',
@@ -59,6 +68,120 @@ const NAV_ITEMS: {
     icon: SlidersHorizontal,
   },
 ];
+
+interface DailyJsonSignal {
+  id: string;
+  title: string;
+  url?: string;
+  summary?: string;
+  source?: string;
+  category?: string;
+  points?: number;
+  publishedAt?: string;
+}
+
+interface DailyJson {
+  generatedAt?: string;
+  count?: number;
+  signals?: DailyJsonSignal[];
+}
+
+async function sha256Hex(text: string): Promise<string> {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+const STATIC_CATEGORIES = new Set(['Deal', 'Job', 'Security', 'AI', 'Industry', 'Money', 'Education']);
+
+/**
+ * GitHub Pages (static) mode: when no live server is reachable, synthesize
+ * a workspace snapshot from public/daily.json (refreshed daily by cron).
+ */
+async function buildStaticSnapshot(data: DailyJson): Promise<WorkspaceSnapshot> {
+  const nodeBySource = new Map<string, IntelligenceNode>();
+  const nodeFor = (sourceName: string, publishedAt: string): IntelligenceNode => {
+    const key = sourceName.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 48) || 'source';
+    const existing = nodeBySource.get(key);
+    if (existing) return existing;
+    const node: IntelligenceNode = {
+      id: `node-static-${key}`,
+      codename: sourceName.slice(0, 64),
+      kind: 'Open Registry',
+      region: 'Always-On Bot',
+      channel: 'Daily static snapshot (daily.json)',
+      defaultCategory: 'Industry',
+      reliability: 'B',
+      verifiedCount: 0,
+      falseCount: 0,
+      status: 'Active',
+      health: 'Manual',
+      shiftStartUtc: 0,
+      shiftEndUtc: 24,
+      specialty: 'Static daily.json source (Pages mode)',
+      lastReportIso: publishedAt,
+      itemsIngested: 0,
+      pollMinutes: 1440,
+    };
+    nodeBySource.set(key, node);
+    return node;
+  };
+
+  const rawSignals = [...(data.signals ?? [])].sort(
+    (a, b) => new Date(b.publishedAt ?? 0).getTime() - new Date(a.publishedAt ?? 0).getTime()
+  );
+  const signals: SignalItem[] = await Promise.all(
+    rawSignals.map(async (s, i) => {
+      const node = nodeFor(s.source ?? 'Daily source', s.publishedAt ?? data.generatedAt ?? new Date().toISOString());
+      node.itemsIngested += 1;
+      const category = STATIC_CATEGORIES.has(s.category ?? '')
+        ? (s.category as SignalItem['category'])
+        : 'Industry';
+      const points = typeof s.points === 'number' ? s.points : 0;
+      return {
+        id: `SIG-${i + 1}`,
+        contentHash: await sha256Hex(`${s.url ?? ''}|${s.id}|${s.title}`),
+        title: s.title,
+        summary: s.summary ?? s.title,
+        rawEvidence: `Static daily snapshot \u00b7 ${s.source ?? 'daily'} \u00b7 ${s.url ?? ''}`,
+        sourceUrl: s.url,
+        category,
+        priority: points >= 150 ? 'High' : 'Routine',
+        status: points >= 300 ? 'Corroborating' : 'Unverified',
+        sourceNodeId: node.id,
+        corroboratingNodeIds: [],
+        reliability: 'B',
+        credibility: 3,
+        linkedDossierId: null,
+        region: 'Global',
+        createdAtIso: s.publishedAt ?? data.generatedAt ?? new Date().toISOString(),
+      } satisfies SignalItem;
+    })
+  );
+
+  return {
+    completedStepIds: [],
+    nodes: Array.from(nodeBySource.values()),
+    signals,
+    dossiers: [],
+    alertChannels: [],
+    dispatchLogs: [],
+    watchKeywords: ['student discount', 'free credits', 'bug bounty', 'scholarship', 'hiring bonus'],
+    scaleTier: 'solo',
+    domainFocus: 'market',
+    digestHourLocal: 7,
+    poller: {
+      running: false,
+      intervalSeconds: 300,
+      lastCycleIso: data.generatedAt ?? null,
+      nextCycleIso: null,
+      totalCycles: 0,
+      isPollingNow: false,
+    },
+    ingestEndpointInfo: { tokenConfiguredViaEnv: false, activeToken: '', ingestPath: '/api/ingest' },
+  };
+}
 
 async function apiJson<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
@@ -78,6 +201,7 @@ async function apiJson<T>(url: string, init?: RequestInit): Promise<T> {
 export default function App() {
   const [snapshot, setSnapshot] = useState<WorkspaceSnapshot | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [staticMode, setStaticMode] = useState(false);
   const [activeView, setActiveView] = useState<ViewId>('feed');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [logModalOpen, setLogModalOpen] = useState(false);
@@ -102,38 +226,55 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
+    let source: EventSource | null = null;
+
+    const openEvents = () => {
+      source = new EventSource('/api/events');
+      source.addEventListener('state', (event) => {
+        try {
+          const parsed = JSON.parse((event as MessageEvent).data) as WorkspaceSnapshot;
+          if (active) {
+            setSnapshot(parsed);
+            setLoadError(null);
+          }
+        } catch {
+          // Ignore malformed SSE frame
+        }
+      });
+    };
 
     apiJson<WorkspaceSnapshot>('/api/state')
       .then((data) => {
         if (active) {
           setSnapshot(data);
           setLoadError(null);
+          openEvents();
         }
       })
-      .catch((err) => {
-        if (active) {
-          setLoadError(
-            err instanceof Error ? err.message : 'Failed to connect to live server.'
-          );
+      .catch(async (err) => {
+        // Static fallback (GitHub Pages): synthesize snapshot from daily.json
+        try {
+          const res = await fetch(`${import.meta.env.BASE_URL}daily.json`);
+          if (!res.ok) throw new Error(`daily.json HTTP ${res.status}`);
+          const data = (await res.json()) as DailyJson;
+          const snapshot = await buildStaticSnapshot(data);
+          if (active) {
+            setSnapshot(snapshot);
+            setStaticMode(true);
+            setLoadError(null);
+          }
+        } catch {
+          if (active) {
+            setLoadError(
+              err instanceof Error ? err.message : 'Failed to connect to live server.'
+            );
+          }
         }
       });
 
-    const source = new EventSource('/api/events');
-    source.addEventListener('state', (event) => {
-      try {
-        const parsed = JSON.parse((event as MessageEvent).data) as WorkspaceSnapshot;
-        if (active) {
-          setSnapshot(parsed);
-          setLoadError(null);
-        }
-      } catch {
-        // Ignore malformed SSE frame
-      }
-    });
-
     return () => {
       active = false;
-      source.close();
+      source?.close();
     };
   }, []);
 
@@ -629,6 +770,7 @@ export default function App() {
     const GOTO: Record<string, ViewId> = {
       f: 'feed',
       s: 'signals',
+      d: 'digest',
       a: 'planner',
     };
     const onKey = (e: KeyboardEvent) => {
@@ -849,6 +991,19 @@ export default function App() {
             </div>
           ) : (
             <>
+              {staticMode && (
+                <p
+                  role="status"
+                  className="mb-4 rounded-full border border-separator bg-surface px-3.5 py-2 text-[12px] font-medium text-secondary"
+                >
+                  Static mode — live server unreachable; showing the daily snapshot
+                  {snapshot.poller.lastCycleIso
+                    ? ` generated ${new Date(snapshot.poller.lastCycleIso).toLocaleString()}`
+                    : ''}
+                  . Run the local server for live polling.
+                </p>
+              )}
+
               {activeView === 'feed' && (
                 <FeedView
                   signals={snapshot.signals}
@@ -879,6 +1034,8 @@ export default function App() {
                   onConsumeNewSignals={() => setNewSignalCount(0)}
                 />
               )}
+
+              {activeView === 'digest' && <DigestView />}
 
               {activeView === 'planner' && (
                 <StackPlannerView
@@ -919,7 +1076,7 @@ export default function App() {
         aria-label="Primary"
         className="material-tabbar fixed inset-x-0 bottom-0 z-40 border-t border-separator pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
-        <div className="grid grid-cols-3">
+        <div className="grid grid-cols-4">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeView === item.id;
@@ -996,7 +1153,7 @@ export default function App() {
                 ['/', 'Focus signal search'],
                 ['1–6', 'Time range: All, 24h, 7d, 30d, 90d, 1y'],
                 ['u', 'Unread only'],
-                ['g then f / s / a', 'Go to Feed / Signals / Alerts'],
+                ['g then f / s / d / a', 'Go to Feed / Signals / Digest / Alerts'],
                 ['Esc', 'Close sheet or palette'],
               ].map(([key, desc]) => (
                 <div key={key} className="flex items-center justify-between gap-4">

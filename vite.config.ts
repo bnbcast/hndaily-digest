@@ -6,6 +6,9 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // Relative base so the same build works on GitHub Pages project sites
+    // (https://<user>.github.io/hndaily-digest/) and locally.
+    base: './',
     plugins: [
       react(),
       tailwindcss(),

@@ -25,24 +25,17 @@ file under `digest/YYYY/MM/`. The `daily.yml` workflow runs each day at 03:00
 UTC and commits any new digest.
 
 
-## Hao Grid (merged app)
 
-The full Hao Grid intelligence console now lives in [`hao-grid/`](hao-grid/):
-live signal desk, X-style feed with freshness labeling, sensors/webhooks,
-dossier vault, and alert dispatch — plus a free Cloudflare Worker poller
-variant in `hao-grid/cloudflare/`.
+## Hao Grid + Daily Digest (merged single-page app)
 
-Run it locally:
+This repository now ships ONE Pages site: the Hao Grid app at the root
+index page, with the newspaper preserved inside it as the **Daily Digest**
+view (sidebar: *Daily Digest* — same `digest/YYYY/MM/*.md` files, same
+GitHub-API fetching). The digest bot is unchanged: `bot.py` runs daily at
+03:00 UTC via `daily.yml`, and that same workflow now also refreshes
+`public/daily.json` (Hacker News + USGS + Bluesky signals, no API keys).
 
-```
-cd hao-grid
-npm install
-npm run dev        # http://127.0.0.1:3000
-```
-
-The daily workflow above also runs `hao-grid/scripts/daily-update.mjs`,
-which refreshes `public/daily.json` (Hacker News + USGS + Bluesky,
-no API keys) and commits it along with the HN digest. See
-`hao-grid/FREE-STREAMING.md` for the $0 architecture (including the
-RSSHub bridge for X/Instagram/Threads/Facebook) and
-`hao-grid/FREE-ROADMAP.md` for what is planned next.
+On GitHub Pages the app runs in static mode from `public/daily.json`;
+locally, `npm run dev` serves the full live server (signal desk, sensors,
+alerts, RSSHub social bridge). See `FREE-STREAMING.md` for the free
+architecture and `FREE-ROADMAP.md` for what is planned next.

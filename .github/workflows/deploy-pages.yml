@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -50,15 +50,6 @@ jobs:
             echo "exit_code=$code"
           } >> "$GITHUB_STEP_SUMMARY"
           exit $code
-      - name: Publish build log on failure (debug)
-        if: failure()
-        run: |
-          cp build-output.txt build-log.txt
-          git config user.name "Hao Grid"
-          git config user.email "hao-grid@localhost"
-          git add build-log.txt
-          git commit -m "ci: build log [skip ci]" || true
-          git push
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

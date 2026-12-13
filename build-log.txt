@@ -1,0 +1,36 @@
+
+> hndaily-digest@0.0.0 build
+> vite build
+
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:25:40). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+[36mvite v8.4.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 16 modules transformed.
+[31m✗[39m Build failed in 119ms
+[31merror during build:
+[31mBuild failed with 1 error:
+
+[UNRESOLVED_IMPORT] Could not resolve './data/haoBlueprintData' in src/App.tsx
+    ╭─[ src/App.tsx:10:40 ]
+    │
+ 10 │ import { buildBlueprintMarkdown } from "./data/haoBlueprintData";
+    │                                        ────────────┬────────────  
+    │                                                    ╰────────────── Module not found.
+    │ 
+    │ Help: 'src/App.tsx' is imported by the following path:
+    │         - src/App.tsx
+    │         - src/main.tsx
+    │         - index.html
+────╯
+[31m
+    at aggregateBindingErrorsIntoJsError (file:///home/runner/work/hndaily-digest/hndaily-digest/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:110:18)
+    at unwrapBindingResult (file:///home/runner/work/hndaily-digest/hndaily-digest/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:78:128)
+    at #build (file:///home/runner/work/hndaily-digest/hndaily-digest/node_modules/rolldown/dist/shared/rolldown-CiTwiklC.mjs:121:26)
+    at async buildEnvironment (file:///home/runner/work/hndaily-digest/hndaily-digest/node_modules/vite/dist/node/chunks/node.js:35240:66)
+    at async Object.build (file:///home/runner/work/hndaily-digest/hndaily-digest/node_modules/vite/dist/node/chunks/node.js:35680:19)
+    at async Object.buildApp (file:///home/runner/work/hndaily-digest/hndaily-digest/node_modules/vite/dist/node/chunks/node.js:35677:153)
+    at async CAC.<anonymous> (file:///home/runner/work/hndaily-digest/hndaily-digest/node_modules/vite/dist/node/cli.js:1032:3) {
+  errors: [Getter/Setter]
+}[39m

@@ -1,274 +1,369 @@
 {
-  "generatedAt": "2026-12-13T07:34:37.333Z",
-  "count": 27,
+  "generatedAt": "2026-12-13T16:53:01.743Z",
+  "count": 37,
   "signals": [
     {
-      "id": "usgs-aka2026yppvjg",
-      "title": "M 2.9 - 8 km NNW of Harding-Birch Lakes, Alaska",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yppvjg",
-      "summary": "Magnitude 2.9 near 8 km NNW of Harding-Birch Lakes, Alaska",
-      "source": "USGS Earthquakes",
-      "category": "Industry",
-      "publishedAt": "2026-12-13T07:07:34.245Z"
+      "id": "at://did:plc:vcf3pyoq4apuusqs2kgxinr2/app.bsky.feed.post/3n4kpznlutc2d",
+      "title": "got given a student discount i didn't ask for at snappy snaps, i am 38 years old",
+      "url": "https://bsky.app/profile/hatebeing.online/post/3n4kpznlutc2d",
+      "summary": "got given a student discount i didn't ask for at snappy snaps, i am 38 years old",
+      "source": "Bluesky @hatebeing.online",
+      "category": "Deal",
+      "points": 7,
+      "publishedAt": "2026-12-13T15:22:44.871Z"
     },
     {
-      "id": "hn-50873458",
-      "title": "Oxford Handbooks – OUP",
-      "url": "https://global.oup.com/academic/content/series/o/oxford-handbooks-ohbk",
-      "summary": "5 points · 0 comments on Hacker News",
+      "id": "hn-50876802",
+      "title": "First Steps on a New Server",
+      "url": "https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/",
+      "summary": "138 points · 79 comments on Hacker News",
       "source": "Hacker News (Firebase)",
       "category": "Industry",
-      "points": 5,
-      "publishedAt": "2026-12-13T06:54:47.000Z"
+      "points": 138,
+      "publishedAt": "2026-12-13T14:28:14.000Z"
     },
     {
-      "id": "usgs-aka2026ypoxpc",
-      "title": "M 2.8 - 49 km WNW of Anchor Point, Alaska",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ypoxpc",
-      "summary": "Magnitude 2.8 near 49 km WNW of Anchor Point, Alaska",
-      "source": "USGS Earthquakes",
+      "id": "hn-50876782",
+      "title": "Deterministic BitTorrent Infohashes for Open-Weight Models",
+      "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md",
+      "summary": "41 points · 10 comments on Hacker News",
+      "source": "Hacker News (Firebase)",
       "category": "Industry",
-      "publishedAt": "2026-12-13T06:40:07.883Z"
+      "points": 41,
+      "publishedAt": "2026-12-13T14:26:20.000Z"
     },
     {
-      "id": "usgs-aka2026ypopnv",
-      "title": "M 3.3 - 236 km WSW of Adak, Alaska",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ypopnv",
-      "summary": "Magnitude 3.3 near 236 km WSW of Adak, Alaska",
-      "source": "USGS Earthquakes",
+      "id": "hn-algolia-50876712",
+      "title": "A list of 300+ Android phones running iOS 16.7 to iOS 27",
+      "url": "https://hackios.appaiproxy.com/",
+      "summary": "24 points · 7 comments",
+      "source": "Hacker News (Algolia)",
       "category": "Industry",
-      "publishedAt": "2026-12-13T06:34:43.426Z"
+      "points": 24,
+      "publishedAt": "2026-12-13T14:21:09.000Z"
     },
     {
-      "id": "usgs-tx2026ylpprj",
-      "title": "M 3.0 - 60 km S of Whites City, New Mexico",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026ylpprj",
-      "summary": "Magnitude 3.0 near 60 km S of Whites City, New Mexico",
-      "source": "USGS Earthquakes",
+      "id": "hn-50876644",
+      "title": "I turned my hometown into a 144 km² open world by talking to an old Echo Dot",
+      "url": "https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/",
+      "summary": "105 points · 53 comments on Hacker News",
+      "source": "Hacker News (Firebase)",
       "category": "Industry",
-      "publishedAt": "2026-12-13T06:12:40.985Z"
+      "points": 105,
+      "publishedAt": "2026-12-13T14:14:38.000Z"
     },
     {
-      "id": "usgs-aka2026ypnymf",
-      "title": "M 3.6 - 236 km WSW of Adak, Alaska",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ypnymf",
-      "summary": "Magnitude 3.6 near 236 km WSW of Adak, Alaska",
+      "id": "usgs-us7000u60k",
+      "title": "M 4.7 - 43 km NNW of Malfa, Italy",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u60k",
+      "summary": "Magnitude 4.7 near 43 km NNW of Malfa, Italy",
       "source": "USGS Earthquakes",
       "category": "Industry",
-      "publishedAt": "2026-12-13T06:11:10.715Z"
+      "publishedAt": "2026-12-13T13:27:12.235Z"
     },
     {
-      "id": "usgs-us7000u5yi",
-      "title": "M 4.5 - 83 km SSE of Amahai, Indonesia",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5yi",
-      "summary": "Magnitude 4.5 near 83 km SSE of Amahai, Indonesia",
+      "id": "usgs-us7000u60h",
+      "title": "M 4.5 - 253 km NNE of Lospalos, Timor Leste",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u60h",
+      "summary": "Magnitude 4.5 near 253 km NNE of Lospalos, Timor Leste",
       "source": "USGS Earthquakes",
       "category": "Industry",
-      "publishedAt": "2026-12-13T06:06:38.071Z"
+      "publishedAt": "2026-12-13T13:06:26.617Z"
+    },
+    {
+      "id": "usgs-aka2026yqbqdg",
+      "title": "M 2.9 - 69 km ENE of Chignik, Alaska",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yqbqdg",
+      "summary": "Magnitude 2.9 near 69 km ENE of Chignik, Alaska",
+      "source": "USGS Earthquakes",
+      "category": "Industry",
+      "publishedAt": "2026-12-13T13:01:20.073Z"
+    },
+    {
+      "id": "usgs-us7000u609",
+      "title": "M 4.6 - 24 km WSW of Ovalle, Chile",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u609",
+      "summary": "Magnitude 4.6 near 24 km WSW of Ovalle, Chile",
+      "source": "USGS Earthquakes",
+      "category": "Industry",
+      "publishedAt": "2026-12-13T12:41:11.745Z"
+    },
+    {
+      "id": "hn-50875702",
+      "title": "Apple's password reset is offline with error 503",
+      "url": "https://iforgot.apple.com/",
+      "summary": "191 points · 93 comments on Hacker News",
+      "source": "Hacker News (Firebase)",
+      "category": "Industry",
+      "points": 191,
+      "publishedAt": "2026-12-13T12:37:27.000Z"
+    },
+    {
+      "id": "usgs-pr71541488",
+      "title": "M 3.3 - 20 km WNW of Aguadilla, Puerto Rico",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71541488",
+      "summary": "Magnitude 3.3 near 20 km WNW of Aguadilla, Puerto Rico",
+      "source": "USGS Earthquakes",
+      "category": "Industry",
+      "publishedAt": "2026-12-13T12:27:19.700Z"
+    },
+    {
+      "id": "hn-50875205",
+      "title": "Engineered fabric cools skin by up to 12°C in extreme heat",
+      "url": "https://www.kaust.edu.sa/en/news/engineered-fabric-cools-skin-by-up-to-12-degrees-celsius-in-extreme-heat",
+      "summary": "122 points · 56 comments on Hacker News",
+      "source": "Hacker News (Firebase)",
+      "category": "Industry",
+      "points": 122,
+      "publishedAt": "2026-12-13T11:30:43.000Z"
+    },
+    {
+      "id": "usgs-hv75084167",
+      "title": "M 2.6 - 10 km E of Pāhala, Hawaii",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/hv75084167",
+      "summary": "Magnitude 2.6 near 10 km E of Pāhala, Hawaii",
+      "source": "USGS Earthquakes",
+      "category": "Industry",
+      "publishedAt": "2026-12-13T11:11:37.940Z"
+    },
+    {
+      "id": "usgs-aka2026ypwvua",
+      "title": "M 2.5 - 46 km NNW of Petersville, Alaska",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ypwvua",
+      "summary": "Magnitude 2.5 near 46 km NNW of Petersville, Alaska",
+      "source": "USGS Earthquakes",
+      "category": "Industry",
+      "publishedAt": "2026-12-13T10:38:16.990Z"
+    },
+    {
+      "id": "usgs-us7000u5zs",
+      "title": "M 4.5 - 110 km SW of Brisas Barra de Suchiate, Mexico",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5zs",
+      "summary": "Magnitude 4.5 near 110 km SW of Brisas Barra de Suchiate, Mexico",
+      "source": "USGS Earthquakes",
+      "category": "Industry",
+      "publishedAt": "2026-12-13T10:34:46.535Z"
+    },
+    {
+      "id": "hn-50874752",
+      "title": "Disappearing White Christmas",
+      "url": "https://www.adriankrebs.ch/blog/white-christmas/",
+      "summary": "224 points · 116 comments on Hacker News",
+      "source": "Hacker News (Firebase)",
+      "category": "Industry",
+      "points": 224,
+      "publishedAt": "2026-12-13T10:33:27.000Z"
+    },
+    {
+      "id": "usgs-us7000u5zf",
+      "title": "M 4.4 - 29 km NW of Hihifo, Tonga",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5zf",
+      "summary": "Magnitude 4.4 near 29 km NW of Hihifo, Tonga",
+      "source": "USGS Earthquakes",
+      "category": "Industry",
+      "publishedAt": "2026-12-13T08:58:47.478Z"
+    },
+    {
+      "id": "usgs-us7000u5zg",
+      "title": "M 5.0 - 212 km ESE of Yigo Village, Guam",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5zg",
+      "summary": "Magnitude 5.0 near 212 km ESE of Yigo Village, Guam",
+      "source": "USGS Earthquakes",
+      "category": "Industry",
+      "publishedAt": "2026-12-13T08:55:31.659Z"
+    },
+    {
+      "id": "hn-algolia-50874099",
+      "title": "Tracing PostgreSQL Production Builds with eBPF and Dwarf",
+      "url": "https://jnidzwetzki.github.io/2026/12/12/tracing-postgresql-production-builds-ebpf-dwarf.html",
+      "summary": "47 points · 0 comments",
+      "source": "Hacker News (Algolia)",
+      "category": "Industry",
+      "points": 47,
+      "publishedAt": "2026-12-13T08:54:24.000Z"
     },
     {
       "id": "hn-50873078",
       "title": "Memory safe C and C++, checked at compile time",
       "url": "https://safe-c-project.github.io/",
-      "summary": "60 points · 18 comments on Hacker News",
+      "summary": "279 points · 182 comments on Hacker News",
       "source": "Hacker News (Firebase)",
       "category": "Industry",
-      "points": 60,
+      "points": 279,
       "publishedAt": "2026-12-13T05:21:47.000Z"
     },
     {
-      "id": "hn-50873021",
-      "title": "OriDomi – fold the DOM like paper",
-      "url": "https://oridomi.dmotz.net/",
-      "summary": "20 points · 0 comments on Hacker News",
-      "source": "Hacker News (Firebase)",
-      "category": "Industry",
-      "points": 20,
-      "publishedAt": "2026-12-13T05:05:25.000Z"
-    },
-    {
-      "id": "usgs-us7000u5yt",
-      "title": "M 2.9 - 28 km E of Atka, Alaska",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5yt",
-      "summary": "Magnitude 2.9 near 28 km E of Atka, Alaska",
-      "source": "USGS Earthquakes",
-      "category": "Industry",
-      "publishedAt": "2026-12-13T05:02:39.233Z"
-    },
-    {
-      "id": "hn-50872883",
+      "id": "hn-algolia-50872883",
       "title": "Extracting Smart Home Device Firmware with Electromagnetic Fault Injection",
       "url": "https://github.com/vegantransistor/BoschSmartHome/blob/main/P2/README.md",
-      "summary": "50 points · 3 comments on Hacker News",
-      "source": "Hacker News (Firebase)",
-      "category": "Industry",
-      "points": 50,
-      "publishedAt": "2026-12-13T04:34:55.000Z"
-    },
-    {
-      "id": "usgs-aka2026ypkjlj",
-      "title": "M 3.4 - 214 km WSW of Adak, Alaska",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ypkjlj",
-      "summary": "Magnitude 3.4 near 214 km WSW of Adak, Alaska",
-      "source": "USGS Earthquakes",
-      "category": "Industry",
-      "publishedAt": "2026-12-13T04:23:51.667Z"
-    },
-    {
-      "id": "hn-algolia-50872798",
-      "title": "Ask HN: What Are You Optimistic About?",
-      "url": "https://news.ycombinator.com/item?id=50872798",
-      "summary": "26 points · 19 comments",
-      "source": "Hacker News (Algolia)",
-      "category": "Industry",
-      "points": 26,
-      "publishedAt": "2026-12-13T04:16:47.000Z"
-    },
-    {
-      "id": "hn-50872758",
-      "title": "An Agreement with André, and What's Next",
-      "url": "https://rubycentral.org/news/an-agreement-and-whats-next/",
-      "summary": "21 points · 1 comments on Hacker News",
-      "source": "Hacker News (Firebase)",
-      "category": "Industry",
-      "points": 21,
-      "publishedAt": "2026-12-13T04:10:39.000Z"
-    },
-    {
-      "id": "usgs-ci41589472",
-      "title": "M 3.4 - 12 km NNE of Cabazon, CA",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41589472",
-      "summary": "Magnitude 3.4 near 12 km NNE of Cabazon, CA",
-      "source": "USGS Earthquakes",
-      "category": "Industry",
-      "publishedAt": "2026-12-13T03:54:47.930Z"
-    },
-    {
-      "id": "usgs-aka2026ypjajo",
-      "title": "M 2.6 - 44 km W of Nanwalek, Alaska",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ypjajo",
-      "summary": "Magnitude 2.6 near 44 km W of Nanwalek, Alaska",
-      "source": "USGS Earthquakes",
-      "category": "Industry",
-      "publishedAt": "2026-12-13T03:43:26.020Z"
-    },
-    {
-      "id": "hn-50872481",
-      "title": "SSH-only operating system for the Macintosh SE",
-      "url": "https://tinkerdifferent.com/threads/i-wrote-an-ssh-only-operating-system-for-the-macintosh-se-no-mac-os-underneath.5766/",
-      "summary": "31 points · 5 comments on Hacker News",
-      "source": "Hacker News (Firebase)",
-      "category": "Industry",
-      "points": 31,
-      "publishedAt": "2026-12-13T03:11:46.000Z"
-    },
-    {
-      "id": "hn-50872467",
-      "title": "Unblockable Communication with Gravity [pdf]",
-      "url": "https://arxiv.org/abs/2511.16710",
-      "summary": "28 points · 11 comments on Hacker News",
-      "source": "Hacker News (Firebase)",
-      "category": "Industry",
-      "points": 28,
-      "publishedAt": "2026-12-13T03:09:09.000Z"
-    },
-    {
-      "id": "hn-50872367",
-      "title": "Where does P-256 live in a passport?",
-      "url": "https://unmitigatedrisk.com/2026/12/where-does-p-256-live-in-a-passport/",
-      "summary": "44 points · 11 comments on Hacker News",
-      "source": "Hacker News (Firebase)",
-      "category": "Industry",
-      "points": 44,
-      "publishedAt": "2026-12-13T02:51:43.000Z"
-    },
-    {
-      "id": "hn-algolia-50871734",
-      "title": "Seagate has sold out all of next years HDD supply, raising prices to test demand",
-      "url": "https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage",
-      "summary": "160 points · 109 comments",
+      "summary": "160 points · 23 comments",
       "source": "Hacker News (Algolia)",
       "category": "Industry",
       "points": 160,
-      "publishedAt": "2026-12-13T01:05:38.000Z"
+      "publishedAt": "2026-12-13T04:34:55.000Z"
     },
     {
-      "id": "hn-50871717",
-      "title": "S-Transistors Reports 99.86% Pilot-Line Wafer Yield for Graphene Transistors",
-      "url": "https://quantumcomputingreport.com/s-transistors-reports-99-86-pilot-line-wafer-yield-for-graphene-based-superconducting-transistors/",
-      "summary": "68 points · 9 comments on Hacker News",
+      "id": "hn-50872798",
+      "title": "Ask HN: What are you optimistic about?",
+      "url": "https://news.ycombinator.com/item?id=50872798",
+      "summary": "400 points · 799 comments on Hacker News",
       "source": "Hacker News (Firebase)",
       "category": "Industry",
-      "points": 68,
-      "publishedAt": "2026-12-13T01:03:29.000Z"
-    },
-    {
-      "id": "hn-50871407",
-      "title": "Installing PWA just became way easier",
-      "url": "https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/",
-      "summary": "153 points · 53 comments on Hacker News",
-      "source": "Hacker News (Firebase)",
-      "category": "Industry",
-      "points": 153,
-      "publishedAt": "2026-12-13T00:21:40.000Z"
+      "points": 400,
+      "publishedAt": "2026-12-13T04:16:47.000Z"
     },
     {
       "id": "hn-50870672",
-      "title": "OpenAI's proof of the Extended Riemann Hypothesis passes lean checks",
+      "title": "The extended Riemann hypothesis",
       "url": "https://math.mit.edu/~drew/erh/",
-      "summary": "322 points · 171 comments on Hacker News",
+      "summary": "439 points · 244 comments on Hacker News",
       "source": "Hacker News (Firebase)",
       "category": "Industry",
-      "points": 322,
+      "points": 439,
       "publishedAt": "2026-12-12T22:48:46.000Z"
     },
     {
       "id": "hn-50870018",
       "title": "I found re-used images in Alzheimer's papers",
       "url": "https://science.caseyhandmer.com/alzheimers/",
-      "summary": "474 points · 219 comments on Hacker News",
+      "summary": "634 points · 285 comments on Hacker News",
       "source": "Hacker News (Firebase)",
       "category": "Industry",
-      "points": 474,
+      "points": 634,
       "publishedAt": "2026-12-12T21:44:48.000Z"
     },
     {
       "id": "hn-50869171",
       "title": "Cat Petting Simulator",
       "url": "https://pet-the-cat.pages.dev/",
-      "summary": "247 points · 79 comments on Hacker News",
+      "summary": "414 points · 132 comments on Hacker News",
       "source": "Hacker News (Firebase)",
       "category": "Industry",
-      "points": 247,
+      "points": 414,
       "publishedAt": "2026-12-12T20:19:27.000Z"
     },
     {
       "id": "hn-50867875",
       "title": "The abc conjecture [pdf]",
       "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
-      "summary": "539 points · 508 comments on Hacker News",
+      "summary": "594 points · 558 comments on Hacker News",
       "source": "Hacker News (Firebase)",
       "category": "Industry",
-      "points": 539,
+      "points": 594,
       "publishedAt": "2026-12-12T18:11:14.000Z"
     },
     {
-      "id": "hn-50867196",
-      "title": "TableTop-Beamer: Atmospheric projection mapping for tabletop board games",
-      "url": "https://github.com/McFredward/TableTop-Beamer",
-      "summary": "326 points · 62 comments on Hacker News",
+      "id": "at://did:plc:kxdtef2bzu62hvhe3deihi3t/app.bsky.feed.post/3n4hpir3og22r",
+      "title": "Yes! I got it a couple weeks ago actually bc of how I still had one assignment to do 😔",
+      "url": "https://bsky.app/profile/oniipamn.bsky.social/post/3n4hpir3og22r",
+      "summary": "Yes! I got it a couple weeks ago actually bc of how I still had one assignment to do 😔\n\nGot a student discount tho!",
+      "source": "Bluesky @oniipamn.bsky.social",
+      "category": "Deal",
+      "points": 1,
+      "publishedAt": "2026-12-12T10:35:18.897Z"
+    },
+    {
+      "id": "at://did:plc:7ek4uy3ip4wb3xqi6nlc7euh/app.bsky.feed.post/3n4fzcseeb22k",
+      "title": "Just so you guys know, I did order a new cable. I know people offered to pay, but I wanted an order confirmation and to use my student discount on the cable. Sadly for now I have h",
+      "url": "https://bsky.app/profile/lewdizard.bsky.social/post/3n4fzcseeb22k",
+      "summary": "Just so you guys know, I did order a new cable. I know people offered to pay, but I wanted an order confirmation and to use my student discount on the cable. Sadly for now I have halted my comms for a little bit. I will, however, be transferring monotone commissions to my ipad",
+      "source": "Bluesky @lewdizard.bsky.social",
+      "category": "Deal",
+      "points": 9,
+      "publishedAt": "2026-12-11T18:25:36.844Z"
+    },
+    {
+      "id": "at://did:plc:ii73owt4yscxe5qc37wz6fci/app.bsky.feed.post/3n4fvmnhipc2v",
+      "title": "Everything should have a student discount.",
+      "url": "https://bsky.app/profile/makinghisstory.blacksky.app/post/3n4fvmnhipc2v",
+      "summary": "Everything should have a student discount.",
+      "source": "Bluesky @makinghisstory.blacksky.app",
+      "category": "Deal",
+      "points": 0,
+      "publishedAt": "2026-12-11T17:19:32.282Z"
+    },
+    {
+      "id": "at://did:plc:be4xvypgszcdnfr6ljbwyim3/app.bsky.feed.post/3n4fjbt255k2u",
+      "title": "I don't know, but my first computer had a 40MB... hard drive!",
+      "url": "https://bsky.app/profile/whitepatrick.com/post/3n4fjbt255k2u",
+      "summary": "I don't know, but my first computer had a 40MB... hard drive!\n\n(And having a hard drive at all was an optional extra.)\n\nIt was a 1987 Macintosh SE. And it cost $3,500 with student discount. That's $10,500 in today's money!",
+      "source": "Bluesky @whitepatrick.com",
+      "category": "Deal",
+      "points": 1,
+      "publishedAt": "2026-12-11T13:38:44.134Z"
+    },
+    {
+      "id": "at://did:plc:fxlpqg365kf7oebv5m4ygbuf/app.bsky.feed.post/3n4bn7uiz6s2o",
+      "title": "Can it open Storyboard Pro files? That’s my primary drawing software atm but I’m parting with it late April once my student discount expires.",
+      "url": "https://bsky.app/profile/redhothead.bsky.social/post/3n4bn7uiz6s2o",
+      "summary": "Can it open Storyboard Pro files? That’s my primary drawing software atm but I’m parting with it late April once my student discount expires.",
+      "source": "Bluesky @redhothead.bsky.social",
+      "category": "Deal",
+      "points": 1,
+      "publishedAt": "2026-12-10T00:38:34.571Z"
+    },
+    {
+      "id": "at://did:plc:krndcruwrderaao4kmkusf6t/app.bsky.feed.post/3n4bl6mj33k2f",
+      "title": "Thanks 9/31: 15% off eligible purchases",
+      "url": "https://bsky.app/profile/champsoflearning.bsky.social/post/3n4bl6mj33k2f",
+      "summary": "Thanks 9/31: 15% off eligible purchases\nNo Affiliation. No compensation.\nhttps://www.jcrew.com/company/teacher-student-discount\nGrants: https://championsoflearning.com/educator-funding/\nStory: https://championsoflearning.com/?p=1732",
+      "source": "Bluesky @champsoflearning.bsky.social",
+      "category": "Deal",
+      "points": 0,
+      "publishedAt": "2026-12-10T00:02:04.907Z"
+    },
+    {
+      "id": "at://did:plc:jhejvckz3g73avyhu54j624r/app.bsky.feed.post/3n47pls7ddw2w",
+      "title": "Casetify discounts are available via coupon codes, the free Casetify Club rewards program, birthday offers, and a student discount verified through Unidays.",
+      "url": "https://bsky.app/profile/applebriefly.bsky.social/post/3n47pls7ddw2w",
+      "summary": "Casetify discounts are available via coupon codes, the free Casetify Club rewards program, birthday offers, and a student discount verified through Unidays.\n",
+      "source": "Bluesky @applebriefly.bsky.social",
+      "category": "Deal",
+      "points": 0,
+      "publishedAt": "2026-12-09T06:15:42.605Z"
+    },
+    {
+      "id": "at://did:plc:gdsgh7klvc5ayidssda6rsiz/app.bsky.feed.post/3n47pkr5rgz2f",
+      "title": "Casetify discounts are available via coupon codes, the free Casetify Club rewards program, birthday offers, and a student discount verified through Unidays.",
+      "url": "https://bsky.app/profile/ecommercebriefly.bsky.social/post/3n47pkr5rgz2f",
+      "summary": "Casetify discounts are available via coupon codes, the free Casetify Club rewards program, birthday offers, and a student discount verified through Unidays.\n",
+      "source": "Bluesky @ecommercebriefly.bsky.social",
+      "category": "Deal",
+      "points": 0,
+      "publishedAt": "2026-12-09T06:15:08.092Z"
+    },
+    {
+      "id": "hn-50814615",
+      "title": "A patching playbook built from 500 merged fixes",
+      "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+      "summary": "52 points · 3 comments on Hacker News",
       "source": "Hacker News (Firebase)",
       "category": "Industry",
-      "points": 326,
-      "publishedAt": "2026-12-12T17:02:50.000Z"
+      "points": 52,
+      "publishedAt": "2026-12-08T21:08:35.000Z"
+    },
+    {
+      "id": "hn-50809004",
+      "title": "Show HN: A mashup between array-oriented lang and Korean Hangul",
+      "url": "https://garo-lang.interjectedfuture.com/",
+      "summary": "51 points · 14 comments on Hacker News",
+      "source": "Hacker News (Firebase)",
+      "category": "Industry",
+      "points": 51,
+      "publishedAt": "2026-12-08T14:44:02.000Z"
+    },
+    {
+      "id": "hn-50805616",
+      "title": "The CertiRocq Verified Compiler",
+      "url": "https://zoep.github.io/blog/2026/12/04/certirocq-verified-compiler/",
+      "summary": "51 points · 3 comments on Hacker News",
+      "source": "Hacker News (Firebase)",
+      "category": "Industry",
+      "points": 51,
+      "publishedAt": "2026-12-08T08:16:49.000Z"
     }
   ],
   "meta": {
-    "errors": [
-      {
-        "source": "bluesky-discounts",
-        "error": "The operation was aborted due to timeout"
-      }
-    ]
+    "errors": []
   }
 }

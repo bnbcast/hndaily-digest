@@ -14,6 +14,8 @@ export type SignalCategory =
   | 'Job'
   | 'Security'
   | 'AI'
+  | 'Tools'
+  | 'Hardware'
   | 'Industry'
   | 'Money'
   | 'Education';
@@ -82,9 +84,9 @@ export interface SignalItem {
   points?: number;
   /** Source-native comment count when available. */
   comments?: number;
-  /** 128k Router confidence in the niche assignment, 0..1. */
+  /** 1.2m Router confidence in the niche assignment, 0..1. */
   routeConfidence?: number;
-  /** Why 128k AutoTriage acted on this signal (auto-verified etc.), if any. */
+  /** Why 1.2m AutoTriage acted on this signal (auto-verified etc.), if any. */
   autoNote?: string;
 }
 

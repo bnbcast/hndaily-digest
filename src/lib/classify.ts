@@ -1,7 +1,7 @@
 import type { ReliabilityGrade, SignalCategory, SignalItem } from '../types';
 
 /**
- * 128k Router — weighted keyword classifier (zero-dependency).
+ * 1.2m Router — weighted keyword classifier (zero-dependency).
  *
  * Every pattern carries a weight (strong=3, medium=2, weak=1). Category
  * score = sum of matched pattern weights; winner takes the niche, ties
@@ -165,12 +165,39 @@ const RULES: Rule[] = [
       [/\bvoucher\b/i, 'voucher', 1],
     ],
   },
+  {
+    category: 'Tools',
+    patterns: [
+      [/developer tools?|dev\s?tools?/i, 'developer tool', 3],
+      [/open[- ]source (library|tool|framework|toolkit)/i, 'open-source tool', 3],
+      [/command[- ]line|\bcli tool\b/i, 'CLI tool', 2],
+      [/\btoolkit\b|\bsdk\b/i, 'SDK/tool kit', 2],
+      [/vscode extension|ide plugin|browser extension/i, 'extension', 2],
+      [/\blibrary\b.*\b(release|version|v\d)/i, 'library release', 2],
+      [/\bcli\b/i, 'CLI', 1],
+    ],
+  },
+  {
+    category: 'Hardware',
+    patterns: [
+      [/microcontroller|raspberry pi|arduino|esp32|single-board/i, 'SBC/embedded', 3],
+      [/motherboard|graphics card/i, 'board/GPU', 3],
+      [/\b(gpu|cpu|tpu|npu)\b/i, 'chip', 2],
+      [/semiconductor|wafer|chiplet/i, 'semiconductor', 2],
+      [/\d+\s?nm (process|chip|node)/i, 'process node', 3],
+      [/smartphone|smartwatch|wearable|earbuds|headphones/i, 'device', 2],
+      [/teardown|disassembl\w+/i, 'teardown', 2],
+      [/keyboard|mechanical keyboard|monitor|oled|micro-?led/i, 'peripheral/display', 1],
+    ],
+  },
 ];
 
 /** Tie-break order: most specific niche wins equal scores. */
 const TIE_BREAK: SignalCategory[] = [
   'Security',
   'AI',
+  'Tools',
+  'Hardware',
   'Job',
   'Money',
   'Education',
@@ -209,14 +236,29 @@ const BONUS_RULES: [SignalCategory, RegExp, RegExp | null, string, number][] = [
   ['Education', /scholarship|beasiswa|fellowship/i, /deadline|apply|ditutup|pendaftaran/i, 'application open', 4],
   ['Deal', /\d+\s*%\s*off|diskon/i, /ends|expires|berakhir|hari ini/i, 'expiring deal', 3],
   ['Job', /hiring|lowongan/i, /remote|work from home|\bwfh\b/i, 'remote hiring', 3],
+  ['Tools', /open[- ]source/i, /library|framework|toolkit|\bsdk\b|cli/i, 'open-source library', 3],
+  ['Hardware', /chip|semiconductor|wafer|gpu|cpu/i, /announced|launched|unveiled|teardown/i, 'chip launch', 3],
 ];
 
 /**
- * 128k scoring: patterns score by weight × title-boost (×1.6 when the term
+ * 1.2m scoring: patterns score by weight × title-boost (×1.6 when the term
  * is in the title) × occurrence saturation (repeat mentions compound
  * sublinearly, capped at 3). Phrase-pair bonuses compound further.
  */
+const classifyCache = new Map<string, Classification>();
+
+/** Cached entry point — identical title/body pairs classify once per session. */
 export function classifyText(titleText: string, bodyText = ''): Classification {
+  const key = `${titleText} ${bodyText}`;
+  const cached = classifyCache.get(key);
+  if (cached) return cached;
+  const result = computeClassification(titleText, bodyText);
+  if (classifyCache.size >= 800) classifyCache.clear();
+  classifyCache.set(key, result);
+  return result;
+}
+
+function computeClassification(titleText: string, bodyText = ''): Classification {
   // "Agent Orange" is a chemical defoliant, never an AI agent.
   const clean = (t: string) => t.replace(/agent orange/gi, 'agent-orange').toLowerCase();
   const title = clean(titleText);
@@ -265,14 +307,16 @@ export function classifyText(titleText: string, bodyText = ''): Classification {
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .map(([tag]) => tag)
     .slice(0, 6);
-  return {
-    category: winner,
-    tags,
-    confidence: total > 0 ? Math.round((winnerScore / total) * 100) / 100 : 0,
-  };
+  let confidence =
+    total > 0 ? Math.round((winnerScore / total) * 100) / 100 : 0;
+  // Uncertainty markers cap confidence — rumored claims route, but softly.
+  if (/unconfirmed|rumou?red|allegedly|hoax|fake news/.test(combined)) {
+    confidence = Math.round(confidence * 0.7 * 100) / 100;
+  }
+  return { category: winner, tags, confidence };
 }
 
-/** 128k keyword engine: stem + synonym aware watchlist matching. */
+/** 1.2m keyword engine: stem + synonym aware watchlist matching. */
 const SYNONYMS: Record<string, string[]> = {
   discount: ['diskon', 'promo', 'sale', 'voucher'],
   scholarship: ['beasiswa', 'fellowship', 'grant'],
@@ -289,6 +333,15 @@ const SYNONYMS: Record<string, string[]> = {
   startup: ['rintisan'],
   security: ['keamanan', 'siber'],
   remote: ['wfh', 'jarak'],
+  release: ['rilis', 'peluncuran'],
+  launch: ['peluncuran', 'rilis', 'meluncurkan'],
+  chip: ['silikon', 'semikonduktor'],
+  gadget: ['gawai', 'perangkat'],
+  device: ['perangkat', 'gawai'],
+  tool: ['alat', 'utilitas'],
+  course: ['kursus', 'kelas', 'pelatihan'],
+  grant: ['hibah', 'beasiswa'],
+  deadline: ['tenggat', 'batas'],
 };
 
 function stemWord(w: string): string {
@@ -326,7 +379,7 @@ export function matchedKeywords(text: string, keywords: string[]): string[] {
   });
 }
 
-/* ---------------- Region routing (128k) ---------------- */
+/* ---------------- Region routing (1.2m) ---------------- */
 
 export const REGIONS = [
   'Worldwide',
@@ -551,6 +604,13 @@ export function classifyRegion(rawText: string, url = ''): RegionLabel {
     if (score > 0) scores.set(rule.region, score);
   }
 
+  // Script-range geography: writing system itself is strong region evidence.
+  if (/[\u3040-\u30ff]/.test(text)) scores.set('Asia', (scores.get('Asia') ?? 0) + 3);
+  if (/[\uac00-\ud7af]/.test(text)) scores.set('Asia', (scores.get('Asia') ?? 0) + 3);
+  if (/[\u4e00-\u9fff]/.test(text)) scores.set('Asia', (scores.get('Asia') ?? 0) + 2);
+  if (/[\u0e00-\u0e7f]/.test(text)) scores.set('Southeast Asia', (scores.get('Southeast Asia') ?? 0) + 3);
+  if (/[\u0900-\u097f]/.test(text)) scores.set('Asia', (scores.get('Asia') ?? 0) + 2);
+
   // Bahasa Indonesia language sniff (cheap token scan)
   const tokens = text.split(/[^a-z]+/).filter(Boolean);
   let idHits = 0;
@@ -600,7 +660,7 @@ export function routeRegion(
   return normalizeRegion(declared) ?? 'Worldwide';
 }
 
-/* ---------------- Feed diversification (128k) ---------------- */
+/* ---------------- Feed diversification (1.2m) ---------------- */
 
 /** Platform family of a source codename (many handles ≈ one platform). */
 export function platformOf(codename: string): string {
@@ -614,7 +674,7 @@ export function platformOf(codename: string): string {
 }
 
 /**
- * 128k Advantage Score — how much edge an item carries right now:
+ * 1.2m Advantage Score — how much edge an item carries right now:
  * priority, trust status, watch-keyword (edge) hits, high-value tags
  * (KEV/CVE/zero-day/funding/beasiswa…), heat (points/comments),
  * corroboration count, route confidence — decayed by age so stale
@@ -642,6 +702,8 @@ export function advantageScore(s: SignalItem, reliability?: ReliabilityGrade): n
   if (tags.includes('prestigious scholarship')) score += 12;
   if (tags.includes('exploited in the wild')) score += 12;
   if (tags.includes('open model release')) score += 8;
+  if (tags.includes('developer tool') || tags.includes('CLI tool')) score += 8;
+  if (tags.includes('chip launch') || tags.includes('teardown')) score += 8;
   if (tags.includes('bug bounty')) score += 12;
   if (tags.includes('% off') || tags.includes('discount') || tags.includes('student discount')) score += 10;
   score += Math.min(30, (s.points ?? 0) / 12);

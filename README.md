@@ -40,15 +40,15 @@ locally, `npm run dev` serves the full live server (signal desk, sensors,
 alerts, RSSHub social bridge). See `FREE-STREAMING.md` for the free
 architecture and `FREE-ROADMAP.md` for what is planned next.
 
-## Niche feeds + 128k Router + dark mode
+## Niche feeds + 1.2m Router + dark mode
 
 Every signal is auto-routed into its own niche feed tab — Home (All),
-Deals, Jobs, AI, Security, Money, Education, Industry, plus the virtual
+Deals, Jobs, AI, Tools, Hardware, Security, Money, Education, Industry, plus the virtual
 Edge stream of watch-keyword hits. Every signal also carries a
 region — Indonesia, Southeast Asia, Asia, Middle East, Europe, Africa,
 Oceania, Americas, or Worldwide — auto-detected by the same router
 (weighted country/city/language signals, incl. Bahasa Indonesia) and
-filterable in both the feed and the Signal Desk. The **128k Router** classifier
+filterable in both the feed and the Signal Desk. The **1.2m Router** classifier
 (`src/lib/classify.ts`, mirrored in `scripts/daily-update.mjs`) decides
 each item's niche from its content; a source-declared category wins
 unless it's the Industry catch-all. Nothing is filed manually — new

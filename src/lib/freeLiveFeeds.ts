@@ -18,7 +18,7 @@ export interface LiveItem {
   summary?: string;
   link?: string;
   publishedAtIso?: string;
-  /** Source-authoritative category hint (still validated + 128k-routed by caller). */
+  /** Source-authoritative category hint (still validated + 1.2m-routed by caller). */
   category?: string;
   /** Source-authoritative region hint (e.g. USGS place-derived). */
   region?: string;
@@ -350,7 +350,7 @@ export function subscribeWikimediaRecentChanges(
 }
 
 /* ------------------------------------------------------------------ */
-/* 128k Router browser pollers — verified CORS-open, no key (Dec 2026). */
+/* 1.2m Router browser pollers — verified CORS-open, no key (Dec 2026). */
 /* Heavy ones (GitHub search 10/min unauth, OpenRouter payload) carry   */
 /* their own caller-side cadence gates; keep polls staggered.           */
 /* ------------------------------------------------------------------ */

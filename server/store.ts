@@ -28,6 +28,7 @@ import {
   splitIntoChunks,
 } from './composer';
 import type { DigestPayload } from './composer';
+import { sweepAutoTriage } from './autoTriage';
 import { parseFeedPayload } from './feedParser';
 import {
   DEFAULT_WATCH_KEYWORDS,
@@ -1166,7 +1167,13 @@ export class HaoGridStore {
 
       node.health = 'Healthy';
       node.lastError = null;
-      if (persistNow) await this.persist();
+      if (persistNow) {
+        const autoActions = sweepAutoTriage(this.data.signals, this.data.nodes);
+        if (autoActions.length > 0) {
+          console.log(`[autotriage] ${autoActions.length} action(s): ${autoActions.slice(0, 5).join('; ')}`);
+        }
+        await this.persist();
+      }
       this.notify();
       return { ok: true, added, corroborated };
     } catch (err) {
@@ -1223,6 +1230,10 @@ export class HaoGridStore {
         this.nextCycleIso = new Date(
           Date.now() + this.data.pollIntervalSeconds * 1000
         ).toISOString();
+      }
+      const autoActions = sweepAutoTriage(this.data.signals, this.data.nodes);
+      if (autoActions.length > 0) {
+        console.log(`[autotriage] ${autoActions.length} action(s): ${autoActions.slice(0, 5).join('; ')}`);
       }
       await this.persist();
     } finally {

@@ -143,7 +143,7 @@ function saveIdSet(key: string, ids: Set<string>) {
 }
 
 /**
- * 128k Router (display side): the catch-all Industry bucket is re-routed by
+ * 1.2m Router (display side): the catch-all Industry bucket is re-routed by
  * content classification so every signal surfaces in its true niche feed.
  */
 function effectiveCategory(s: SignalItem): SignalCategory {
@@ -153,7 +153,7 @@ function effectiveCategory(s: SignalItem): SignalCategory {
 }
 
 function forYouScore(s: SignalItem, reliability?: ReliabilityGrade): number {
-  // 128k Advantage Score (edge/trust/heat/corroboration/freshness) is the
+  // 1.2m Advantage Score (edge/trust/heat/corroboration/freshness) is the
   // For You ranking — important, advantageous intel surfaces first.
   return advantageScore(s, reliability);
 }
@@ -236,14 +236,14 @@ export function FeedView({
     [nodes]
   );
 
-  // Routed category per signal (128k Router), computed once per snapshot
+  // Routed category per signal (1.2m Router), computed once per snapshot
   const effMap = useMemo(() => {
     const map = new Map<string, SignalCategory>();
     for (const s of signals) map.set(s.id, effectiveCategory(s));
     return map;
   }, [signals]);
 
-  // Routed region per signal (128k) — Indonesia/SEA/Asia/…/Worldwide
+  // Routed region per signal (1.2m) — Indonesia/SEA/Asia/…/Worldwide
   const regionMap = useMemo(() => {
     const map = new Map<string, string>();
     for (const s of signals) {
@@ -527,7 +527,7 @@ export function FeedView({
     <div className="mx-auto w-full max-w-[1400px] items-start xl:grid xl:grid-cols-[minmax(0,1fr)_320px] xl:gap-6 2xl:grid-cols-[220px_minmax(0,1fr)_320px]">
       {/* Left rail — niche index (fills the left void on wide screens) */}
       <aside
-        className="sticky top-[68px] hidden space-y-4 2xl:block"
+        className="scrollbar-none sticky top-[68px] hidden max-h-[calc(100dvh-84px)] space-y-4 overflow-y-auto overscroll-contain pb-2 pr-1 2xl:block"
         aria-label="Niche index"
       >
         <nav
@@ -580,7 +580,7 @@ export function FeedView({
         <div className="rounded-[16px] border border-separator bg-surface p-4">
           <div className="flex items-center gap-1.5 text-[13px] font-bold text-label">
             <Zap className="h-4 w-4 text-sysorange" aria-hidden="true" />
-            128k Router
+            1.2m Router
           </div>
           <p className="mt-1.5 text-[12px] leading-relaxed text-secondary">
             Every signal is auto-filed into its niche by content — nothing
@@ -618,7 +618,7 @@ export function FeedView({
       <div className="material-toolbar sticky top-[52px] z-20 border-b border-separator">
         <div
           role="tablist"
-          aria-label="Niche feeds (128k Router)"
+          aria-label="Niche feeds (1.2m Router)"
           className="scrollbar-none flex overflow-x-auto px-2"
         >
           {FEED_STREAMS.map((id) => {
@@ -664,7 +664,7 @@ export function FeedView({
         </div>
       </div>
 
-      {/* New posts pill (appears when the 128k Router drops fresh intel here) */}
+      {/* New posts pill (appears when the 1.2m Router drops fresh intel here) */}
       {newIds.size > 0 && (
         <div className="flex justify-center border-b border-separator px-4 py-2 animate-rise">
           <button
@@ -728,7 +728,7 @@ export function FeedView({
               title="Every signal is auto-sorted into its niche — nothing is filed manually"
             >
               <Zap className="h-3 w-3" aria-hidden="true" />
-              128k Router
+              1.2m Router
             </span>
           </div>
           <p className="mt-1 text-[14px] leading-relaxed text-secondary">
@@ -907,7 +907,7 @@ export function FeedView({
           <p className="mx-auto mt-1.5 max-w-sm text-[14px] leading-relaxed text-secondary">
             {signals.length === 0
               ? 'Live feeds are polling — the first signals will stream in here automatically.'
-              : 'The 128k Router files new intel here the moment it matches this niche. Try another tab or clear filters.'}
+              : 'The 1.2m Router files new intel here the moment it matches this niche. Try another tab or clear filters.'}
           </p>
         </div>
       ) : (
@@ -1004,7 +1004,7 @@ export function FeedView({
                   </div>
                   <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 truncate text-[13px] text-tertiary">
                     <span
-                      title={`128k Router → ${effStyle.short}${sig.routeConfidence ? ` · ${Math.round(sig.routeConfidence * 100)}% confidence` : ''}`}
+                      title={`1.2m Router → ${effStyle.short}${sig.routeConfidence ? ` · ${Math.round(sig.routeConfidence * 100)}% confidence` : ''}`}
                       className={`shrink-0 rounded-full px-1.5 py-px text-[10px] font-semibold ${effStyle.chipClass}`}
                     >
                       {effStyle.short}
@@ -1025,7 +1025,7 @@ export function FeedView({
                     )}
                     {eff !== sig.category && (
                       <span className="font-medium text-sysorange" title="Auto-routed out of the Industry catch-all by content">
-                        128k routed
+                        1.2m routed
                       </span>
                     )}
                     {isEdgeSignal(sig) && (
@@ -1034,7 +1034,7 @@ export function FeedView({
                     {adv >= 70 && (
                       <span
                         className="inline-flex items-center gap-0.5 font-semibold text-sysorange"
-                        title="128k advantage score — edge, trust, heat, corroboration and freshness combined"
+                        title="1.2m advantage score — edge, trust, heat, corroboration and freshness combined"
                       >
                         <Zap className="h-3 w-3" aria-hidden="true" />
                         Adv {adv}
@@ -1042,12 +1042,12 @@ export function FeedView({
                     )}
                     {sig.autoNote && (
                       <span className="font-medium text-sysgreen" title={sig.autoNote}>
-                        128k auto-verified
+                        1.2m auto-verified
                       </span>
                     )}
-                    {sig.status === 'Disputed' && sig.disputeNote?.startsWith('128k') && (
+                    {sig.status === 'Disputed' && sig.disputeNote?.startsWith('1.2m') && (
                       <span className="font-medium text-sysred" title={sig.disputeNote}>
-                        128k flagged
+                        1.2m flagged
                       </span>
                     )}
                   </div>
@@ -1262,7 +1262,7 @@ export function FeedView({
 
       {/* Right rail — live insights (fills the right void on wide screens) */}
       <aside
-        className="sticky top-[68px] hidden space-y-4 xl:block"
+        className="scrollbar-none sticky top-[68px] hidden max-h-[calc(100dvh-84px)] space-y-4 overflow-y-auto overscroll-contain pb-2 pr-1 xl:block"
         aria-label="Feed insights"
       >
         <section className="rounded-[16px] border border-separator bg-surface p-4">

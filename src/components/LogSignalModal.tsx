@@ -289,7 +289,9 @@ export function LogSignalModal({
                 <option value="Deal">Deal / Promo</option>
                 <option value="Job">Job / Career</option>
                 <option value="Security">Security / Bounty</option>
-                <option value="AI">AI / Tools</option>
+                <option value="AI">AI / Models</option>
+                <option value="Tools">Tools &amp; DevKit</option>
+                <option value="Hardware">Hardware &amp; Devices</option>
                 <option value="Industry">Industry Pulse</option>
                 <option value="Money">Money / Markets</option>
                 <option value="Education">Education / Grants</option>

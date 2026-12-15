@@ -7,7 +7,7 @@
  *
  *   node scripts/daily-update.mjs
  *
- * Writes public/daily.json. The 128k Router below (weighted classifier +
+ * Writes public/daily.json. The 1.2m Router below (weighted classifier +
  * region routing, mirrored in src/lib/classify.ts) auto-assigns every
  * item's niche AND region: Indonesia / Southeast Asia / Asia / Middle
  * East / Europe / Africa / Oceania / Americas / Worldwide. A source-
@@ -83,7 +83,7 @@ try {
 }
 const prevHealth = prevPayload?.meta?.health ?? {};
 
-/* ---------------- 128k Router classifier (mirror of src/lib/classify.ts) ---------------- */
+/* ---------------- 1.2m Router classifier (mirror of src/lib/classify.ts) ---------------- */
 
 const RULES = [
   ['Security', [
@@ -179,9 +179,28 @@ const RULES = [
     [/potongan harga/i, 'potongan harga', 2],
     [/\bvoucher\b/i, 'voucher', 1],
   ]],
+  ['Tools', [
+    [/developer tools?|dev\s?tools?/i, 'developer tool', 3],
+    [/open[- ]source (library|tool|framework|toolkit)/i, 'open-source tool', 3],
+    [/command[- ]line|\bcli tool\b/i, 'CLI tool', 2],
+    [/\btoolkit\b|\bsdk\b/i, 'SDK/tool kit', 2],
+    [/vscode extension|ide plugin|browser extension/i, 'extension', 2],
+    [/\blibrary\b.*\b(release|version|v\d)/i, 'library release', 2],
+    [/\bcli\b/i, 'CLI', 1],
+  ]],
+  ['Hardware', [
+    [/microcontroller|raspberry pi|arduino|esp32|single-board/i, 'SBC/embedded', 3],
+    [/motherboard|graphics card/i, 'board/GPU', 3],
+    [/\b(gpu|cpu|tpu|npu)\b/i, 'chip', 2],
+    [/semiconductor|wafer|chiplet/i, 'semiconductor', 2],
+    [/\d+\s?nm (process|chip|node)/i, 'process node', 3],
+    [/smartphone|smartwatch|wearable|earbuds|headphones/i, 'device', 2],
+    [/teardown|disassembl\w+/i, 'teardown', 2],
+    [/keyboard|mechanical keyboard|monitor|oled|micro-?led/i, 'peripheral/display', 1],
+  ]],
 ];
 
-const TIE_BREAK = ['Security', 'AI', 'Job', 'Money', 'Education', 'Deal'];
+const TIE_BREAK = ['Security', 'AI', 'Tools', 'Hardware', 'Job', 'Money', 'Education', 'Deal'];
 
 const globalRegexCache = new Map();
 function countOccurrences(pattern, text) {
@@ -207,6 +226,8 @@ const BONUS_RULES = [
   ['Education', /scholarship|beasiswa|fellowship/i, /deadline|apply|ditutup|pendaftaran/i, 'application open', 4],
   ['Deal', /\d+\s*%\s*off|diskon/i, /ends|expires|berakhir|hari ini/i, 'expiring deal', 3],
   ['Job', /hiring|lowongan/i, /remote|work from home|\bwfh\b/i, 'remote hiring', 3],
+  ['Tools', /open[- ]source/i, /library|framework|toolkit|\bsdk\b|cli/i, 'open-source library', 3],
+  ['Hardware', /chip|semiconductor|wafer|gpu|cpu/i, /announced|launched|unveiled|teardown/i, 'chip launch', 3],
 ];
 
 function classifyText(titleText, bodyText = '') {
@@ -251,11 +272,12 @@ function classifyText(titleText, bodyText = '') {
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .map(([tag]) => tag)
     .slice(0, 6);
-  return {
-    category: winner,
-    tags,
-    confidence: total > 0 ? Math.round((winnerScore / total) * 100) / 100 : 0,
-  };
+  let confidence =
+    total > 0 ? Math.round((winnerScore / total) * 100) / 100 : 0;
+  if (/unconfirmed|rumou?red|allegedly|hoax|fake news/.test(combined)) {
+    confidence = Math.round(confidence * 0.7 * 100) / 100;
+  }
+  return { category: winner, tags, confidence };
 }
 
 /* ---------------- region routing (mirror of src/lib/classify.ts) ---------------- */
@@ -383,6 +405,11 @@ function classifyRegion(rawText, url = '') {
     }
     if (score > 0) scores.set(region, score);
   }
+  if (/[\u3040-\u30ff]/.test(text)) scores.set('Asia', (scores.get('Asia') ?? 0) + 3);
+  if (/[\uac00-\ud7af]/.test(text)) scores.set('Asia', (scores.get('Asia') ?? 0) + 3);
+  if (/[\u4e00-\u9fff]/.test(text)) scores.set('Asia', (scores.get('Asia') ?? 0) + 2);
+  if (/[\u0e00-\u0e7f]/.test(text)) scores.set('Southeast Asia', (scores.get('Southeast Asia') ?? 0) + 3);
+  if (/[\u0900-\u097f]/.test(text)) scores.set('Asia', (scores.get('Asia') ?? 0) + 2);
   const tokens = text.split(/[^a-z]+/).filter(Boolean);
   let idHits = 0;
   for (const tok of tokens) if (INDONESIAN_STOPWORDS.has(tok)) idHits += 1;
@@ -1014,7 +1041,7 @@ await collect('sec-filings', async () => {
   return out;
 });
 
-/* ---------------- 128k source expansion ---------------- */
+/* ---------------- 1.2m source expansion ---------------- */
 
 await collect('hn-bugbounty', async () => {
   const data = await fetchJson(
@@ -1197,7 +1224,7 @@ await collect('usgs-significant', async () => {
   });
 });
 
-/* ---------------- 128k education/AI/security expansion ---------------- */
+/* ---------------- 1.2m education/AI/security expansion ---------------- */
 
 for (const { name, query, source, fallback, keepRe } of [
   { name: 'hn-fully-funded', query: 'fully funded scholarship', source: 'HN Fully Funded', fallback: 'Education', keepRe: /fully funded|scholarship|fellowship/i },
@@ -1270,6 +1297,42 @@ await collect('osv-recent', async () => {
   });
 });
 
+await collect('tool-releases', async () => {
+  const repos = ['astral-sh/uv', 'BurntSushi/ripgrep', 'jqlang/jq', 'oven-sh/bun', 'astral-sh/ruff', 'sharkdp/fd'];
+  const out = [];
+  for (const repo of repos) {
+    try {
+      const rel = await fetchJson(`https://api.github.com/repos/${repo}/releases/latest`, ghHeaders);
+      if (!rel?.tag_name) continue;
+      out.push(routed({
+        id: `rel-${repo}-${rel.tag_name}`,
+        title: `${repo} ${rel.tag_name} released`,
+        url: rel.html_url || `https://github.com/${repo}/releases`,
+        summary: stripHtml(rel.name || '').slice(0, 200),
+        source: 'GitHub Releases',
+        tags: ['release'],
+        points: Array.isArray(rel.assets) ? rel.assets.length * 5 : 10,
+        publishedAt: iso(rel.published_at),
+      }, 'Tools'));
+    } catch {
+      // one dead repo shouldn't kill the batch
+    }
+  }
+  return out;
+});
+
+await collect('verge-tech', async () => {
+  const xml = await fetchText('https://www.theverge.com/rss/index.xml');
+  return parseRss(xml).slice(0, 8).map((item, i) => routed({
+    id: `verge-${item.link || i}`,
+    title: item.title.slice(0, 180),
+    url: item.link,
+    summary: item.description.slice(0, 280),
+    source: 'The Verge',
+    publishedAt: iso(item.pubDate),
+  }, 'Industry'));
+});
+
 /* ---------------- stale-fallback for failed sources ---------------- */
 
 const FALLBACK_SOURCES = {
@@ -1315,6 +1378,8 @@ const FALLBACK_SOURCES = {
   'hn-vuln': (s) => s === 'HN Vulnerability',
   'hf-daily-papers': (s) => s === 'HF Daily Papers',
   'osv-recent': (s) => s === 'OSV',
+  'tool-releases': (s) => s === 'GitHub Releases',
+  'verge-tech': (s) => s === 'The Verge',
 };
 for (const q of ['student discount', 'free credits', 'bug bounty', 'scholarship', 'beasiswa', 'lowongan kerja', 'diskon', 'IHSG', 'gempa bumi', 'startup indonesia', 'LPDP', 'kuliah gratis', 'fully funded scholarship', 'scholarship deadline', 'LLM release', 'CVE', 'zero-day', 'data breach']) {
   FALLBACK_SOURCES[`bluesky-${q}`] = (s) => s.startsWith('Bluesky @');

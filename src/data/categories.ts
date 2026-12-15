@@ -1,5 +1,6 @@
 import {
   Briefcase,
+  Cpu,
   Globe,
   GraduationCap,
   LayoutGrid,
@@ -7,6 +8,7 @@ import {
   Sparkles,
   Tag,
   TrendingUp,
+  Wrench,
   type LucideIcon,
 } from 'lucide-react';
 import type { SignalCategory, SignalItem } from '../types';
@@ -16,6 +18,8 @@ export const CATEGORY_ORDER: SignalCategory[] = [
   'Deal',
   'Job',
   'AI',
+  'Tools',
+  'Hardware',
   'Security',
   'Money',
   'Education',
@@ -67,6 +71,22 @@ export const CATEGORY_STYLE: Record<SignalCategory, CategoryStyle> = {
     icon: Sparkles,
     chipClass: 'bg-sysorange/15 text-sysorange',
   },
+  Tools: {
+    emoji: '🛠️',
+    label: 'Tools & DevKit',
+    short: 'Tools',
+    blurb: 'Dev tools, libraries, frameworks, CLIs and utilities worth adopting early.',
+    icon: Wrench,
+    chipClass: 'bg-sysgreen/15 text-sysgreen',
+  },
+  Hardware: {
+    emoji: '💻',
+    label: 'Hardware & Devices',
+    short: 'Hardware',
+    blurb: 'Chips, boards, devices and gadgets — specs, launches and teardowns.',
+    icon: Cpu,
+    chipClass: 'bg-sysorange/15 text-sysorange',
+  },
   Industry: {
     emoji: '🏭',
     label: 'Industry Pulse',
@@ -105,7 +125,7 @@ export const ALL_FEED_STYLE: CategoryStyle = {
 
 /**
  * Feed streams (tabs). Each category is its own subreddit-like feed; Edge is
- * the virtual cross-niche stream of watch-keyword hits. The 128k Router
+ * the virtual cross-niche stream of watch-keyword hits. The 1.2m Router
  * (src/lib/classify.ts + cron classifier) auto-assigns every signal's
  * category — users never sort manually.
  */
@@ -123,7 +143,7 @@ export function streamStyle(stream: FeedStream): CategoryStyle {
   if (stream === 'Edge') {
     return {
       emoji: '★',
-      label: 'Edge Hits by 128k Router',
+      label: 'Edge Hits by 1.2m Router',
       short: 'Edge',
       blurb: 'Signals matching your watch keywords — routed here automatically the moment they land.',
       icon: Sparkles,

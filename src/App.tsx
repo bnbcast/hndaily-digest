@@ -22,6 +22,7 @@ import {
   Sun,
 } from 'lucide-react';
 import { classifyText, matchedKeywords, routeRegion } from './lib/classify';
+import { autoTriageSnapshot } from './lib/autoTriage';
 import {
   fetchArbeitnowJobs,
   fetchBlueskySearch,
@@ -461,6 +462,25 @@ export default function App() {
   useEffect(() => {
     snapshotRef.current = snapshot;
   }, [snapshot]);
+
+  // 16234 AutoTriage: auto-corroborate / auto-verify / auto-flag on every
+  // snapshot batch. Memoized by a state key so identical batches skip work.
+  // Manual desk actions (Verify/Dispute/Corroborate) remain the backup and
+  // always win — auto rules never override human flags.
+  const triageKeyRef = useRef('');
+  const applyAutoTriage = (snap: WorkspaceSnapshot): WorkspaceSnapshot => {
+    const keyOf = (s: WorkspaceSnapshot) =>
+      s.signals
+        .map(
+          (x) =>
+            `${x.id}:${x.status}:${x.priority}:${x.corroboratingNodeIds.length}`
+        )
+        .join('|');
+    if (keyOf(snap) === triageKeyRef.current) return snap;
+    const result = autoTriageSnapshot(snap);
+    triageKeyRef.current = keyOf(result.snapshot);
+    return result.snapshot;
+  };
   const [staticPolling, setStaticPolling] = useState(false);
   const staticCycleRef = useRef(0);
   const staticInflightRef = useRef(false);
@@ -521,8 +541,11 @@ export default function App() {
   const runStaticPoll = useCallback(async (): Promise<{
     added: number;
     failures: number;
+    autoVerified: number;
+    autoCorroborated: number;
+    autoFlagged: number;
   }> => {
-    if (staticInflightRef.current) return { added: 0, failures: 0 };
+    if (staticInflightRef.current) return { added: 0, failures: 0, autoVerified: 0, autoCorroborated: 0, autoFlagged: 0 };
     staticInflightRef.current = true;
     setStaticPolling(true);
     try {
@@ -546,7 +569,7 @@ export default function App() {
         // Keep previous snapshot as base
       }
       if (!base) {
-        if (!prev) return { added: 0, failures: 1 };
+        if (!prev) return { added: 0, failures: 1, autoVerified: 0, autoCorroborated: 0, autoFlagged: 0 };
         base = prev;
       } else if (prev && prev.signals.length > 0) {
         // Union with the previous snapshot: a source hiccup this cycle never
@@ -638,7 +661,13 @@ export default function App() {
           sourceCooldownRef.current.set(name, now + cooldown);
         }
       });
-      const { state, added } = await mergeLiveItems(base, live, keywords);
+      const merged = await mergeLiveItems(base, live, keywords);
+      const triaged = autoTriageSnapshot(merged.state);
+      const state = triaged.snapshot;
+      const autoVerified = triaged.actions.filter((a) => a.type === 'verified').length;
+      const autoCorroborated = triaged.actions.filter((a) => a.type === 'corroborated').length;
+      const autoFlagged = triaged.actions.filter((a) => a.type === 'disputed').length;
+      const added = merged.added;
       staticCycleRef.current = (prev?.poller.totalCycles ?? 0) + 1;
       setSnapshot({
         ...state,
@@ -653,7 +682,7 @@ export default function App() {
         },
       });
       setStaticMode(true);
-      return { added, failures };
+      return { added, failures, autoVerified, autoCorroborated, autoFlagged };
     } finally {
       staticInflightRef.current = false;
       setStaticPolling(false);
@@ -714,7 +743,7 @@ export default function App() {
         try {
           const parsed = JSON.parse((event as MessageEvent).data) as WorkspaceSnapshot;
           if (active) {
-            setSnapshot(parsed);
+            setSnapshot(applyAutoTriage(parsed));
             setLoadError(null);
           }
         } catch {
@@ -732,7 +761,7 @@ export default function App() {
           throw new Error('Invalid /api/state payload — static fallback');
         }
         if (active) {
-          setSnapshot(data);
+          setSnapshot(applyAutoTriage(data));
           setLoadError(null);
           openEvents();
         }
@@ -745,7 +774,7 @@ export default function App() {
           const data = (await res.json()) as DailyJson;
           const snapshot = await buildStaticSnapshot(data, loadStoredKeywords());
           if (active) {
-            setSnapshot(snapshot);
+            setSnapshot(applyAutoTriage(snapshot));
             setStaticMode(true);
             setLoadError(null);
           }
@@ -804,12 +833,20 @@ export default function App() {
   const handlePollNow = async () => {
     if (staticMode) {
       const r = await runStaticPoll();
+      const autoBits = [
+        r.autoVerified ? `${r.autoVerified} auto-verified` : null,
+        r.autoCorroborated ? `${r.autoCorroborated} corroborated` : null,
+        r.autoFlagged ? `${r.autoFlagged} flagged` : null,
+      ]
+        .filter(Boolean)
+        .join(' · ');
       showToast(
-        r.added > 0
+        (r.added > 0
           ? `Live poll · ${r.added} new signal${r.added === 1 ? '' : 's'} routed by 16234.`
           : r.failures >= 8
             ? 'Live poll finished with source errors.'
-            : 'Live feeds checked — no new signals.'
+            : 'Live feeds checked — no new signals.') +
+          (autoBits ? ` 16234 AutoTriage: ${autoBits}.` : '')
       );
       return;
     }

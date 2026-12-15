@@ -470,6 +470,43 @@ export function platformOf(codename: string): string {
   return codename;
 }
 
+/**
+ * 16234 Advantage Score — how much edge an item carries right now:
+ * priority, trust status, watch-keyword (edge) hits, high-value tags
+ * (KEV/CVE/zero-day/funding/beasiswa…), heat (points/comments),
+ * corroboration count, route confidence — decayed by age so stale
+ * content can't masquerade as fresh advantage. Higher = see it sooner.
+ */
+export function advantageScore(s: SignalItem): number {
+  const ageH = Math.max(
+    0,
+    (Date.now() - new Date(s.createdAtIso).getTime()) / 3_600_000
+  );
+  let score = 0;
+  score += s.priority === 'Critical' ? 45 : s.priority === 'High' ? 22 : 0;
+  score += s.status === 'Verified' ? 26 : s.status === 'Corroborating' ? 12 : 0;
+  if (s.edgeMatch) score += 30;
+  score += Math.min(24, (s.autoMatchedKeywords?.length ?? 0) * 8);
+  const tags = s.tags ?? [];
+  if (tags.includes('KEV')) score += 35;
+  if (tags.includes('CVE')) score += 18;
+  if (tags.includes('zero-day')) score += 22;
+  if (tags.includes('exploit')) score += 16;
+  if (tags.includes('spyware') || tags.includes('ransomware') || tags.includes('malware')) score += 16;
+  if (tags.includes('funding') || tags.includes('IPO')) score += 14;
+  if (tags.includes('scholarship') || tags.includes('beasiswa')) score += 14;
+  if (tags.includes('bug bounty')) score += 12;
+  if (tags.includes('% off') || tags.includes('discount') || tags.includes('student discount')) score += 10;
+  score += Math.min(30, (s.points ?? 0) / 12);
+  score += Math.min(15, (s.comments ?? 0) / 25);
+  score += Math.min(21, s.corroboratingNodeIds.length * 7);
+  score += (s.routeConfidence ?? 0) * 10;
+  score *= 1 / (1 + ageH / 36);
+  if (ageH > 24 * 30) score *= 0.25;
+  else if (ageH > 24 * 7) score *= 0.6;
+  return Math.round(score);
+}
+
 /** Items that must surface early: high priority, verified, edge, KEV, hot. */
 export function isImportantSignal(s: SignalItem): boolean {
   return (
@@ -524,7 +561,7 @@ export function diversifyFeed<T>(
       ) {
         multiplier *= 0.05; // hard anti-flood: no 3rd consecutive same platform
       }
-      if (cand.important) multiplier *= 1.35;
+      if (cand.important) multiplier *= 1.6;
       const value = cand.score * multiplier;
       if (value > bestVal) {
         bestVal = value;
@@ -532,6 +569,33 @@ export function diversifyFeed<T>(
       }
     }
     selected.push(remaining.splice(bestIdx, 1)[0]);
+  }
+  // Head guarantee: the first page carries its share of important items
+  // (target 40% of the head, bounded by what's available) — swap the
+  // best missing important items in for the weakest non-important slots,
+  // without creating a same-platform triple at the insertion point.
+  const headSize = Math.min(10, selected.length);
+  const totalImportant = pool.filter((x) => x.important).length;
+  const target = Math.min(totalImportant, Math.ceil(headSize * 0.4));
+  let inHead = selected.slice(0, headSize).filter((x) => x.important).length;
+  if (inHead < target) {
+    const missing = selected.filter((x, idx) => idx >= headSize && x.important);
+    for (const cand of missing) {
+      if (inHead >= target) break;
+      for (let idx = headSize - 1; idx >= 0; idx -= 1) {
+        if (selected[idx].important) continue;
+        const prevP = selected[idx - 1]?.platform;
+        const nextP = selected[idx + 1]?.platform;
+        const next2P = selected[idx + 2]?.platform;
+        if (prevP === cand.platform && nextP === cand.platform) continue;
+        if (nextP === cand.platform && next2P === cand.platform) continue;
+        const candPos = selected.indexOf(cand);
+        selected[candPos] = selected[idx];
+        selected[idx] = cand;
+        inHead += 1;
+        break;
+      }
+    }
   }
   return selected.map((x) => x.item);
 }

@@ -84,6 +84,8 @@ export interface SignalItem {
   comments?: number;
   /** 16234 Router confidence in the niche assignment, 0..1. */
   routeConfidence?: number;
+  /** Why 16234 AutoTriage acted on this signal (auto-verified etc.), if any. */
+  autoNote?: string;
 }
 
 export type EntityType = 'Organization' | 'Key Figure' | 'Facility' | 'Topic';

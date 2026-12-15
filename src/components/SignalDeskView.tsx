@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import {
+  CheckCheck,
   CheckCircle2,
   ChevronLeft,
   Download,
@@ -18,6 +19,7 @@ import {
 import { Switch } from './ui/Switch';
 import { freshnessBadgeClass, getFreshnessInfo } from '../lib/freshness';
 import {
+  advantageScore,
   classifyText,
   diversifyFeed,
   isImportantSignal,
@@ -627,12 +629,13 @@ export function SignalDeskView({
     return diversifyFeed(
       list,
       (sig) =>
-        1 /
-        (1 +
-          Math.max(
-            0,
-            (Date.now() - new Date(sig.createdAtIso).getTime()) / 3_600_000
-          )),
+        advantageScore(sig) +
+        40 /
+          (1 +
+            Math.max(
+              0,
+              (Date.now() - new Date(sig.createdAtIso).getTime()) / 3_600_000
+            )),
       (sig) =>
         platformOf(nodeMap.get(sig.sourceNodeId)?.codename ?? 'Unknown source'),
       isImportantSignal
@@ -1019,6 +1022,24 @@ export function SignalDeskView({
             </>
           )}
         </div>
+        <div className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
+          <div className="text-secondary">
+            <span className="font-semibold text-label">16234 AutoTriage · ON</span>{' '}
+            auto-verifies corroborated &amp; registry signals, auto-flags
+            stale/low-trust — manual Verify / Dispute / Corroborate always wins.
+          </div>
+          <div className="tabular-nums text-tertiary">
+            Auto:{' '}
+            {signals.filter((s) => s.autoNote?.includes('auto-verified')).length}{' '}
+            verified ·{' '}
+            {
+              signals.filter((s) =>
+                s.disputeNote?.startsWith('16234 AutoTriage')
+              ).length
+            }{' '}
+            flagged
+          </div>
+        </div>
       </div>
 
       {/* Compact Metric Strip */}
@@ -1282,6 +1303,31 @@ export function SignalDeskView({
               {unreadCount}
             </span>
           </button>
+
+          {unreadCount > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                const trimmed = Array.from(
+                  new Set(signals.map((s) => s.id))
+                ).slice(-600);
+                setReadIds(new Set(trimmed));
+                try {
+                  window.localStorage.setItem(
+                    READ_STORAGE_KEY,
+                    JSON.stringify(trimmed)
+                  );
+                } catch {
+                  // in-memory only
+                }
+              }}
+              title="Clear all unread badges everywhere"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium rounded-[10px] bg-sysred/15 text-sysred transition-colors hover:bg-sysred/25 cursor-pointer"
+            >
+              <CheckCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              Mark all read
+            </button>
+          )}
 
           <button
             type="button"
@@ -1945,6 +1991,12 @@ export function SignalDeskView({
                 <div className="p-3 rounded-md bg-sysred/10 border border-sysred/40 text-xs text-sysred space-y-1">
                   <div className="font-medium text-sysred">Dispute Log</div>
                   <p>{selectedSignal.disputeNote}</p>
+                </div>
+              )}
+              {selectedSignal.autoNote && (
+                <div className="p-3 rounded-md bg-sysgreen/10 border border-sysgreen/40 text-xs text-sysgreen space-y-1">
+                  <div className="font-medium">16234 AutoTriage</div>
+                  <p>{selectedSignal.autoNote}</p>
                 </div>
               )}
 

@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BadgeCheck,
   Bookmark,
+  CheckCheck,
   CheckCircle2,
   ExternalLink,
   Flame,
@@ -27,6 +28,7 @@ import {
   getFreshnessInfo,
 } from '../lib/freshness';
 import {
+  advantageScore,
   classifyText,
   diversifyFeed,
   isImportantSignal,
@@ -150,23 +152,9 @@ function effectiveCategory(s: SignalItem): SignalCategory {
 }
 
 function forYouScore(s: SignalItem): number {
-  const ageH = Math.max(
-    0,
-    (Date.now() - new Date(s.createdAtIso).getTime()) / 3_600_000
-  );
-  let score = 100 / (1 + ageH / 6);
-  // Stale content must not masquerade as new: >7d is heavily demoted in For you
-  if (ageH > 24 * 30) score *= 0.03;
-  else if (ageH > 24 * 7) score *= 0.15;
-  else if (ageH > 24 * 2) score *= 0.5;
-  if (isEdgeSignal(s)) score += 40;
-  if (s.tags?.includes('KEV')) score += 30;
-  if (s.status === 'Verified') score += 25;
-  if (s.priority === 'Critical') score += 30;
-  else if (s.priority === 'High') score += 12;
-  score += Math.min(24, (s.points ?? 0) / 15);
-  score += s.corroboratingNodeIds.length * 3;
-  return score;
+  // 16234 Advantage Score (edge/trust/heat/corroboration/freshness) is the
+  // For You ranking — important, advantageous intel surfaces first.
+  return advantageScore(s);
 }
 
 const PAGE_SIZE = 15;
@@ -809,6 +797,22 @@ export function FeedView({
             <Star className="h-3.5 w-3.5" aria-hidden="true" />
             Important
           </button>
+          {signals.some((s) => !readIds.has(s.id)) && (
+            <button
+              type="button"
+              onClick={() => {
+                const all = new Set(signals.map((s) => s.id));
+                setReadIds(all);
+                saveIdSet(READ_STORAGE_KEY, all);
+              }}
+              title="Clear all unread badges everywhere"
+              className={`${chipToggle} bg-sysred/15 text-sysred hover:bg-sysred/25`}
+            >
+              <CheckCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              Mark all read ·{' '}
+              {signals.filter((s) => !readIds.has(s.id)).length}
+            </button>
+          )}
           <button
             type="button"
             aria-pressed={edgeOnly}
@@ -902,6 +906,7 @@ export function FeedView({
           const showThreadLine = expanded && sig.corroboratingNodeIds.length > 0;
           const eff = effMap.get(sig.id) ?? effectiveCategory(sig);
           const effStyle = streamStyle(eff);
+          const adv = advantageScore(sig);
           const isNew = newIds.has(sig.id);
           const allTags = Array.from(
             new Set([...(sig.tags ?? []), ...(sig.autoMatchedKeywords ?? [])])
@@ -1008,6 +1013,25 @@ export function FeedView({
                     )}
                     {isEdgeSignal(sig) && (
                       <span className="font-medium text-sysorange">★ Edge hit</span>
+                    )}
+                    {adv >= 70 && (
+                      <span
+                        className="inline-flex items-center gap-0.5 font-semibold text-sysorange"
+                        title="16234 advantage score — edge, trust, heat, corroboration and freshness combined"
+                      >
+                        <Zap className="h-3 w-3" aria-hidden="true" />
+                        Adv {adv}
+                      </span>
+                    )}
+                    {sig.autoNote && (
+                      <span className="font-medium text-sysgreen" title={sig.autoNote}>
+                        16234 auto-verified
+                      </span>
+                    )}
+                    {sig.status === 'Disputed' && sig.disputeNote?.startsWith('16234') && (
+                      <span className="font-medium text-sysred" title={sig.disputeNote}>
+                        16234 flagged
+                      </span>
                     )}
                   </div>
 

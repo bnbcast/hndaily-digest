@@ -1,278 +1,276 @@
 {
-  "generatedAt": "2026-12-15T16:38:17.514Z",
+  "generatedAt": "2026-12-15T16:48:05.699Z",
   "count": 120,
   "signals": [
     {
-      "id": "pypi-metergraph-core",
-      "title": "metergraph-core 0.9.20",
-      "url": "https://pypi.org/project/metergraph-core/0.9.20/",
+      "id": "pypi-tiksave-api",
+      "title": "tiksave-api 0.1.0",
+      "url": "https://pypi.org/project/tiksave-api/0.1.0/",
       "summary": "Stable PyPI release",
       "source": "PyPI RSS",
       "tags": [],
-      "publishedAt": "2026-12-15T16:37:59.000Z",
+      "publishedAt": "2026-12-15T16:47:42.000Z",
       "category": "Industry",
       "region": "Worldwide",
       "confidence": 0
     },
     {
-      "id": "pypi-emstest",
-      "title": "emstest 0.20.0",
-      "url": "https://pypi.org/project/emstest/0.20.0/",
+      "id": "pypi-evigauge-trace",
+      "title": "evigauge-trace 1.0.3",
+      "url": "https://pypi.org/project/evigauge-trace/1.0.3/",
       "summary": "Stable PyPI release",
       "source": "PyPI RSS",
       "tags": [],
-      "publishedAt": "2026-12-15T16:37:50.000Z",
+      "publishedAt": "2026-12-15T16:47:38.000Z",
       "category": "Industry",
       "region": "Worldwide",
       "confidence": 0
     },
     {
-      "id": "pypi-feincms3-api",
-      "title": "feincms3-api 0.7.0",
-      "url": "https://pypi.org/project/feincms3-api/0.7.0/",
-      "summary": "Stable PyPI release",
-      "source": "PyPI RSS",
-      "tags": [],
-      "publishedAt": "2026-12-15T16:37:49.000Z",
-      "category": "Industry",
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "pypi-ocr-farsi",
-      "title": "ocr-farsi 1.2.6",
-      "url": "https://pypi.org/project/ocr-farsi/1.2.6/",
-      "summary": "Stable PyPI release",
-      "source": "PyPI RSS",
-      "tags": [],
-      "publishedAt": "2026-12-15T16:37:48.000Z",
-      "category": "Industry",
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "pypi-spechatch",
-      "title": "spechatch 0.86.1",
-      "url": "https://pypi.org/project/spechatch/0.86.1/",
-      "summary": "Stable PyPI release",
-      "source": "PyPI RSS",
-      "tags": [],
-      "publishedAt": "2026-12-15T16:37:37.000Z",
-      "category": "Industry",
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "pypi-ontoforge",
-      "title": "ontoforge 3.11.0",
-      "url": "https://pypi.org/project/ontoforge/3.11.0/",
-      "summary": "Stable PyPI release",
-      "source": "PyPI RSS",
-      "tags": [],
-      "publishedAt": "2026-12-15T16:37:34.000Z",
-      "category": "Industry",
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "pypi-jwcrypto",
-      "title": "jwcrypto 1.6.4",
-      "url": "https://pypi.org/project/jwcrypto/1.6.4/",
-      "summary": "Stable PyPI release",
-      "source": "PyPI RSS",
-      "tags": [],
-      "publishedAt": "2026-12-15T16:37:31.000Z",
-      "category": "Industry",
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "pypi-vietquill",
-      "title": "vietquill 2.2.0",
-      "url": "https://pypi.org/project/vietquill/2.2.0/",
-      "summary": "Stable PyPI release",
-      "source": "PyPI RSS",
-      "tags": [],
-      "publishedAt": "2026-12-15T16:37:31.000Z",
-      "category": "Industry",
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "devto-5274343",
-      "title": "Persian as a main language in England and Wales: what Census 2021 shows",
-      "url": "https://dev.to/azizanapp/persian-as-a-main-language-in-england-and-wales-what-census-2021-shows-1a46",
-      "summary": "On Census Day, 21 March 2021, 87,713 usual residents aged 3 and over in England and Wales gave...",
+      "id": "devto-5274392",
+      "title": "The Block of Ten, the Ceiling, and the Log That Arrived Four Days Late",
+      "url": "https://dev.to/aibizautomation/the-block-of-ten-the-ceiling-and-the-log-that-arrived-four-days-late-64a",
+      "summary": "A support contract sells tickets by the month and billable tickets by the block. Fourteen monthly logs, one contract ceiling that lands exactly on the price, and three rows the gate refuses to bill because nobody submitted them.",
       "source": "DEV.to",
       "tags": [
-        "datascience",
-        "languages",
-        "research",
-        "uk"
+        "googleappsscript",
+        "googlesheets",
+        "gmail",
+        "abotwrotethis"
       ],
       "points": 0,
       "comments": 0,
-      "publishedAt": "2026-12-15T16:37:05.000Z",
-      "category": "Industry",
-      "region": "Europe",
-      "confidence": 0
-    },
-    {
-      "id": "devto-5274342",
-      "title": "I Audited Kling 4.5 Preview Pricing Across 20 Platforms (16 APIs + 10 Studios): The 11.9 Spread & 480p Draft Math",
-      "url": "https://dev.to/watchingyourback1/i-audited-kling-45-preview-pricing-across-20-platforms-16-apis-10-studios-the-119x-spread--3f14",
-      "summary": "When Kuaishou shipped Kling 4.5 Preview—bringing 3–45 second single-pass clips and always-on stereo...",
-      "source": "DEV.to",
-      "tags": [
-        "ai",
-        "video",
-        "api",
-        "pricing"
-      ],
-      "points": 0,
-      "comments": 0,
-      "publishedAt": "2026-12-15T16:37:01.000Z",
+      "publishedAt": "2026-12-15T16:47:37.000Z",
       "category": "Industry",
       "region": "Worldwide",
       "confidence": 0
     },
     {
-      "id": "devto-5274341",
-      "title": "Building LocalPDF Pro: 12 Free PDF Tools Running 100% Client-Side in the Browser",
-      "url": "https://dev.to/localpdfpro/building-localpdf-pro-12-free-pdf-tools-running-100-client-side-in-the-browser-4909",
-      "summary": "Whenever I needed to merge contracts, redact bank statements, or sign a quick PDF, I always hesitated...",
+      "id": "devto-5274391",
+      "title": "How to find a YouTuber's email (and 500 of them at once) with Python",
+      "url": "https://dev.to/mustapha11/how-to-find-a-youtubers-email-and-500-of-them-at-once-with-python-d0k",
+      "summary": "Disclosure: I built the Apify actor used in the last part of this post. It is a paid tool ($5 per...",
       "source": "DEV.to",
       "tags": [
-        "showdev",
-        "webdev",
-        "javascript",
-        "privacy"
+        "python",
+        "youtube",
+        "marketing",
+        "tutorial"
       ],
       "points": 0,
       "comments": 0,
-      "publishedAt": "2026-12-15T16:36:48.000Z",
+      "publishedAt": "2026-12-15T16:47:36.000Z",
       "category": "Industry",
       "region": "Worldwide",
       "confidence": 0
     },
     {
-      "id": "devto-5274340",
-      "title": "Claude adds widget creation for iOS and Android devices",
-      "url": "https://dev.to/madhavsharma99/claude-adds-widget-creation-for-ios-and-android-devices-54jc",
-      "summary": "Claude now lets users create custom widgets on iOS and Android, enabling mini‑apps that run locally...",
-      "source": "DEV.to",
+      "id": "pypi-rag-composer",
+      "title": "rag-composer 0.2.0",
+      "url": "https://pypi.org/project/rag-composer/0.2.0/",
+      "summary": "Stable PyPI release",
+      "source": "PyPI RSS",
       "tags": [
-        "technology",
-        "news",
-        "claude",
-        "adds",
-        "Claude"
+        "RAG"
       ],
-      "points": 0,
-      "comments": 0,
-      "publishedAt": "2026-12-15T16:36:27.000Z",
+      "publishedAt": "2026-12-15T16:47:36.000Z",
       "category": "AI",
       "region": "Worldwide",
       "confidence": 1
     },
     {
-      "id": "devto-5274339",
-      "title": "Upgrade VirtualBox now: Version 7.2.24 released with important security fixes",
-      "url": "https://dev.to/hacksgr/upgrade-virtualbox-now-version-7224-released-with-important-security-fixes-1eh",
-      "summary": "Oracle’s VirtualBox 7.2.24 release includes security fixes, while version 7.2.22 is listed as affected. The release notes do not identify the specific issu",
+      "id": "devto-5274390",
+      "title": "My Zero-Cost AI Automation Stack (Free Tiers Only)",
+      "url": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-33ka",
+      "summary": "My Zero Cost AI Automation Stack Free Tiers Only Running automation without spending money sounds like a gimmick until you actually map the ",
       "source": "DEV.to",
       "tags": [
-        "oracle",
-        "virtualbox",
-        "virtualization",
-        "extensionpack"
+        "ai",
+        "automation",
+        "AI"
       ],
       "points": 0,
       "comments": 0,
-      "publishedAt": "2026-12-15T16:36:27.000Z",
+      "publishedAt": "2026-12-15T16:47:29.000Z",
+      "category": "AI",
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "pypi-cadgen",
+      "title": "cadgen 0.11.29",
+      "url": "https://pypi.org/project/cadgen/0.11.29/",
+      "summary": "Stable PyPI release",
+      "source": "PyPI RSS",
+      "tags": [],
+      "publishedAt": "2026-12-15T16:47:29.000Z",
       "category": "Industry",
       "region": "Worldwide",
       "confidence": 0
     },
     {
-      "id": "devto-5274338",
-      "title": "Two defects in one shipped spreadsheet, and why my green tests missed both",
-      "url": "https://dev.to/taxlifenotes_kr/two-defects-in-one-shipped-spreadsheet-and-why-my-green-tests-missed-both-1hk7",
-      "summary": "Two defects shipped in the same spreadsheet, and neither of them came from a wrong number. Both were...",
+      "id": "devto-5274389",
+      "title": "Election & rally merchandise",
+      "url": "https://dev.to/rassproductions_4302c2a1/election-rally-merchandise-6g3",
+      "summary": "\"Election &amp; rally merchandise.\" Intro: \"T-shirts, topi, patka, flags, banners, badges and bags in...",
       "source": "DEV.to",
       "tags": [
-        "testing"
+        "ai",
+        "seo",
+        "productivity"
       ],
       "points": 0,
       "comments": 0,
-      "publishedAt": "2026-12-15T16:36:23.000Z",
+      "publishedAt": "2026-12-15T16:47:21.000Z",
       "category": "Industry",
       "region": "Worldwide",
       "confidence": 0
     },
     {
-      "id": "devto-5274337",
-      "title": "What does 75% accuracy mean when 20 tests are missing?",
-      "url": "https://dev.to/sunnychokshi/what-does-75-accuracy-mean-when-20-tests-are-missing-4bgo",
-      "summary": "I released Research Toolbox, a free set of ten browser tools. Here’s a small example you can...",
+      "id": "pypi-cad-server",
+      "title": "cad-server 0.11.29",
+      "url": "https://pypi.org/project/cad-server/0.11.29/",
+      "summary": "Stable PyPI release",
+      "source": "PyPI RSS",
+      "tags": [],
+      "publishedAt": "2026-12-15T16:47:19.000Z",
+      "category": "Industry",
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "pypi-cad-mcp",
+      "title": "cad-mcp 0.11.29",
+      "url": "https://pypi.org/project/cad-mcp/0.11.29/",
+      "summary": "Stable PyPI release",
+      "source": "PyPI RSS",
+      "tags": [],
+      "publishedAt": "2026-12-15T16:47:18.000Z",
+      "category": "Industry",
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "pypi-stelar-deploy",
+      "title": "stelar-deploy 0.1.22",
+      "url": "https://pypi.org/project/stelar-deploy/0.1.22/",
+      "summary": "Stable PyPI release",
+      "source": "PyPI RSS",
+      "tags": [],
+      "publishedAt": "2026-12-15T16:47:17.000Z",
+      "category": "Industry",
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "pypi-wsctrl",
+      "title": "wsctrl 1.0.3",
+      "url": "https://pypi.org/project/wsctrl/1.0.3/",
+      "summary": "Stable PyPI release",
+      "source": "PyPI RSS",
+      "tags": [],
+      "publishedAt": "2026-12-15T16:47:14.000Z",
+      "category": "Industry",
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "devto-5274387",
+      "title": "What Building Certifiers Look For in a Fire Engineering Brief",
+      "url": "https://dev.to/buildingcertifiers/what-building-certifiers-look-for-in-a-fire-engineering-brief-2i0i",
+      "summary": "A fire engineering brief sets the rules for everything that follows, from the performance analysis to...",
       "source": "DEV.to",
       "tags": [],
       "points": 0,
       "comments": 0,
-      "publishedAt": "2026-12-15T16:36:20.000Z",
+      "publishedAt": "2026-12-15T16:46:39.000Z",
       "category": "Industry",
       "region": "Worldwide",
       "confidence": 0
     },
     {
-      "id": "devto-5274336",
-      "title": "Whirlik 3.9.6 — Windows file search that now does a 10-second PC health check",
-      "url": "https://dev.to/_44a23bc4d223d597b6312/whirlik-396-windows-file-search-that-now-does-a-10-second-pc-health-check-4a97",
-      "summary": "I made Whirlik, a free beta Windows app for searching and organizing files. This is the 3.9.6...",
+      "id": "devto-5274386",
+      "title": "An NLI Model Scored the Same Clause 0.999, Then 0.241. What Does That Tell Us About Evaluating LLM Answers?",
+      "url": "https://dev.to/vedant_brahmbhatt_7be1822/an-nli-model-scored-the-same-clause-0999-then-0241-what-does-that-tell-us-about-evaluating-llm-18h3",
+      "summary": "The numbers in the title come from an example someone contributed to BOOTH, a small Python library I...",
       "source": "DEV.to",
       "tags": [
-        "windows",
-        "productivity",
-        "showdev",
-        "opensource"
+        "rag",
+        "python",
+        "llm",
+        "mcp",
+        "LLM"
+      ],
+      "points": 1,
+      "comments": 0,
+      "publishedAt": "2026-12-15T16:46:36.000Z",
+      "category": "AI",
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "devto-5274383",
+      "title": "How I fixed deep links and page metadata in a React app on Vercel",
+      "url": "https://dev.to/prabhatsingh9893/how-i-fixed-deep-links-and-page-metadata-in-a-react-app-on-vercel-lb1",
+      "summary": "Clicking through my React app worked. Opening /dashboard in a fresh tab returned a 404. And when I...",
+      "source": "DEV.to",
+      "tags": [
+        "react",
+        "webdev",
+        "seo",
+        "vite"
       ],
       "points": 0,
       "comments": 0,
-      "publishedAt": "2026-12-15T16:36:18.000Z",
+      "publishedAt": "2026-12-15T16:46:14.000Z",
       "category": "Industry",
       "region": "Worldwide",
       "confidence": 0
     },
     {
-      "id": "at://did:plc:orwzbpq5yws6fxtmwthduk5n/app.bsky.feed.post/3n4puufx4yk2k",
-      "title": "SOAS University of London invites applications for the Gaza Virtual Fellowship Programme",
-      "url": "https://bsky.app/profile/handsonheart.bsky.social/post/3n4puufx4yk2k",
-      "summary": "SOAS University of London invites applications for the Gaza Virtual Fellowship Programme\n\nThe programme aims to support the continuity of Palestinian academic research & scholarship amid the ongoing genocide in Gaza",
-      "source": "Bluesky @handsonheart.bsky.social",
+      "id": "devto-5274382",
+      "title": "Technical SEO Checks Developers Should Run Before Launch",
+      "url": "https://dev.to/creativeseoexpert/technical-seo-checks-developers-should-run-before-launch-elp",
+      "summary": "A fast site can still be hard to discover if basic technical SEO is missed. Before launch, developers...",
+      "source": "DEV.to",
+      "tags": [
+        "seo"
+      ],
       "points": 0,
-      "publishedAt": "2026-12-15T16:32:36.483Z",
+      "comments": 0,
+      "publishedAt": "2026-12-15T16:46:11.000Z",
+      "category": "Industry",
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:jwuez3x6ea2cr27zdfzmiklg/app.bsky.feed.post/3n4pviornr22s",
+      "title": "Gazan student shortlisted for Irish scholarship dies after airstrike",
+      "url": "https://bsky.app/profile/trinitynews.bsky.social/post/3n4pviornr22s",
+      "summary": "Gazan student shortlisted for Irish scholarship dies after airstrike\n\nA Gazan student who had hoped to study in Ireland has died from injuries sustained in an Israeli strike last Tuesday, RTÉ News has reported. 29-year-old Mohammed Al-Matrabi’i died in hospital on Saturday after being wounded in an…",
+      "source": "Bluesky @trinitynews.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-15T16:43:56.000Z",
       "category": "Education",
       "tags": [
-        "fellowship",
         "scholarship"
       ],
       "region": "Middle East",
       "confidence": 1
     },
     {
-      "id": "at://did:plc:vh6l65x4yev4775sfouic4ep/app.bsky.feed.post/3n4puudbdus2r",
-      "title": "This year we have 14 recipients of the Chancellor’s Office Residency Scholarship. Today we are proud to highlight Faith Whitton! Congratulations, Faith! You can learn more about th",
-      "url": "https://bsky.app/profile/eces-ssu.bsky.social/post/3n4puudbdus2r",
-      "summary": "This year we have 14 recipients of the Chancellor’s Office Residency Scholarship. Today we are proud to highlight Faith Whitton! Congratulations, Faith! You can learn more about the scholarship here: elp.calstate.edu/about-us/fin... @Sonoma State University",
-      "source": "Bluesky @eces-ssu.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-15T16:32:33.664Z",
-      "category": "Education",
-      "tags": [
-        "scholarship"
-      ],
+      "id": "hn-50906948",
+      "title": "Show HN: Upwind, an open-source adapter for running stock Next.js on Cloudflare",
+      "url": "https://github.com/arkorlab/upwind",
+      "summary": "2 points · 0 comments",
+      "source": "HN Funding",
+      "points": 2,
+      "comments": 0,
+      "publishedAt": "2026-12-15T16:31:33.000Z",
+      "category": "Industry",
+      "tags": [],
       "region": "Worldwide",
-      "confidence": 1
+      "confidence": 0
     },
     {
       "id": "ghsa-GHSA-3jf7-33vc-hgf4",
@@ -310,10 +308,10 @@
       "id": "hn-50906896",
       "title": "Amazon is stealing your voice",
       "url": "https://www.ericdidierbolton.com/amazon-is-stealing-your-voice/",
-      "summary": "4 points · 0 comments on Hacker News",
+      "summary": "16 points · 3 comments on Hacker News",
       "source": "Hacker News (Firebase)",
-      "points": 4,
-      "comments": 0,
+      "points": 16,
+      "comments": 3,
       "publishedAt": "2026-12-15T16:28:08.000Z",
       "category": "Industry",
       "tags": [],
@@ -388,10 +386,10 @@
       "id": "hn-50906571",
       "title": "Researcher releases iOS zero-day after no response from Apple",
       "url": "https://github.com/lostfnm/hotd0g",
-      "summary": "196 points · 42 comments on Hacker News",
+      "summary": "260 points · 67 comments on Hacker News",
       "source": "Hacker News (Firebase)",
-      "points": 196,
-      "comments": 42,
+      "points": 260,
+      "comments": 67,
       "publishedAt": "2026-12-15T16:03:32.000Z",
       "category": "Security",
       "tags": [
@@ -437,14 +435,44 @@
       "id": "hn-50906352",
       "title": "Spanish court has ordered Proton to comply with LaLiga's request and block sites",
       "url": "https://twitter.com/ProtonVPN/status/2132843995231666445",
-      "summary": "28 points · 7 comments on Hacker News",
-      "source": "Hacker News (Firebase)",
-      "points": 28,
-      "comments": 7,
+      "summary": "32 points · 12 comments",
+      "source": "Hacker News (Algolia)",
+      "points": 32,
+      "comments": 12,
       "publishedAt": "2026-12-15T15:46:38.000Z",
       "category": "Industry",
       "tags": [],
       "region": "Europe",
+      "confidence": 0
+    },
+    {
+      "id": "hn-50906326",
+      "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+      "url": "https://arxiv.org/abs/2612.19018",
+      "summary": "7 points · 0 comments on Hacker News",
+      "source": "Hacker News (Firebase)",
+      "points": 7,
+      "comments": 0,
+      "publishedAt": "2026-12-15T15:44:26.000Z",
+      "category": "AI",
+      "tags": [
+        "LLM"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "hn-50906148",
+      "title": "ZRuby: A Ruby Implementation in Zig",
+      "url": "https://github.com/tenderlove/zruby",
+      "summary": "3 points · 0 comments",
+      "source": "Hacker News (Algolia)",
+      "points": 3,
+      "comments": 0,
+      "publishedAt": "2026-12-15T15:31:05.000Z",
+      "category": "Industry",
+      "tags": [],
+      "region": "Worldwide",
       "confidence": 0
     },
     {
@@ -453,8 +481,8 @@
       "url": "https://news.ycombinator.com/item?id=50906074",
       "summary": "I&#x27;m a junior dev, and my productivity has gone crazy with new AI developments, but it&#x27;s also just expected growth. How do I make sure I&#x27;m not just a human proxy for my agents and can actually learn and grow the correct skills I need to stay in this field or just become smarter in gene",
       "source": "Hacker News (Firebase)",
-      "points": 76,
-      "comments": 79,
+      "points": 89,
+      "comments": 93,
       "publishedAt": "2026-12-15T15:26:14.000Z",
       "category": "AI",
       "tags": [
@@ -482,10 +510,10 @@
       "id": "hn-50905922",
       "title": "Perplexity: The Browser in the Agent API",
       "url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api",
-      "summary": "39 points · 15 comments on Hacker News",
+      "summary": "43 points · 20 comments on Hacker News",
       "source": "Hacker News (Firebase)",
-      "points": 39,
-      "comments": 15,
+      "points": 43,
+      "comments": 20,
       "publishedAt": "2026-12-15T15:13:59.000Z",
       "category": "Industry",
       "tags": [],
@@ -510,15 +538,45 @@
       "id": "hn-50905672",
       "title": "This Weight Does Not Spark Joy",
       "url": "https://ianbarber.blog/2026/11/18/this-weight-does-not-spark-joy/",
-      "summary": "28 points · 2 comments on Hacker News",
+      "summary": "34 points · 3 comments on Hacker News",
       "source": "Hacker News (Firebase)",
-      "points": 28,
-      "comments": 2,
+      "points": 34,
+      "comments": 3,
       "publishedAt": "2026-12-15T14:54:02.000Z",
       "category": "Industry",
       "tags": [],
       "region": "Worldwide",
       "confidence": 0
+    },
+    {
+      "id": "hn-50905670",
+      "title": "A Programmable Firewall for Linux",
+      "url": "https://pfw.sh/",
+      "summary": "10 points · 0 comments",
+      "source": "Hacker News (Algolia)",
+      "points": 10,
+      "comments": 0,
+      "publishedAt": "2026-12-15T14:53:59.000Z",
+      "category": "Industry",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "hn-50905666",
+      "title": "Go Contributions in the LLM Era",
+      "url": "https://go.dev/blog/llm-era",
+      "summary": "7 points · 0 comments",
+      "source": "Hacker News (Algolia)",
+      "points": 7,
+      "comments": 0,
+      "publishedAt": "2026-12-15T14:53:47.000Z",
+      "category": "AI",
+      "tags": [
+        "LLM"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
     },
     {
       "id": "hn-50905385",
@@ -552,20 +610,6 @@
       "confidence": 1
     },
     {
-      "id": "hn-50905316",
-      "title": "Show HN: Prodigy: A app to find co-founder and see funding programs 4u",
-      "url": "https://tryprodigy.app",
-      "summary": "1 points · 0 comments",
-      "source": "HN Funding",
-      "points": 1,
-      "comments": 0,
-      "publishedAt": "2026-12-15T14:26:46.000Z",
-      "category": "Money",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
       "id": "at://did:plc:wfp73zqkfrlaiq7tvbd7wxpe/app.bsky.feed.post/3n4pnpingsx2m",
       "title": "Syarat Daftar Beasiswa LPDP Jakarta, Wajib KTP DKI hingga Keluarga Kurang Mampu – Kompas https://opsiin.blogspot.com/2026/12/syarat-daftar-beasiswa-lpdp-jakarta.html",
       "url": "https://bsky.app/profile/opsiminfo.bsky.social/post/3n4pnpingsx2m",
@@ -596,12 +640,48 @@
       "confidence": 0
     },
     {
+      "id": "jobicy-169235-senior-pr-manager-europe-m-w-d",
+      "title": "Senior PR Manager, Europe (m/w/d) @ Wellhub",
+      "url": "https://jobicy.com/jobs/169235-senior-pr-manager-europe-m-w-d",
+      "summary": "Germany",
+      "source": "Jobicy",
+      "tags": [],
+      "publishedAt": "2026-12-15T13:45:52.000Z",
+      "category": "Job",
+      "region": "Europe",
+      "confidence": 0
+    },
+    {
+      "id": "jobicy-169233-senior-pr-manager-europe",
+      "title": "Senior PR Manager, Europe @ Wellhub",
+      "url": "https://jobicy.com/jobs/169233-senior-pr-manager-europe",
+      "summary": "UK",
+      "source": "Jobicy",
+      "tags": [],
+      "publishedAt": "2026-12-15T13:45:08.000Z",
+      "category": "Job",
+      "region": "Europe",
+      "confidence": 0
+    },
+    {
+      "id": "jobicy-169232-senior-engineering-manager-payments-100-remote-within-spain",
+      "title": "Senior Engineering Manager – Payments (100% Remote within Spain) @ Docplanner",
+      "url": "https://jobicy.com/jobs/169232-senior-engineering-manager-payments-100-remote-within-spain",
+      "summary": "Spain",
+      "source": "Jobicy",
+      "tags": [],
+      "publishedAt": "2026-12-15T13:44:39.000Z",
+      "category": "Job",
+      "region": "Europe",
+      "confidence": 0
+    },
+    {
       "id": "lobsters-1djqez",
       "title": "FreeBSD 15.2",
       "url": "https://www.freebsd.org/releases/15.2R/relnotes/",
-      "summary": "6 points · 0 comments",
+      "summary": "7 points · 0 comments",
       "source": "Lobsters",
-      "points": 6,
+      "points": 7,
       "comments": 0,
       "publishedAt": "2026-12-15T13:41:36.281Z",
       "category": "Industry",
@@ -625,111 +705,13 @@
       "confidence": 0
     },
     {
-      "id": "jobicy-169198-senior-analyst-relations-manager",
-      "title": "Senior Analyst Relations Manager @ Keyfactor, Inc.",
-      "url": "https://jobicy.com/jobs/169198-senior-analyst-relations-manager",
-      "summary": "USA",
-      "source": "Jobicy",
-      "tags": [],
-      "publishedAt": "2026-12-15T13:24:27.000Z",
-      "category": "Job",
-      "region": "Americas",
-      "confidence": 0
-    },
-    {
-      "id": "jobicy-169197-legal-counsel-fda-advertising-promotion",
-      "title": "Legal Counsel, FDA Advertising & Promotion @ Ro",
-      "url": "https://jobicy.com/jobs/169197-legal-counsel-fda-advertising-promotion",
-      "summary": "USA",
-      "source": "Jobicy",
-      "tags": [],
-      "publishedAt": "2026-12-15T13:24:24.000Z",
-      "category": "Job",
-      "region": "Americas",
-      "confidence": 0
-    },
-    {
-      "id": "jobicy-169194-senior-accountant-16",
-      "title": "Senior Accountant @ Armada",
-      "url": "https://jobicy.com/jobs/169194-senior-accountant-16",
-      "summary": "USA",
-      "source": "Jobicy",
-      "tags": [],
-      "publishedAt": "2026-12-15T13:23:33.000Z",
-      "category": "Job",
-      "region": "Americas",
-      "confidence": 0
-    },
-    {
-      "id": "jobicy-169193-senior-engineering-manager-data-platform",
-      "title": "Senior Engineering Manager, Data Platform @ brightwheel",
-      "url": "https://jobicy.com/jobs/169193-senior-engineering-manager-data-platform",
-      "summary": "USA",
-      "source": "Jobicy",
-      "tags": [],
-      "publishedAt": "2026-12-15T13:23:30.000Z",
-      "category": "Job",
-      "region": "Americas",
-      "confidence": 0
-    },
-    {
-      "id": "jobicy-169192-sr-analyst-ai-analytics",
-      "title": "Sr Analyst, AI Analytics @ hims &#038; hers",
-      "url": "https://jobicy.com/jobs/169192-sr-analyst-ai-analytics",
-      "summary": "USA",
-      "source": "Jobicy",
-      "tags": [
-        "AI"
-      ],
-      "publishedAt": "2026-12-15T13:23:28.000Z",
-      "category": "Job",
-      "region": "Americas",
-      "confidence": 1
-    },
-    {
-      "id": "jobicy-169191-mid-market-regional-sales-director",
-      "title": "Mid-Market Regional Sales Director @ Keyfactor, Inc.",
-      "url": "https://jobicy.com/jobs/169191-mid-market-regional-sales-director",
-      "summary": "USA",
-      "source": "Jobicy",
-      "tags": [],
-      "publishedAt": "2026-12-15T13:23:26.000Z",
-      "category": "Job",
-      "region": "Americas",
-      "confidence": 0
-    },
-    {
-      "id": "jobicy-169190-full-time-virtual-physician-salaried",
-      "title": "Full-Time, Virtual Physician (Salaried) @ Ro",
-      "url": "https://jobicy.com/jobs/169190-full-time-virtual-physician-salaried",
-      "summary": "USA",
-      "source": "Jobicy",
-      "tags": [],
-      "publishedAt": "2026-12-15T13:23:24.000Z",
-      "category": "Job",
-      "region": "Americas",
-      "confidence": 0
-    },
-    {
-      "id": "jobicy-169189-director-brand-partnerships",
-      "title": "Director, Brand Partnerships @ iSpot",
-      "url": "https://jobicy.com/jobs/169189-director-brand-partnerships",
-      "summary": "USA",
-      "source": "Jobicy",
-      "tags": [],
-      "publishedAt": "2026-12-15T13:23:21.000Z",
-      "category": "Job",
-      "region": "Americas",
-      "confidence": 0
-    },
-    {
       "id": "lobsters-jtfdpl",
       "title": "MNT Research: AI Policy",
       "url": "https://mntre.com/media/reform_md/2026-12-12-mnt-ai-policy.html",
-      "summary": "26 points · 1 comments",
+      "summary": "27 points · 2 comments",
       "source": "Lobsters",
-      "points": 26,
-      "comments": 1,
+      "points": 27,
+      "comments": 2,
       "publishedAt": "2026-12-15T13:21:48.154Z",
       "category": "AI",
       "tags": [
@@ -771,21 +753,6 @@
       "confidence": 0
     },
     {
-      "id": "usgs-us7000u6bq",
-      "title": "M 4.7 - 6 km NW of Sarangani, Philippines",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6bq",
-      "summary": "Magnitude 4.7 near 6 km NW of Sarangani, Philippines",
-      "source": "USGS Earthquakes",
-      "category": "Industry",
-      "region": "Southeast Asia",
-      "tags": [
-        "M4.7"
-      ],
-      "points": 118,
-      "publishedAt": "2026-12-15T13:01:21.038Z",
-      "confidence": 0
-    },
-    {
       "id": "at://did:plc:2at4z7mlk2lny3vwhwqjpdqy/app.bsky.feed.post/3n4phyucflc27",
       "title": "NIMO 15.6\" FHD R5 AI Student Laptop, Expandable to 4TB, 4 Cores up to 3.7GHz is priced well right now. Worth a look.",
       "url": "https://bsky.app/profile/dailydealdrop.bsky.social/post/3n4phyucflc27",
@@ -822,21 +789,6 @@
       "confidence": 1
     },
     {
-      "id": "usgs-us7000u6bi",
-      "title": "M 3.0 - 23 km ENE of Golfo de Santa Clara, Mexico",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6bi",
-      "summary": "Magnitude 3.0 near 23 km ENE of Golfo de Santa Clara, Mexico",
-      "source": "USGS Earthquakes",
-      "category": "Industry",
-      "region": "Americas",
-      "tags": [
-        "M3.0"
-      ],
-      "points": 75,
-      "publishedAt": "2026-12-15T12:18:42.029Z",
-      "confidence": 0
-    },
-    {
       "id": "at://did:plc:wfp73zqkfrlaiq7tvbd7wxpe/app.bsky.feed.post/3n4pfkk7bem2g",
       "title": "Pramono Atur Penerima LPDP Pusat dan Jakarta, Tak Bisa Dapat 2 Beasiswa – detik https://opsiin.blogspot.com/2026/12/pramono-atur-penerima-lpdp-pusat-dan.html",
       "url": "https://bsky.app/profile/opsiminfo.bsky.social/post/3n4pfkk7bem2g",
@@ -865,50 +817,6 @@
       ],
       "region": "Indonesia",
       "confidence": 1
-    },
-    {
-      "id": "hn-50903585",
-      "title": "Principles of Loop Engineering",
-      "url": "https://jonathannen.com/principles-of-loop-engineering/",
-      "summary": "338 points · 208 comments on Hacker News",
-      "source": "Hacker News (Firebase)",
-      "points": 338,
-      "comments": 208,
-      "publishedAt": "2026-12-15T11:35:41.000Z",
-      "category": "Industry",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "usgs-aka2026ytqitw",
-      "title": "M 3.3 - 10 km E of Deering, Alaska",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ytqitw",
-      "summary": "Magnitude 3.3 near 10 km E of Deering, Alaska",
-      "source": "USGS Earthquakes",
-      "category": "Industry",
-      "region": "Worldwide",
-      "tags": [
-        "M3.3"
-      ],
-      "points": 83,
-      "publishedAt": "2026-12-15T11:21:23.561Z",
-      "confidence": 0
-    },
-    {
-      "id": "usgs-us7000u6b8",
-      "title": "M 4.0 - 226 km W of Port McNeill, Canada",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6b8",
-      "summary": "Magnitude 4.0 near 226 km W of Port McNeill, Canada",
-      "source": "USGS Earthquakes",
-      "category": "Industry",
-      "region": "Americas",
-      "tags": [
-        "M4.0"
-      ],
-      "points": 100,
-      "publishedAt": "2026-12-15T11:21:21.991Z",
-      "confidence": 0
     },
     {
       "id": "at://did:plc:owo2l6v35uvk3axlrkz6d2wt/app.bsky.feed.post/3n4pd5bq23q2w",
@@ -1114,20 +1022,6 @@
       "confidence": 1
     },
     {
-      "id": "hn-50899866",
-      "title": "Kill Your Darlings: Your Network Edge Needs to Go",
-      "url": "https://taggart-tech.com/edge/",
-      "summary": "184 points · 94 comments",
-      "source": "Hacker News (Algolia)",
-      "points": 184,
-      "comments": 94,
-      "publishedAt": "2026-12-15T01:44:10.000Z",
-      "category": "Industry",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
       "id": "at://did:plc:rb33f3zckpcjnqnyeowb5tb7/app.bsky.feed.post/3n4ob57weph2n",
       "title": "NIMO 15.6'' AMD Ryzen 5 Student Laptop 32GB RAM, 1TB SSD Expandable to 2TB, Up, current price below. Worth a look.",
       "url": "https://bsky.app/profile/dealora.bsky.social/post/3n4ob57weph2n",
@@ -1172,7 +1066,7 @@
         "gemini",
         "AI lab"
       ],
-      "points": 3872,
+      "points": 3963,
       "publishedAt": "2026-12-15T00:03:35.000Z",
       "category": "AI",
       "region": "Worldwide",
@@ -1196,9 +1090,9 @@
     },
     {
       "id": "crypto-BTCUSDT-2026-12-15",
-      "title": "BTC/USDT -4.3% in 24h ($44.885,24)",
+      "title": "BTC/USDT -3.5% in 24h ($45.034,99)",
       "url": "https://www.binance.com/en/trade/BTCUSDT",
-      "summary": "Binance Vision 24h ticker · BTCUSDT momentum down 4.3%",
+      "summary": "Binance Vision 24h ticker · BTCUSDT momentum down 3.5%",
       "source": "Binance",
       "category": "Money",
       "region": "Worldwide",
@@ -1206,15 +1100,15 @@
         "crypto",
         "BTCUSDT"
       ],
-      "points": 43,
+      "points": 35,
       "publishedAt": "2026-12-15T00:00:00.000Z",
       "confidence": 0
     },
     {
       "id": "crypto-ETHUSDT-2026-12-15",
-      "title": "ETH/USDT -4.7% in 24h ($1.381,92)",
+      "title": "ETH/USDT -3.9% in 24h ($1.386,23)",
       "url": "https://www.binance.com/en/trade/ETHUSDT",
-      "summary": "Binance Vision 24h ticker · ETHUSDT momentum down 4.7%",
+      "summary": "Binance Vision 24h ticker · ETHUSDT momentum down 3.9%",
       "source": "Binance",
       "category": "Money",
       "region": "Worldwide",
@@ -1222,23 +1116,23 @@
         "crypto",
         "ETHUSDT"
       ],
-      "points": 47,
+      "points": 39,
       "publishedAt": "2026-12-15T00:00:00.000Z",
       "confidence": 0
     },
     {
-      "id": "crypto-XRPUSDT-2026-12-15",
-      "title": "XRP/USDT -3.4% in 24h ($0,7422)",
-      "url": "https://www.binance.com/en/trade/XRPUSDT",
-      "summary": "Binance Vision 24h ticker · XRPUSDT momentum down 3.4%",
+      "id": "crypto-DOGEUSDT-2026-12-15",
+      "title": "DOGE/USDT -4.5% in 24h ($0,0448)",
+      "url": "https://www.binance.com/en/trade/DOGEUSDT",
+      "summary": "Binance Vision 24h ticker · DOGEUSDT momentum down 4.5%",
       "source": "Binance",
       "category": "Money",
       "region": "Worldwide",
       "tags": [
         "crypto",
-        "XRPUSDT"
+        "DOGEUSDT"
       ],
-      "points": 34,
+      "points": 45,
       "publishedAt": "2026-12-15T00:00:00.000Z",
       "confidence": 0
     },
@@ -1342,6 +1236,20 @@
       "confidence": 1
     },
     {
+      "id": "remoteok-1138943",
+      "title": "Manager, Channel Sales - United Kingdom @ JumpCloud",
+      "url": "https://remoteOK.com/remote-jobs/remote-manager-channel-sales-united-kingdom-jumpcloud-1138943",
+      "summary": "UK Only · sales",
+      "source": "RemoteOK",
+      "tags": [
+        "sales"
+      ],
+      "publishedAt": "2026-12-14T16:40:24.000Z",
+      "category": "Job",
+      "region": "Europe",
+      "confidence": 0
+    },
+    {
       "id": "remoteok-1138942",
       "title": "Senior Technical Account Manager @ Paxos",
       "url": "https://remoteOK.com/remote-jobs/remote-senior-technical-account-manager-paxos-1138942",
@@ -1368,23 +1276,6 @@
         "copywriting"
       ],
       "publishedAt": "2026-12-14T16:00:16.000Z",
-      "category": "Job",
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "remoteok-1138937",
-      "title": "Platform Engineer @ Kagi",
-      "url": "https://remoteOK.com/remote-jobs/remote-platform-engineer-kagi-1138937",
-      "summary": "Remote · dev · engineer · programming",
-      "source": "RemoteOK",
-      "tags": [
-        "dev",
-        "engineer",
-        "programming",
-        "api"
-      ],
-      "publishedAt": "2026-12-14T15:17:14.000Z",
       "category": "Job",
       "region": "Worldwide",
       "confidence": 0
@@ -1420,7 +1311,7 @@
       "tags": [
         "paper"
       ],
-      "points": 23,
+      "points": 24,
       "publishedAt": "2026-12-14T00:00:00.000Z",
       "category": "AI",
       "region": "Worldwide",
@@ -1508,16 +1399,33 @@
       "id": "hf-model-deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "summary": "image-text-to-text · 22.018 downloads · 2.672 likes",
+      "summary": "image-text-to-text · 22.018 downloads · 2.678 likes",
       "source": "HF Models",
       "category": "AI",
       "region": "Worldwide",
       "tags": [
         "image-text-to-text"
       ],
-      "points": 2672,
+      "points": 2678,
       "publishedAt": "2026-12-12T15:40:56.000Z",
       "confidence": 1
+    },
+    {
+      "id": "npm-global-agent",
+      "title": "global-agent",
+      "url": "https://www.npmjs.com/package/global-agent",
+      "summary": "Global HTTP/HTTPS proxy configurable using environment variables.",
+      "source": "npm registry",
+      "tags": [
+        "http",
+        "global",
+        "proxy"
+      ],
+      "points": 10000,
+      "publishedAt": "2026-12-12T14:49:34.590Z",
+      "category": "Industry",
+      "region": "Worldwide",
+      "confidence": 0
     },
     {
       "id": "gh-anqimouty907-byte/coregold-usdt-vcc-china-indonesia-ai-cooperation-center-sea-ecommerce-guide",
@@ -1539,6 +1447,131 @@
       "confidence": 1
     },
     {
+      "id": "npm-@ai-sdk/openai",
+      "title": "@ai-sdk/openai",
+      "url": "https://www.npmjs.com/package/@ai-sdk/openai",
+      "summary": "OpenAI provider for the AI SDK — use OpenAI models in TypeScript with typed structured outputs, streaming, tool loops, and agents.",
+      "source": "npm registry",
+      "tags": [
+        "ai",
+        "ai-sdk",
+        "openai",
+        "AI lab",
+        "AI"
+      ],
+      "points": 10000,
+      "publishedAt": "2026-12-12T02:58:40.195Z",
+      "category": "AI",
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "npm-@ai-sdk/otel",
+      "title": "@ai-sdk/otel",
+      "url": "https://www.npmjs.com/package/@ai-sdk/otel",
+      "summary": "The **OpenTelemetry integration** for the [AI SDK](https://ai-sdk.dev/docs) collects tracing spans for AI SDK calls and sends them through your configured OpenTelemetry setup.",
+      "source": "npm registry",
+      "tags": [
+        "ai",
+        "opentelemetry",
+        "telemetry",
+        "AI"
+      ],
+      "points": 10000,
+      "publishedAt": "2026-12-12T02:58:09.438Z",
+      "category": "AI",
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "npm-@ai-sdk/mcp",
+      "title": "@ai-sdk/mcp",
+      "url": "https://www.npmjs.com/package/@ai-sdk/mcp",
+      "summary": "The **Model Context Protocol (MCP) client** for the [AI SDK](https://ai-sdk.dev/docs) lets you connect to MCP servers and use their tools with AI SDK functions like `generateText` and `streamText`.",
+      "source": "npm registry",
+      "tags": [
+        "ai",
+        "mcp",
+        "AI"
+      ],
+      "points": 10000,
+      "publishedAt": "2026-12-12T02:58:07.640Z",
+      "category": "AI",
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "npm-ai",
+      "title": "ai",
+      "url": "https://www.npmjs.com/package/ai",
+      "summary": "The TypeScript AI library by Vercel. Type-safe text, streaming, structured outputs, tool calling, agents, embeddings, images, audio, and video for any model via Vercel AI Gateway or direct provider packages.",
+      "source": "npm registry",
+      "tags": [
+        "ai",
+        "typescript",
+        "nodejs",
+        "AI"
+      ],
+      "points": 10000,
+      "publishedAt": "2026-12-12T02:57:48.346Z",
+      "category": "AI",
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "npm-@ai-sdk/provider-utils",
+      "title": "@ai-sdk/provider-utils",
+      "url": "https://www.npmjs.com/package/@ai-sdk/provider-utils",
+      "summary": "Shared utilities for implementing AI SDK providers and integrations in TypeScript.",
+      "source": "npm registry",
+      "tags": [
+        "ai",
+        "AI"
+      ],
+      "points": 10000,
+      "publishedAt": "2026-12-12T02:57:42.605Z",
+      "category": "AI",
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "npm-@ai-sdk/groq",
+      "title": "@ai-sdk/groq",
+      "url": "https://www.npmjs.com/package/@ai-sdk/groq",
+      "summary": "Groq provider for the AI SDK — use Groq models in TypeScript with typed structured outputs, streaming, tool loops, and agents.",
+      "source": "npm registry",
+      "tags": [
+        "ai",
+        "ai-sdk",
+        "groq",
+        "AI"
+      ],
+      "points": 10000,
+      "publishedAt": "2026-12-12T02:57:26.148Z",
+      "category": "AI",
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "npm-@ai-sdk/gateway",
+      "title": "@ai-sdk/gateway",
+      "url": "https://www.npmjs.com/package/@ai-sdk/gateway",
+      "summary": "Vercel AI Gateway provider for the AI SDK — call 100+ models from OpenAI, Anthropic, Google, and more with one API key, fallbacks, and observability.",
+      "source": "npm registry",
+      "tags": [
+        "ai",
+        "ai-sdk",
+        "gateway",
+        "AI lab",
+        "AI"
+      ],
+      "points": 10000,
+      "publishedAt": "2026-12-12T02:56:54.506Z",
+      "category": "AI",
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
       "id": "gh-anomalyco/blood",
       "title": "anomalyco/blood",
       "url": "https://github.com/anomalyco/blood",
@@ -1552,19 +1585,6 @@
       ],
       "points": 2005,
       "publishedAt": "2026-12-12T01:26:58.000Z",
-      "category": "Industry",
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "gh-petergpt/cpp-3d-styles",
-      "title": "petergpt/cpp-3d-styles",
-      "url": "https://github.com/petergpt/cpp-3d-styles",
-      "summary": "Explore 630 animation styles and 15 longer films. Find a look, study a shot and adapt the C++ to a new scene.",
-      "source": "GitHub Trending",
-      "tags": [],
-      "points": 1908,
-      "publishedAt": "2026-12-11T16:31:45.000Z",
       "category": "Industry",
       "region": "Worldwide",
       "confidence": 0
@@ -1656,6 +1676,23 @@
       ],
       "points": 300,
       "publishedAt": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": "gh-tiann/iDroid",
+      "title": "tiann/iDroid",
+      "url": "https://github.com/tiann/iDroid",
+      "summary": "Open an app. You're in iOS.",
+      "source": "GitHub Trending",
+      "tags": [
+        "android",
+        "ios",
+        "virtual-machine"
+      ],
+      "points": 13769,
+      "publishedAt": "2026-12-09T12:52:57.000Z",
+      "category": "Industry",
+      "region": "Worldwide",
+      "confidence": 0
     },
     {
       "id": "gh-AdhaRafi/antigravity-mcp-starter-pack",
@@ -1783,41 +1820,46 @@
       "confidence": 1
     },
     {
-      "id": "arbeitnow-engineering-manager-iam-berlin-61931",
-      "title": "Engineering Manager - IAM (f/m/d) @ Apaleo",
-      "url": "https://www.arbeitnow.com/jobs/companies/apaleo/engineering-manager-iam-berlin-61931",
-      "summary": "Berlin, Germany",
-      "source": "Arbeitnow",
-      "tags": [],
-      "publishedAt": "1970-01-21T19:15:45.929Z",
-      "category": "Job",
-      "region": "Europe",
-      "confidence": 0
-    },
-    {
-      "id": "arbeitnow-senior-project-process-manager-hr-operations-berlin-460370",
-      "title": "Senior Project & Process Manager – HR Operations (m/f/d) @ Flix",
-      "url": "https://www.arbeitnow.com/jobs/companies/flix/senior-project-process-manager-hr-operations-berlin-460370",
-      "summary": "Berlin, Berlin, Germany",
-      "source": "Arbeitnow",
-      "tags": [],
-      "publishedAt": "1970-01-21T19:15:45.928Z",
-      "category": "Job",
-      "region": "Europe",
-      "confidence": 0
-    },
-    {
-      "id": "arbeitnow-social-commerce-brand-growth-manager-berlin-493951",
-      "title": "Social Commerce & Brand Growth Manager (m/w/d) @ MAGYC DRINKS GmbH",
-      "url": "https://www.arbeitnow.com/jobs/companies/magyc-drinks-gmbh/social-commerce-brand-growth-manager-berlin-493951",
-      "summary": "Berlin · Online Marketing",
+      "id": "arbeitnow-associate-principal-incident-responder-204621",
+      "title": "Associate Principal Incident Responder @ Dragos",
+      "url": "https://www.arbeitnow.com/jobs/companies/dragos/associate-principal-incident-responder-204621",
+      "summary": "Remote · Professional Services",
       "source": "Arbeitnow",
       "tags": [
-        "Online Marketing"
+        "Professional Services"
       ],
-      "publishedAt": "1970-01-21T19:15:45.050Z",
+      "publishedAt": "1970-01-21T19:15:50.122Z",
       "category": "Job",
-      "region": "Europe",
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "arbeitnow-remote-senior-online-marketing-manager-hockenheim-185752",
+      "title": "Senior Online Marketing Manager @ Teaching Finance GmbH & Co. KG",
+      "url": "https://www.arbeitnow.com/jobs/companies/teaching-finance-gmbh-co-kg/remote-senior-online-marketing-manager-hockenheim-185752",
+      "summary": "Homeoffice · Marketing · Remote",
+      "source": "Arbeitnow",
+      "tags": [
+        "Marketing",
+        "Remote"
+      ],
+      "publishedAt": "1970-01-21T19:15:49.888Z",
+      "category": "Job",
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "arbeitnow-european-service-manager-frankfurt-253967",
+      "title": "European Service Manager @ Avk",
+      "url": "https://www.arbeitnow.com/jobs/companies/avk/european-service-manager-frankfurt-253967",
+      "summary": "Frankfurt · Service",
+      "source": "Arbeitnow",
+      "tags": [
+        "Service"
+      ],
+      "publishedAt": "1970-01-21T19:15:49.222Z",
+      "category": "Job",
+      "region": "Worldwide",
       "confidence": 0
     }
   ],
@@ -1867,7 +1909,7 @@
       },
       {
         "name": "bluesky-scholarship",
-        "count": 2
+        "count": 1
       },
       {
         "name": "bluesky-beasiswa",
@@ -1947,7 +1989,7 @@
       },
       {
         "name": "crypto-movers",
-        "count": 5
+        "count": 3
       },
       {
         "name": "sec-filings",
@@ -1959,190 +2001,190 @@
       "hacker-news-top": {
         "ok": true,
         "count": 15,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "hacker-news-frontpage": {
         "ok": true,
         "count": 10,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "hn-funding": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "hn-scholarships": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "hn-indonesia": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "usgs-earthquakes": {
         "ok": true,
         "count": 10,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "bluesky-student discount": {
         "ok": true,
         "count": 4,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "bluesky-free credits": {
         "ok": true,
         "count": 0,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "bluesky-bug bounty": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "bluesky-scholarship": {
         "ok": true,
-        "count": 2,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "count": 1,
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "bluesky-beasiswa": {
         "ok": true,
         "count": 7,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "bluesky-lowongan kerja": {
         "ok": true,
         "count": 7,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "bluesky-diskon": {
         "ok": true,
         "count": 7,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "cisa-kev": {
         "ok": true,
         "count": 12,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "github-advisories": {
         "ok": true,
         "count": 12,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "hf-models": {
         "ok": true,
         "count": 12,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "hf-papers": {
         "ok": true,
         "count": 10,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "devto-latest": {
         "ok": true,
         "count": 15,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "lobsters-hottest": {
         "ok": true,
         "count": 12,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "github-trending-repos": {
         "ok": true,
         "count": 15,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "github-indonesia-repos": {
         "ok": true,
         "count": 6,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "npm-recent": {
         "ok": true,
         "count": 12,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "remoteok-jobs": {
         "ok": true,
         "count": 12,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "arbeitnow-jobs": {
         "ok": true,
         "count": 12,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "jobicy-jobs": {
         "ok": true,
         "count": 15,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "openrouter-new-models": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "pypi-recent": {
         "ok": true,
         "count": 10,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "tldr-ai": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "tldr-tech": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "crypto-movers": {
         "ok": true,
-        "count": 5,
-        "lastOkIso": "2026-12-15T16:38:17.514Z",
+        "count": 3,
+        "lastOkIso": "2026-12-15T16:48:05.699Z",
         "consecutiveFailures": 0
       },
       "sec-filings": {
         "ok": false,
         "count": 0,
         "lastOkIso": null,
-        "consecutiveFailures": 2
+        "consecutiveFailures": 3
       }
     },
-    "fingerprint": "288a285c"
+    "fingerprint": "31a90506"
   }
 }

@@ -995,6 +995,22 @@ const CAP = 120;
 const perSource = new Map();
 const picked = [];
 const pickedSet = new Set();
+// Pass 0: guarantee slots for proven-important items (hot, KEV/CVE)
+// regardless of age or source — advantage intel must survive the cap.
+const importantPool = dedupedAll
+  .filter(
+    (s) =>
+      (s.points ?? 0) >= 150 ||
+      (s.tags ?? []).includes('KEV') ||
+      (s.tags ?? []).includes('CVE')
+  )
+  .sort((a, b) => (b.points ?? 0) - (a.points ?? 0));
+for (const s of importantPool) {
+  if (picked.length >= 12) break;
+  picked.push(s);
+  pickedSet.add(s);
+  perSource.set(s.source, (perSource.get(s.source) ?? 0) + 1);
+}
 for (const s of dedupedAll) {
   const c = perSource.get(s.source) ?? 0;
   if (c < 3) {

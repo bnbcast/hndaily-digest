@@ -105,7 +105,7 @@ export const ALL_FEED_STYLE: CategoryStyle = {
 
 /**
  * Feed streams (tabs). Each category is its own subreddit-like feed; Edge is
- * the virtual cross-niche stream of watch-keyword hits. The 16234 Router
+ * the virtual cross-niche stream of watch-keyword hits. The 128k Router
  * (src/lib/classify.ts + cron classifier) auto-assigns every signal's
  * category — users never sort manually.
  */
@@ -123,7 +123,7 @@ export function streamStyle(stream: FeedStream): CategoryStyle {
   if (stream === 'Edge') {
     return {
       emoji: '★',
-      label: 'Edge Hits by 16234 Router',
+      label: 'Edge Hits by 128k Router',
       short: 'Edge',
       blurb: 'Signals matching your watch keywords — routed here automatically the moment they land.',
       icon: Sparkles,

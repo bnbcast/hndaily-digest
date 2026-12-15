@@ -1,7 +1,7 @@
 import type { SignalItem, WorkspaceSnapshot } from '../types';
 
 /**
- * 16234 AutoTriage — automatic corroboration / verification / dispute
+ * 128k AutoTriage — automatic corroboration / verification / dispute
  * flagging for the Live Signal Desk.
  *
  * Manual actions always win: human-disputed signals are never
@@ -115,7 +115,13 @@ export function autoTriageSnapshot(input: WorkspaceSnapshot): AutoTriageResult {
 
   const now = Date.now();
   const isHumanDispute = (s: SignalItem) =>
-    Boolean(s.disputeNote && !s.disputeNote.startsWith('16234 AutoTriage'));
+    Boolean(
+      s.disputeNote &&
+        !s.disputeNote.startsWith('128k AutoTriage') &&
+        !s.disputeNote.startsWith('16234 AutoTriage') &&
+        !s.disputeNote.startsWith('8192 AutoTriage') &&
+        !s.disputeNote.startsWith('4096 AutoTriage')
+    );
 
   // ---- 2–4) Verify / dispute-flag / priority per signal ---------------
   for (const s of signals) {
@@ -157,7 +163,7 @@ export function autoTriageSnapshot(input: WorkspaceSnapshot): AutoTriageResult {
       const hotCorroborated = (s.points ?? 0) >= 300 && totalSources >= 2;
       if (authoritativeCritical || corroboratedTrust || hotCorroborated) {
         s.status = 'Verified';
-        s.autoNote = `16234 AutoTriage · auto-verified (${totalSources} source${totalSources === 1 ? '' : 's'} agreement)`;
+        s.autoNote = `128k AutoTriage · auto-verified (${totalSources} source${totalSources === 1 ? '' : 's'} agreement)`;
         actions.push({
           signalId: s.id,
           type: 'verified',
@@ -176,7 +182,7 @@ export function autoTriageSnapshot(input: WorkspaceSnapshot): AutoTriageResult {
         s.priority === 'Routine';
       if (lowTrust || staleUnverified || mateDisputed) {
         s.status = 'Disputed';
-        s.disputeNote = `16234 AutoTriage · ${
+        s.disputeNote = `128k AutoTriage · ${
           mateDisputed
             ? 'cluster mate disputed by analyst'
             : lowTrust

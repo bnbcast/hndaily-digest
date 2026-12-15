@@ -222,7 +222,7 @@ async function buildStaticSnapshot(
       const declared = STATIC_CATEGORIES.has(s.category ?? '')
         ? (s.category as SignalItem['category'])
         : undefined;
-      // 16234 Router: source-declared niche wins unless it's the catch-all,
+      // 128k Router: source-declared niche wins unless it's the catch-all,
       // in which case the classifier auto-routes by content.
       const category =
         declared && declared !== 'Industry' ? declared : cls.category;
@@ -297,7 +297,7 @@ function isActionableBluesky(title: string, fullText: string): boolean {
 
 /**
  * Merge browser-polled live items into a snapshot (static/Pages mode).
- * The 16234 Router auto-assigns each item's niche: a source-declared
+ * The 128k Router auto-assigns each item's niche: a source-declared
  * category wins unless it's the Industry catch-all, in which case the
  * content classifier decides. Users never sort anything manually.
  */
@@ -322,7 +322,7 @@ async function mergeLiveItems(
       codename: sourceName.slice(0, 64),
       kind: 'Open Registry',
       region: 'Always-On Bot',
-      channel: 'Browser live poll (16234 Router)',
+      channel: 'Browser live poll (128k Router)',
       defaultCategory: 'Industry',
       reliability: 'B',
       verifiedCount: 0,
@@ -463,7 +463,7 @@ export default function App() {
     snapshotRef.current = snapshot;
   }, [snapshot]);
 
-  // 16234 AutoTriage: auto-corroborate / auto-verify / auto-flag on every
+  // 128k AutoTriage: auto-corroborate / auto-verify / auto-flag on every
   // snapshot batch. Memoized by a state key so identical batches skip work.
   // Manual desk actions (Verify/Dispute/Corroborate) remain the backup and
   // always win — auto rules never override human flags.
@@ -534,7 +534,7 @@ export default function App() {
 
   /**
    * Static-mode (GitHub Pages) live poll: refetch daily.json (kept fresh by
-   * the 30-min cron) + browser-direct CORS feeds, merge with 16234 routing.
+   * the 30-min cron) + browser-direct CORS feeds, merge with 128k routing.
    * Light sources every ~90s; heavy (GitHub/HF/npm/jobs) >= 15 min;
    * OpenRouter's large catalog >= 45 min (invite-friendly cadences).
    */
@@ -816,7 +816,7 @@ export default function App() {
     [snapshot]
   );
 
-  // Per-niche counts using routed (16234) categories — Industry catch-all
+  // Per-niche counts using routed (128k) categories — Industry catch-all
   // items are re-routed by content classifier for display.
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -842,11 +842,11 @@ export default function App() {
         .join(' · ');
       showToast(
         (r.added > 0
-          ? `Live poll · ${r.added} new signal${r.added === 1 ? '' : 's'} routed by 16234.`
+          ? `Live poll · ${r.added} new signal${r.added === 1 ? '' : 's'} routed by 128k.`
           : r.failures >= 8
             ? 'Live poll finished with source errors.'
             : 'Live feeds checked — no new signals.') +
-          (autoBits ? ` 16234 AutoTriage: ${autoBits}.` : '')
+          (autoBits ? ` 128k AutoTriage: ${autoBits}.` : '')
       );
       return;
     }
@@ -1494,10 +1494,10 @@ export default function App() {
             </div>
           ))}
 
-          {/* Niche feeds — each is its own stream, auto-filled by the 16234 Router */}
+          {/* Niche feeds — each is its own stream, auto-filled by the 128k Router */}
           <div>
             <div className="px-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-tertiary">
-              Niche feeds · 16234 Router
+              Niche feeds · 128k Router
             </div>
             <div className="space-y-0.5">
               {(['All', ...CATEGORY_ORDER] as const).map((cat) => {
@@ -1669,7 +1669,7 @@ export default function App() {
                   className="mb-4 rounded-full border border-separator bg-surface px-3.5 py-2 text-[12px] font-medium text-secondary"
                 >
                   Static mode (GitHub Pages) — this tab polls live feeds every
-                  ~90s and the 16234 Router auto-sorts everything into its
+                  ~90s and the 128k Router auto-sorts everything into its
                   niche. Last check:{' '}
                   {snapshot.poller.lastCycleIso
                     ? new Date(snapshot.poller.lastCycleIso).toLocaleTimeString()

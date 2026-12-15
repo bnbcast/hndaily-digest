@@ -82,9 +82,9 @@ export interface SignalItem {
   points?: number;
   /** Source-native comment count when available. */
   comments?: number;
-  /** 16234 Router confidence in the niche assignment, 0..1. */
+  /** 128k Router confidence in the niche assignment, 0..1. */
   routeConfidence?: number;
-  /** Why 16234 AutoTriage acted on this signal (auto-verified etc.), if any. */
+  /** Why 128k AutoTriage acted on this signal (auto-verified etc.), if any. */
   autoNote?: string;
 }
 

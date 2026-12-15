@@ -7,7 +7,7 @@
  *
  *   node scripts/daily-update.mjs
  *
- * Writes public/daily.json. The 16234 Router below (weighted classifier +
+ * Writes public/daily.json. The 128k Router below (weighted classifier +
  * region routing, mirrored in src/lib/classify.ts) auto-assigns every
  * item's niche AND region: Indonesia / Southeast Asia / Asia / Middle
  * East / Europe / Africa / Oceania / Americas / Worldwide. A source-
@@ -82,7 +82,7 @@ try {
 }
 const prevHealth = prevPayload?.meta?.health ?? {};
 
-/* ---------------- 16234 Router classifier (mirror of src/lib/classify.ts) ---------------- */
+/* ---------------- 128k Router classifier (mirror of src/lib/classify.ts) ---------------- */
 
 const RULES = [
   ['Security', [

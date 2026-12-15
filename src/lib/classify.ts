@@ -1,7 +1,7 @@
 import type { SignalCategory, SignalItem } from '../types';
 
 /**
- * 16234 Router — weighted keyword classifier (zero-dependency).
+ * 128k Router — weighted keyword classifier (zero-dependency).
  *
  * Every pattern carries a weight (strong=3, medium=2, weak=1). Category
  * score = sum of matched pattern weights; winner takes the niche, ties
@@ -216,7 +216,7 @@ export function matchedKeywords(text: string, keywords: string[]): string[] {
   return keywords.filter((k) => k.trim() && matchesKeyword(text, k.trim()));
 }
 
-/* ---------------- Region routing (16234) ---------------- */
+/* ---------------- Region routing (128k) ---------------- */
 
 export const REGIONS = [
   'Worldwide',
@@ -457,7 +457,7 @@ export function routeRegion(text: string, declared?: string | null): RegionLabel
   return normalizeRegion(declared) ?? 'Worldwide';
 }
 
-/* ---------------- Feed diversification (16234) ---------------- */
+/* ---------------- Feed diversification (128k) ---------------- */
 
 /** Platform family of a source codename (many handles ≈ one platform). */
 export function platformOf(codename: string): string {
@@ -471,7 +471,7 @@ export function platformOf(codename: string): string {
 }
 
 /**
- * 16234 Advantage Score — how much edge an item carries right now:
+ * 128k Advantage Score — how much edge an item carries right now:
  * priority, trust status, watch-keyword (edge) hits, high-value tags
  * (KEV/CVE/zero-day/funding/beasiswa…), heat (points/comments),
  * corroboration count, route confidence — decayed by age so stale

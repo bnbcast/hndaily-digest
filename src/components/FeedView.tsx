@@ -142,7 +142,7 @@ function saveIdSet(key: string, ids: Set<string>) {
 }
 
 /**
- * 16234 Router (display side): the catch-all Industry bucket is re-routed by
+ * 128k Router (display side): the catch-all Industry bucket is re-routed by
  * content classification so every signal surfaces in its true niche feed.
  */
 function effectiveCategory(s: SignalItem): SignalCategory {
@@ -152,7 +152,7 @@ function effectiveCategory(s: SignalItem): SignalCategory {
 }
 
 function forYouScore(s: SignalItem): number {
-  // 16234 Advantage Score (edge/trust/heat/corroboration/freshness) is the
+  // 128k Advantage Score (edge/trust/heat/corroboration/freshness) is the
   // For You ranking — important, advantageous intel surfaces first.
   return advantageScore(s);
 }
@@ -235,14 +235,14 @@ export function FeedView({
     [nodes]
   );
 
-  // Routed category per signal (16234 Router), computed once per snapshot
+  // Routed category per signal (128k Router), computed once per snapshot
   const effMap = useMemo(() => {
     const map = new Map<string, SignalCategory>();
     for (const s of signals) map.set(s.id, effectiveCategory(s));
     return map;
   }, [signals]);
 
-  // Routed region per signal (16234) — Indonesia/SEA/Asia/…/Worldwide
+  // Routed region per signal (128k) — Indonesia/SEA/Asia/…/Worldwide
   const regionMap = useMemo(() => {
     const map = new Map<string, string>();
     for (const s of signals) {
@@ -563,7 +563,7 @@ export function FeedView({
         <div className="rounded-[16px] border border-separator bg-surface p-4">
           <div className="flex items-center gap-1.5 text-[13px] font-bold text-label">
             <Zap className="h-4 w-4 text-sysorange" aria-hidden="true" />
-            16234 Router
+            128k Router
           </div>
           <p className="mt-1.5 text-[12px] leading-relaxed text-secondary">
             Every signal is auto-filed into its niche by content — nothing
@@ -601,7 +601,7 @@ export function FeedView({
       <div className="material-toolbar sticky top-[52px] z-20 border-b border-separator">
         <div
           role="tablist"
-          aria-label="Niche feeds (16234 Router)"
+          aria-label="Niche feeds (128k Router)"
           className="scrollbar-none flex overflow-x-auto px-2"
         >
           {FEED_STREAMS.map((id) => {
@@ -647,7 +647,7 @@ export function FeedView({
         </div>
       </div>
 
-      {/* New posts pill (appears when the 16234 Router drops fresh intel here) */}
+      {/* New posts pill (appears when the 128k Router drops fresh intel here) */}
       {newIds.size > 0 && (
         <div className="flex justify-center border-b border-separator px-4 py-2 animate-rise">
           <button
@@ -711,7 +711,7 @@ export function FeedView({
               title="Every signal is auto-sorted into its niche — nothing is filed manually"
             >
               <Zap className="h-3 w-3" aria-hidden="true" />
-              16234 Router
+              128k Router
             </span>
           </div>
           <p className="mt-1 text-[14px] leading-relaxed text-secondary">
@@ -890,7 +890,7 @@ export function FeedView({
           <p className="mx-auto mt-1.5 max-w-sm text-[14px] leading-relaxed text-secondary">
             {signals.length === 0
               ? 'Live feeds are polling — the first signals will stream in here automatically.'
-              : 'The 16234 Router files new intel here the moment it matches this niche. Try another tab or clear filters.'}
+              : 'The 128k Router files new intel here the moment it matches this niche. Try another tab or clear filters.'}
           </p>
         </div>
       ) : (
@@ -987,7 +987,7 @@ export function FeedView({
                   </div>
                   <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 truncate text-[13px] text-tertiary">
                     <span
-                      title={`16234 Router → ${effStyle.short}${sig.routeConfidence ? ` · ${Math.round(sig.routeConfidence * 100)}% confidence` : ''}`}
+                      title={`128k Router → ${effStyle.short}${sig.routeConfidence ? ` · ${Math.round(sig.routeConfidence * 100)}% confidence` : ''}`}
                       className={`shrink-0 rounded-full px-1.5 py-px text-[10px] font-semibold ${effStyle.chipClass}`}
                     >
                       {effStyle.short}
@@ -1008,7 +1008,7 @@ export function FeedView({
                     )}
                     {eff !== sig.category && (
                       <span className="font-medium text-sysorange" title="Auto-routed out of the Industry catch-all by content">
-                        16234 routed
+                        128k routed
                       </span>
                     )}
                     {isEdgeSignal(sig) && (
@@ -1017,7 +1017,7 @@ export function FeedView({
                     {adv >= 70 && (
                       <span
                         className="inline-flex items-center gap-0.5 font-semibold text-sysorange"
-                        title="16234 advantage score — edge, trust, heat, corroboration and freshness combined"
+                        title="128k advantage score — edge, trust, heat, corroboration and freshness combined"
                       >
                         <Zap className="h-3 w-3" aria-hidden="true" />
                         Adv {adv}
@@ -1025,12 +1025,12 @@ export function FeedView({
                     )}
                     {sig.autoNote && (
                       <span className="font-medium text-sysgreen" title={sig.autoNote}>
-                        16234 auto-verified
+                        128k auto-verified
                       </span>
                     )}
-                    {sig.status === 'Disputed' && sig.disputeNote?.startsWith('16234') && (
+                    {sig.status === 'Disputed' && sig.disputeNote?.startsWith('128k') && (
                       <span className="font-medium text-sysred" title={sig.disputeNote}>
-                        16234 flagged
+                        128k flagged
                       </span>
                     )}
                   </div>

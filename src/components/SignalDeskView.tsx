@@ -209,7 +209,7 @@ function isSafeExternalLink(url?: string): boolean {
   }
 }
 
-/** 16234 Router (display side): re-route the Industry catch-all by content. */
+/** 128k Router (display side): re-route the Industry catch-all by content. */
 function effectiveCategory(sig: SignalItem): SignalCategory {
   return sig.category !== 'Industry'
     ? sig.category
@@ -884,7 +884,7 @@ export function SignalDeskView({
           <p className="text-sm text-secondary max-w-2xl">
             Real-time 24/7 feed ingestion from active RSS, GeoJSON, and JSON
             sensors plus external webhook tips—with SHA-256 deduplication,
-            automatic dossier matching, and NATO Admiralty grading. The 16234 Router
+            automatic dossier matching, and NATO Admiralty grading. The 128k Router
             auto-sorts every signal into its niche feed — no manual filing.
           </p>
         </div>
@@ -1024,7 +1024,7 @@ export function SignalDeskView({
         </div>
         <div className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
           <div className="text-secondary">
-            <span className="font-semibold text-label">16234 AutoTriage · ON</span>{' '}
+            <span className="font-semibold text-label">128k AutoTriage · ON</span>{' '}
             auto-verifies corroborated &amp; registry signals, auto-flags
             stale/low-trust — manual Verify / Dispute / Corroborate always wins.
           </div>
@@ -1034,7 +1034,7 @@ export function SignalDeskView({
             verified ·{' '}
             {
               signals.filter((s) =>
-                s.disputeNote?.startsWith('16234 AutoTriage')
+                s.disputeNote?.startsWith('128k AutoTriage')
               ).length
             }{' '}
             flagged
@@ -1214,7 +1214,7 @@ export function SignalDeskView({
         <div className="flex flex-wrap items-center gap-2">
           <div
             role="tablist"
-            aria-label="Niche feeds (16234 Router)"
+            aria-label="Niche feeds (128k Router)"
             className="scrollbar-none inline-flex max-w-full items-center gap-0.5 overflow-x-auto p-0.5 bg-fill rounded-[10px]"
           >
             {(['All', ...CATEGORY_ORDER] as const).map((cat) => {
@@ -1270,7 +1270,7 @@ export function SignalDeskView({
           </select>
 
           <select
-            aria-label="Filter by region (16234 Router)"
+            aria-label="Filter by region (128k Router)"
             value={regionFilter}
             onChange={(e) => setRegionFilter(e.target.value)}
             className="px-2.5 py-1.5 text-[13px] bg-input border border-separator rounded-[10px] text-label focus:border-accent focus:outline-none cursor-pointer"
@@ -1995,7 +1995,7 @@ export function SignalDeskView({
               )}
               {selectedSignal.autoNote && (
                 <div className="p-3 rounded-md bg-sysgreen/10 border border-sysgreen/40 text-xs text-sysgreen space-y-1">
-                  <div className="font-medium">16234 AutoTriage</div>
+                  <div className="font-medium">128k AutoTriage</div>
                   <p>{selectedSignal.autoNote}</p>
                 </div>
               )}

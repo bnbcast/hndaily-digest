@@ -12,6 +12,7 @@ import {
   Radio,
   Repeat2,
   Search,
+  Star,
   TrendingUp,
   Zap,
 } from 'lucide-react';
@@ -25,7 +26,14 @@ import {
   freshnessBadgeClass,
   getFreshnessInfo,
 } from '../lib/freshness';
-import { classifyText, REGIONS, routeRegion } from '../lib/classify';
+import {
+  classifyText,
+  diversifyFeed,
+  isImportantSignal,
+  platformOf,
+  REGIONS,
+  routeRegion,
+} from '../lib/classify';
 import {
   FEED_STREAMS,
   isEdgeSignal,
@@ -132,7 +140,7 @@ function saveIdSet(key: string, ids: Set<string>) {
 }
 
 /**
- * 8192 Router (display side): the catch-all Industry bucket is re-routed by
+ * 16234 Router (display side): the catch-all Industry bucket is re-routed by
  * content classification so every signal surfaces in its true niche feed.
  */
 function effectiveCategory(s: SignalItem): SignalCategory {
@@ -187,6 +195,7 @@ export function FeedView({
   const [verifiedOnly, setVerifiedOnly] = useState(false);
   const [edgeOnly, setEdgeOnly] = useState(false);
   const [freshOnly, setFreshOnly] = useState(false);
+  const [importantOnly, setImportantOnly] = useState(false);
   const [regionFilter, setRegionFilter] = useState<string>('All regions');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
@@ -209,7 +218,7 @@ export function FeedView({
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [stream, sortTab, query, verifiedOnly, edgeOnly, freshOnly, regionFilter]);
+  }, [stream, sortTab, query, verifiedOnly, edgeOnly, freshOnly, regionFilter, importantOnly]);
 
   // Jump back to top when switching niche feeds
   useEffect(() => {
@@ -238,14 +247,14 @@ export function FeedView({
     [nodes]
   );
 
-  // Routed category per signal (8192 Router), computed once per snapshot
+  // Routed category per signal (16234 Router), computed once per snapshot
   const effMap = useMemo(() => {
     const map = new Map<string, SignalCategory>();
     for (const s of signals) map.set(s.id, effectiveCategory(s));
     return map;
   }, [signals]);
 
-  // Routed region per signal (8192) — Indonesia/SEA/Asia/…/Worldwide
+  // Routed region per signal (16234) — Indonesia/SEA/Asia/…/Worldwide
   const regionMap = useMemo(() => {
     const map = new Map<string, string>();
     for (const s of signals) {
@@ -318,6 +327,7 @@ export function FeedView({
       )
         return false;
       if (verifiedOnly && s.status !== 'Verified') return false;
+      if (importantOnly && !isImportantSignal(s)) return false;
       if (edgeOnly && !isEdgeSignal(s)) return false;
       if (freshOnly && Date.now() - new Date(s.createdAtIso).getTime() > 24 * 60 * 60 * 1000)
         return false;
@@ -330,14 +340,22 @@ export function FeedView({
         return false;
       return true;
     });
+    // Diversity re-rank: interleave platforms so one source can't flood
+    // the tab, and float important items up where they're seen easily.
+    const platformOfSig = (s: SignalItem) =>
+      platformOf(nodeMap.get(s.sourceNodeId)?.codename ?? 'Unknown source');
     if (sortTab === 'foryou') {
-      return [...list].sort((a, b) => forYouScore(b) - forYouScore(a));
+      return diversifyFeed(list, forYouScore, platformOfSig, isImportantSignal);
     }
-    return [...list].sort(
-      (a, b) =>
-        new Date(b.createdAtIso).getTime() - new Date(a.createdAtIso).getTime()
-    );
-  }, [signals, stream, sortTab, query, nodeMap, freshOnly, verifiedOnly, edgeOnly, effMap, regionFilter, regionMap]);
+    const recencyScore = (s: SignalItem) =>
+      1 /
+      (1 +
+        Math.max(
+          0,
+          (Date.now() - new Date(s.createdAtIso).getTime()) / 3_600_000
+        ));
+    return diversifyFeed(list, recencyScore, platformOfSig, isImportantSignal);
+  }, [signals, stream, sortTab, query, nodeMap, freshOnly, verifiedOnly, edgeOnly, effMap, regionFilter, regionMap, importantOnly]);
 
   const visible = feedSignals.slice(0, visibleCount);
 
@@ -401,8 +419,12 @@ export function FeedView({
       .slice(0, 8);
   }, [signals]);
 
-  const edgeNow = useMemo(
-    () => signals.filter((s) => isEdgeSignal(s)).slice(0, 3),
+  const importantNow = useMemo(
+    () =>
+      signals
+        .filter((s) => isImportantSignal(s))
+        .sort((a, b) => forYouScore(b) - forYouScore(a))
+        .slice(0, 3),
     [signals]
   );
 
@@ -553,7 +575,7 @@ export function FeedView({
         <div className="rounded-[16px] border border-separator bg-surface p-4">
           <div className="flex items-center gap-1.5 text-[13px] font-bold text-label">
             <Zap className="h-4 w-4 text-sysorange" aria-hidden="true" />
-            8192 Router
+            16234 Router
           </div>
           <p className="mt-1.5 text-[12px] leading-relaxed text-secondary">
             Every signal is auto-filed into its niche by content — nothing
@@ -591,7 +613,7 @@ export function FeedView({
       <div className="material-toolbar sticky top-[52px] z-20 border-b border-separator">
         <div
           role="tablist"
-          aria-label="Niche feeds (8192 Router)"
+          aria-label="Niche feeds (16234 Router)"
           className="scrollbar-none flex overflow-x-auto px-2"
         >
           {FEED_STREAMS.map((id) => {
@@ -637,7 +659,7 @@ export function FeedView({
         </div>
       </div>
 
-      {/* New posts pill (appears when the 8192 Router drops fresh intel here) */}
+      {/* New posts pill (appears when the 16234 Router drops fresh intel here) */}
       {newIds.size > 0 && (
         <div className="flex justify-center border-b border-separator px-4 py-2 animate-rise">
           <button
@@ -701,7 +723,7 @@ export function FeedView({
               title="Every signal is auto-sorted into its niche — nothing is filed manually"
             >
               <Zap className="h-3 w-3" aria-hidden="true" />
-              8192 Router
+              16234 Router
             </span>
           </div>
           <p className="mt-1 text-[14px] leading-relaxed text-secondary">
@@ -773,6 +795,19 @@ export function FeedView({
           >
             <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
             Verified
+          </button>
+          <button
+            type="button"
+            aria-pressed={importantOnly}
+            onClick={() => setImportantOnly((v) => !v)}
+            className={`${chipToggle} ${
+              importantOnly
+                ? 'bg-label text-app'
+                : 'bg-fill text-secondary hover:text-label'
+            }`}
+          >
+            <Star className="h-3.5 w-3.5" aria-hidden="true" />
+            Important
           </button>
           <button
             type="button"
@@ -851,7 +886,7 @@ export function FeedView({
           <p className="mx-auto mt-1.5 max-w-sm text-[14px] leading-relaxed text-secondary">
             {signals.length === 0
               ? 'Live feeds are polling — the first signals will stream in here automatically.'
-              : 'The 8192 Router files new intel here the moment it matches this niche. Try another tab or clear filters.'}
+              : 'The 16234 Router files new intel here the moment it matches this niche. Try another tab or clear filters.'}
           </p>
         </div>
       ) : (
@@ -947,7 +982,7 @@ export function FeedView({
                   </div>
                   <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 truncate text-[13px] text-tertiary">
                     <span
-                      title={`8192 Router → ${effStyle.short}${sig.routeConfidence ? ` · ${Math.round(sig.routeConfidence * 100)}% confidence` : ''}`}
+                      title={`16234 Router → ${effStyle.short}${sig.routeConfidence ? ` · ${Math.round(sig.routeConfidence * 100)}% confidence` : ''}`}
                       className={`shrink-0 rounded-full px-1.5 py-px text-[10px] font-semibold ${effStyle.chipClass}`}
                     >
                       {effStyle.short}
@@ -968,7 +1003,7 @@ export function FeedView({
                     )}
                     {eff !== sig.category && (
                       <span className="font-medium text-sysorange" title="Auto-routed out of the Industry catch-all by content">
-                        8192 routed
+                        16234 routed
                       </span>
                     )}
                     {isEdgeSignal(sig) && (
@@ -1278,14 +1313,14 @@ export function FeedView({
           </section>
         )}
 
-        {edgeNow.length > 0 && (
+        {importantNow.length > 0 && (
           <section className="rounded-[16px] border border-separator bg-surface p-4">
             <h2 className="flex items-center gap-1.5 text-[13px] font-bold text-label">
               <Zap className="h-4 w-4 text-sysorange" aria-hidden="true" />
-              Latest edge hits
+              Important &amp; edge hits
             </h2>
             <div className="mt-2 space-y-1">
-              {edgeNow.map((s) => (
+              {importantNow.map((s) => (
                 <button
                   key={s.id}
                   type="button"
@@ -1296,8 +1331,12 @@ export function FeedView({
                     {s.title}
                   </span>
                   <span className="block truncate text-[11px] font-medium text-sysorange">
-                    ★ {s.edgeMatch ?? (s.autoMatchedKeywords ?? [])[0] ?? 'Edge'} ·{' '}
+                    {s.priority} ·{' '}
+                    {typeof s.points === 'number' && s.points > 0
+                      ? `${s.points.toLocaleString()} pts · `
+                      : ''}
                     {formatRelative(s.createdAtIso)}
+                    {isEdgeSignal(s) ? ' · ★ edge' : ''}
                   </span>
                 </button>
               ))}

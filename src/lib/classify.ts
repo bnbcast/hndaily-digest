@@ -1,7 +1,7 @@
-import type { SignalCategory } from '../types';
+import type { SignalCategory, SignalItem } from '../types';
 
 /**
- * 8192 Router — weighted keyword classifier (zero-dependency).
+ * 16234 Router — weighted keyword classifier (zero-dependency).
  *
  * Every pattern carries a weight (strong=3, medium=2, weak=1). Category
  * score = sum of matched pattern weights; winner takes the niche, ties
@@ -216,7 +216,7 @@ export function matchedKeywords(text: string, keywords: string[]): string[] {
   return keywords.filter((k) => k.trim() && matchesKeyword(text, k.trim()));
 }
 
-/* ---------------- Region routing (8192) ---------------- */
+/* ---------------- Region routing (16234) ---------------- */
 
 export const REGIONS = [
   'Worldwide',
@@ -455,4 +455,83 @@ export function routeRegion(text: string, declared?: string | null): RegionLabel
   const classified = classifyRegion(text);
   if (classified !== 'Worldwide') return classified;
   return normalizeRegion(declared) ?? 'Worldwide';
+}
+
+/* ---------------- Feed diversification (16234) ---------------- */
+
+/** Platform family of a source codename (many handles ≈ one platform). */
+export function platformOf(codename: string): string {
+  const lower = codename.toLowerCase();
+  if (lower.includes('bluesky')) return 'Bluesky';
+  if (lower.includes('hacker news') || lower.startsWith('hn ')) return 'Hacker News';
+  if (lower.includes('github')) return 'GitHub';
+  if (lower.startsWith('hf ') || lower.includes('hugging')) return 'Hugging Face';
+  if (lower.includes('sec edgar')) return 'SEC';
+  return codename;
+}
+
+/** Items that must surface early: high priority, verified, edge, KEV, hot. */
+export function isImportantSignal(s: SignalItem): boolean {
+  return (
+    s.priority !== 'Routine' ||
+    s.status === 'Verified' ||
+    Boolean(s.edgeMatch) ||
+    (s.autoMatchedKeywords?.length ?? 0) > 0 ||
+    (s.points ?? 0) >= 150 ||
+    (s.tags?.includes('KEV') ?? false)
+  );
+}
+
+/**
+ * Greedy diversity re-rank: keeps the base score ordering but penalizes
+ * same-platform clustering in the recent window and forbids 3-in-a-row
+ * from one platform (when alternatives exist). Important items get a
+ * visibility boost so they surface early instead of drowning in a flood
+ * of same-source posts. Deterministic; O(n^2) worst case, n <= ~500 here.
+ */
+export function diversifyFeed<T>(
+  items: T[],
+  scoreOf: (item: T) => number,
+  platformOfItem: (item: T) => string,
+  isImportant: (item: T) => boolean
+): T[] {
+  if (items.length <= 3) return items;
+  const pool = items
+    .map((item) => ({
+      item,
+      score: Math.max(0, scoreOf(item)),
+      platform: platformOfItem(item),
+      important: isImportant(item),
+    }))
+    .sort((a, b) => b.score - a.score);
+  const remaining = [...pool];
+  const selected: typeof pool = [];
+  while (remaining.length > 0) {
+    let bestIdx = 0;
+    let bestVal = -Infinity;
+    const window = selected.slice(-12);
+    const lastTwo = selected.slice(-2);
+    for (let i = 0; i < remaining.length; i += 1) {
+      const cand = remaining[i];
+      const samePlatformInWindow = window.reduce(
+        (acc, x) => (x.platform === cand.platform ? acc + 1 : acc),
+        0
+      );
+      let multiplier = Math.pow(0.55, samePlatformInWindow);
+      if (
+        lastTwo.length === 2 &&
+        lastTwo.every((x) => x.platform === cand.platform)
+      ) {
+        multiplier *= 0.05; // hard anti-flood: no 3rd consecutive same platform
+      }
+      if (cand.important) multiplier *= 1.35;
+      const value = cand.score * multiplier;
+      if (value > bestVal) {
+        bestVal = value;
+        bestIdx = i;
+      }
+    }
+    selected.push(remaining.splice(bestIdx, 1)[0]);
+  }
+  return selected.map((x) => x.item);
 }

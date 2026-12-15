@@ -82,7 +82,7 @@ export interface SignalItem {
   points?: number;
   /** Source-native comment count when available. */
   comments?: number;
-  /** 8192 Router confidence in the niche assignment, 0..1. */
+  /** 16234 Router confidence in the niche assignment, 0..1. */
   routeConfidence?: number;
 }
 

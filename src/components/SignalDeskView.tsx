@@ -17,7 +17,14 @@ import {
 } from 'lucide-react';
 import { Switch } from './ui/Switch';
 import { freshnessBadgeClass, getFreshnessInfo } from '../lib/freshness';
-import { classifyText, REGIONS, routeRegion } from '../lib/classify';
+import {
+  classifyText,
+  diversifyFeed,
+  isImportantSignal,
+  platformOf,
+  REGIONS,
+  routeRegion,
+} from '../lib/classify';
 import {
   ALL_FEED_STYLE,
   CATEGORY_ORDER,
@@ -200,7 +207,7 @@ function isSafeExternalLink(url?: string): boolean {
   }
 }
 
-/** 8192 Router (display side): re-route the Industry catch-all by content. */
+/** 16234 Router (display side): re-route the Industry catch-all by content. */
 function effectiveCategory(sig: SignalItem): SignalCategory {
   return sig.category !== 'Industry'
     ? sig.category
@@ -614,7 +621,22 @@ export function SignalDeskView({
         dossierName.includes(q)
       );
     });
-    return sortDir === 'oldest' ? [...list].reverse() : list;
+    if (sortDir === 'oldest') return [...list].reverse();
+    // Newest-first with diversity: one platform can't flood the desk,
+    // important items float up where they're seen first.
+    return diversifyFeed(
+      list,
+      (sig) =>
+        1 /
+        (1 +
+          Math.max(
+            0,
+            (Date.now() - new Date(sig.createdAtIso).getTime()) / 3_600_000
+          )),
+      (sig) =>
+        platformOf(nodeMap.get(sig.sourceNodeId)?.codename ?? 'Unknown source'),
+      isImportantSignal
+    );
   }, [
     signals,
     statusFilter,
@@ -859,7 +881,7 @@ export function SignalDeskView({
           <p className="text-sm text-secondary max-w-2xl">
             Real-time 24/7 feed ingestion from active RSS, GeoJSON, and JSON
             sensors plus external webhook tips—with SHA-256 deduplication,
-            automatic dossier matching, and NATO Admiralty grading. The 8192 Router
+            automatic dossier matching, and NATO Admiralty grading. The 16234 Router
             auto-sorts every signal into its niche feed — no manual filing.
           </p>
         </div>
@@ -1171,7 +1193,7 @@ export function SignalDeskView({
         <div className="flex flex-wrap items-center gap-2">
           <div
             role="tablist"
-            aria-label="Niche feeds (8192 Router)"
+            aria-label="Niche feeds (16234 Router)"
             className="scrollbar-none inline-flex max-w-full items-center gap-0.5 overflow-x-auto p-0.5 bg-fill rounded-[10px]"
           >
             {(['All', ...CATEGORY_ORDER] as const).map((cat) => {
@@ -1227,7 +1249,7 @@ export function SignalDeskView({
           </select>
 
           <select
-            aria-label="Filter by region (8192 Router)"
+            aria-label="Filter by region (16234 Router)"
             value={regionFilter}
             onChange={(e) => setRegionFilter(e.target.value)}
             className="px-2.5 py-1.5 text-[13px] bg-input border border-separator rounded-[10px] text-label focus:border-accent focus:outline-none cursor-pointer"

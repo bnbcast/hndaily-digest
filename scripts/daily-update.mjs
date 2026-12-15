@@ -7,7 +7,7 @@
  *
  *   node scripts/daily-update.mjs
  *
- * Writes public/daily.json. The 8192 Router below (weighted classifier +
+ * Writes public/daily.json. The 16234 Router below (weighted classifier +
  * region routing, mirrored in src/lib/classify.ts) auto-assigns every
  * item's niche AND region: Indonesia / Southeast Asia / Asia / Middle
  * East / Europe / Africa / Oceania / Americas / Worldwide. A source-
@@ -82,7 +82,7 @@ try {
 }
 const prevHealth = prevPayload?.meta?.health ?? {};
 
-/* ---------------- 8192 Router classifier (mirror of src/lib/classify.ts) ---------------- */
+/* ---------------- 16234 Router classifier (mirror of src/lib/classify.ts) ---------------- */
 
 const RULES = [
   ['Security', [
@@ -1002,6 +1002,18 @@ for (const s of dedupedAll) {
     pickedSet.add(s);
     perSource.set(s.source, c + 1);
   }
+}
+// Fill pass with a per-source soft cap (8) so one platform's burst can't
+// crowd minority sources out of the snapshot; final pass fills any rest.
+const perSourceFill = new Map(perSource);
+for (const s of dedupedAll) {
+  if (picked.length >= CAP) break;
+  if (pickedSet.has(s)) continue;
+  const c = perSourceFill.get(s.source) ?? 0;
+  if (c >= 8) continue;
+  picked.push(s);
+  pickedSet.add(s);
+  perSourceFill.set(s.source, c + 1);
 }
 for (const s of dedupedAll) {
   if (picked.length >= CAP) break;

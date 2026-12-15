@@ -141,6 +141,7 @@ const RULES: Rule[] = [
       [/student loan/i, 'student loan', 2],
       [/universitas|kuliah gratis/i, 'kuliah', 2],
       [/lpdp|bidikmisi|kip kuliah/i, 'LPDP', 3],
+      [/mext|chevening|erasmus|daad|fulbright|australia awards/i, 'prestigious scholarship', 3],
       [/fully funded/i, 'fully funded', 3],
       [/kursus online|pelatihan gratis/i, 'free training', 2],
     ],
@@ -230,7 +231,7 @@ export function classifyText(titleText: string, bodyText = ''): Classification {
     for (const [pattern, tag, weight] of rule.patterns) {
       if (rule.category === 'Job' && devJobContext && /\bjob/i.test(tag)) continue;
       const occTitle = countOccurrences(pattern, title);
-      const occBody = countOccurrences(pattern, body);
+      const occBody = occTitle >= 3 ? 0 : countOccurrences(pattern, body);
       const occ = occTitle + occBody;
       if (occ === 0) continue;
       const titleBoost = occTitle > 0 ? 1.6 : 1;
@@ -362,6 +363,7 @@ const REGION_RULES: RegionRule[] = [
       [/\bojk\b|umkm|bpjs/i, 'ID institution', 2],
       [/pertamina|telkomsel|indihome|\bbumn\b/i, 'BUMN', 2],
       [/kabupaten|kecamatan/i, 'ID admin', 1],
+      [/\blpdp\b/i, 'LPDP', 3],
     ],
   },
   {
@@ -412,6 +414,7 @@ const REGION_RULES: RegionRule[] = [
       [/nepal|kathmandu/i, 'Nepal', 3],
       [/asia-pacific|\bapac\b/i, 'APAC', 2],
       [/\basia\b/i, 'Asia', 1],
+      [/mext|kgsp|global korea scholarship/i, 'East Asia scholarship', 2],
     ],
   },
   {
@@ -442,6 +445,7 @@ const REGION_RULES: RegionRule[] = [
       [/hungary|budapest/i, 'Hungary', 3],
       [/romania|bulgaria|croatia|serbia|iceland|baltics/i, 'Europe', 3],
       [/\bnato\b/i, 'NATO', 1],
+      [/chevening|erasmus|daad/i, 'Europe scholarship', 3],
     ],
   },
   {
@@ -479,6 +483,7 @@ const REGION_RULES: RegionRule[] = [
       [/solomon islands|vanuatu|samoa|tonga|kiribati/i, 'Pacific', 3],
       [/mariana|guam|saipan/i, 'Mariana', 3],
       [/micronesia|marshall islands|palau/i, 'Micronesia', 3],
+      [/australia awards/i, 'Australia Awards', 3],
     ],
   },
   {
@@ -497,6 +502,7 @@ const REGION_RULES: RegionRule[] = [
       [/peru|venezuela|caracas/i, 'Andean', 3],
       [/cuba|havana/i, 'Cuba', 3],
       [/uruguay|paraguay|ecuador|bolivia|panama|jamaica/i, 'LatAm', 3],
+      [/fulbright/i, 'Fulbright', 3],
     ],
   },
 ];
@@ -632,6 +638,10 @@ export function advantageScore(s: SignalItem, reliability?: ReliabilityGrade): n
   if (tags.includes('spyware') || tags.includes('ransomware') || tags.includes('malware')) score += 16;
   if (tags.includes('funding') || tags.includes('IPO')) score += 14;
   if (tags.includes('scholarship') || tags.includes('beasiswa')) score += 14;
+  if (tags.includes('LPDP')) score += 18;
+  if (tags.includes('prestigious scholarship')) score += 12;
+  if (tags.includes('exploited in the wild')) score += 12;
+  if (tags.includes('open model release')) score += 8;
   if (tags.includes('bug bounty')) score += 12;
   if (tags.includes('% off') || tags.includes('discount') || tags.includes('student discount')) score += 10;
   score += Math.min(30, (s.points ?? 0) / 12);

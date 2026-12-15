@@ -445,23 +445,39 @@ export function SignalDeskView({
     return counts;
   }, [signals]);
 
+  // Memoized 128k routing maps — classified once per snapshot, reused by
+  // counts + every filter predicate (no per-keystroke re-classification).
+  const effCatMap = useMemo(() => {
+    const map = new Map<string, SignalCategory>();
+    for (const s of signals) map.set(s.id, effectiveCategory(s));
+    return map;
+  }, [signals]);
+
+  const effRegionMap = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const s of signals) {
+      map.set(s.id, routeRegion(`${s.title} ${s.summary}`, s.region, s.sourceUrl));
+    }
+    return map;
+  }, [signals]);
+
   const catCounts = useMemo(() => {
     const counts: Record<string, number> = { All: signals.length };
     for (const s of signals) {
-      const eff = effectiveCategory(s);
+      const eff = effCatMap.get(s.id) ?? effectiveCategory(s);
       counts[eff] = (counts[eff] ?? 0) + 1;
     }
     return counts;
-  }, [signals]);
+  }, [signals, effCatMap]);
 
   const regionCounts = useMemo(() => {
     const counts: Record<string, number> = { 'All regions': signals.length };
     for (const s of signals) {
-      const r = routeRegion(`${s.title} ${s.summary}`, s.region, s.sourceUrl);
+      const r = effRegionMap.get(s.id) ?? 'Worldwide';
       counts[r] = (counts[r] ?? 0) + 1;
     }
     return counts;
-  }, [signals]);
+  }, [signals, effRegionMap]);
 
   const unreadCount = useMemo(
     () => signals.filter((s) => !readIds.has(s.id)).length,
@@ -596,13 +612,16 @@ export function SignalDeskView({
       if (cutoff !== null && new Date(sig.createdAtIso).getTime() < cutoff)
         return false;
       if (statusFilter !== 'All' && sig.status !== statusFilter) return false;
-      if (categoryFilter !== 'All' && effectiveCategory(sig) !== categoryFilter)
+      if (
+        categoryFilter !== 'All' &&
+        (effCatMap.get(sig.id) ?? effectiveCategory(sig)) !== categoryFilter
+      )
         return false;
       if (priorityFilter !== 'All' && sig.priority !== priorityFilter)
         return false;
       if (
         regionFilter !== 'All regions' &&
-        routeRegion(`${sig.title} ${sig.summary}`, sig.region, sig.sourceUrl) !== regionFilter
+        (effRegionMap.get(sig.id) ?? 'Worldwide') !== regionFilter
       )
         return false;
       if (unreadOnly && readIds.has(sig.id)) return false;
@@ -657,6 +676,8 @@ export function SignalDeskView({
     starredOnly,
     starredIds,
     regionFilter,
+    effCatMap,
+    effRegionMap,
     orphanOnly,
   ]);
 

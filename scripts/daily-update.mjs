@@ -38,7 +38,7 @@ async function fetchWithRetry(url, options = {}) {
   let lastErr;
   for (let attempt = 0; attempt < 4; attempt += 1) {
     try {
-      const res = await fetch(url, { ...options, signal: AbortSignal.timeout(20_000) });
+      const res = await fetch(url, { ...options, signal: options.signal ?? AbortSignal.timeout(20_000) });
       if (res.status === 429 || res.status >= 500) throw new Error(`HTTP ${res.status} for ${url}`);
       if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
       return res;
@@ -163,6 +163,7 @@ const RULES = [
     [/online course/i, 'online course', 2], [/free course/i, 'free course', 2],
     [/student loan/i, 'student loan', 2], [/universitas|kuliah gratis/i, 'kuliah', 2],
     [/lpdp|bidikmisi|kip kuliah/i, 'LPDP', 3],
+    [/mext|chevening|erasmus|daad|fulbright|australia awards/i, 'prestigious scholarship', 3],
     [/fully funded/i, 'fully funded', 3],
     [/kursus online|pelatihan gratis/i, 'free training', 2],
   ]],
@@ -221,7 +222,7 @@ function classifyText(titleText, bodyText = '') {
     for (const [pattern, tag, weight] of patterns) {
       if (category === 'Job' && devJobContext && /\bjob/i.test(tag)) continue;
       const occTitle = countOccurrences(pattern, title);
-      const occBody = countOccurrences(pattern, body);
+      const occBody = occTitle >= 3 ? 0 : countOccurrences(pattern, body);
       const occ = occTitle + occBody;
       if (occ === 0) continue;
       const titleBoost = occTitle > 0 ? 1.6 : 1;
@@ -273,6 +274,7 @@ const REGION_RULES = [
     [/\bojk\b|umkm|bpjs/i, 2],
     [/pertamina|telkomsel|indihome|\bbumn\b/i, 2],
     [/kabupaten|kecamatan/i, 1],
+    [/\blpdp\b/i, 3],
   ]],
   ['Southeast Asia', [
     [/southeast asia|asean/i, 3], [/singapore|singapura/i, 3],
@@ -298,6 +300,7 @@ const REGION_RULES = [
     [/pakistan|karachi|lahore/i, 3], [/bangladesh|dhaka/i, 3],
     [/sri lanka|colombo/i, 3], [/nepal|kathmandu/i, 3],
     [/asia-pacific|\bapac\b/i, 2], [/\basia\b/i, 1],
+    [/mext|kgsp|global korea scholarship/i, 2],
   ]],
   ['Europe', [
     [/\beurope\b|european union|\beu\b/i, 2], [/brussels|strasbourg/i, 3],
@@ -313,6 +316,7 @@ const REGION_RULES = [
     [/switzerland|zurich|geneva/i, 3], [/austria|vienna/i, 3],
     [/belgium/i, 3], [/czech|prague/i, 3], [/hungary|budapest/i, 3],
     [/romania|bulgaria|croatia|serbia|iceland|baltics/i, 3], [/\bnato\b/i, 1],
+    [/chevening|erasmus|daad/i, 3],
   ]],
   ['Africa', [
     [/\bafrica\b|african/i, 2], [/nigeria|lagos|abuja/i, 3],
@@ -333,6 +337,7 @@ const REGION_RULES = [
     [/papua new guinea|port moresby/i, 3], [/fiji|suva/i, 3],
     [/solomon islands|vanuatu|samoa|tonga|kiribati/i, 3],
     [/mariana|guam|saipan/i, 3], [/micronesia|marshall islands|palau/i, 3],
+    [/australia awards/i, 3],
   ]],
   ['Americas', [
     [/\bamericas\b|latin america/i, 2], [/\busa\b|united states|u\.s\./i, 2],
@@ -345,6 +350,7 @@ const REGION_RULES = [
     [/colombia|bogota|medellin/i, 3], [/peru|venezuela|caracas/i, 3],
     [/cuba|havana/i, 3],
     [/uruguay|paraguay|ecuador|bolivia|panama|jamaica/i, 3],
+    [/fulbright/i, 3],
   ]],
 ];
 
@@ -581,6 +587,14 @@ for (const { q, cat } of [
   { q: 'IHSG', cat: 'Money' },
   { q: 'gempa bumi', cat: 'Industry' },
   { q: 'startup indonesia', cat: 'Industry' },
+  { q: 'LPDP', cat: 'Education' },
+  { q: 'kuliah gratis', cat: 'Education' },
+  { q: 'fully funded scholarship', cat: 'Education' },
+  { q: 'scholarship deadline', cat: 'Education' },
+  { q: 'LLM release', cat: 'AI' },
+  { q: 'CVE', cat: 'Security' },
+  { q: 'zero-day', cat: 'Security' },
+  { q: 'data breach', cat: 'Security' },
 ]) {
   await collect(`bluesky-${q}`, async () => {
     const data = await fetchJson(
@@ -604,7 +618,7 @@ for (const { q, cat } of [
       .filter((s) => {
         const full = `${s.title} ${s.summary}`;
         if (cat === 'Deal') return isActionableDeal(s.title, full);
-        if (cat === 'Education') return /(\$\d|apply|deadline|tuition|fully funded|full-ride|university|students?\b|beasiswa|universitas)/i.test(full);
+        if (cat === 'Education') return /(\$\d|apply|deadline|tuition|fully funded|full-ride|university|students?\b|beasiswa|universitas|gratis|lpdp)/i.test(full);
         return true;
       });
   });
@@ -1069,7 +1083,7 @@ function parseAtom(xml) {
 
 await collect('arxiv-ai', async () => {
   const xml = await fetchText(
-    'https://export.arxiv.org/api/query?search_query=cat:cs.AI+AND+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&maxResults=8'
+    'https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.LG+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&maxResults=12'
   );
   return parseAtom(xml).map((item, i) => routed({
     id: `arxiv-${item.link || i}`,
@@ -1183,6 +1197,79 @@ await collect('usgs-significant', async () => {
   });
 });
 
+/* ---------------- 128k education/AI/security expansion ---------------- */
+
+for (const { name, query, source, fallback, keepRe } of [
+  { name: 'hn-fully-funded', query: 'fully funded scholarship', source: 'HN Fully Funded', fallback: 'Education', keepRe: /fully funded|scholarship|fellowship/i },
+  { name: 'hn-llm', query: 'LLM', source: 'HN LLM', fallback: 'AI', keepRe: /\bllm\b|gpt|claude|gemini|language model|\bai\b/i },
+  { name: 'hn-vuln', query: 'vulnerability', source: 'HN Vulnerability', fallback: 'Security', keepRe: /vulnerabilit|exploit|\bcve-\d{4}/i },
+]) {
+  await collect(name, async () => {
+    const data = await fetchJson(
+      `https://hn.algolia.com/api/v1/search_by_date?query=${encodeURIComponent(query)}&tags=story&hitsPerPage=8`
+    );
+    return (data.hits ?? [])
+      .filter((h) => h.title)
+      .map((h) => {
+        const r = routed({
+          id: `hn-${h.objectID}`,
+          title: h.title,
+          url: h.url || `https://news.ycombinator.com/item?id=${h.objectID}`,
+          summary: stripHtml(h.story_text || '').slice(0, 300)
+            || `${h.points ?? 0} points · ${h.num_comments ?? 0} comments`,
+          source,
+          points: h.points ?? 0,
+          comments: h.num_comments ?? 0,
+          publishedAt: iso(h.created_at),
+        }, fallback);
+        if (!keepRe.test(`${r.title} ${r.summary}`)) {
+          r.category = classifyText(r.title, r.summary).category;
+        }
+        return r;
+      });
+  });
+}
+
+await collect('hf-daily-papers', async () => {
+  const data = await fetchJson('https://huggingface.co/api/daily_papers?limit=10');
+  return (data ?? []).map((p) => routed({
+    id: `hf-daily-${p.id}`,
+    title: p.title ?? p.id,
+    url: `https://huggingface.co/papers/${p.id}`,
+    summary: stripHtml(p.summary ?? '').slice(0, 300),
+    source: 'HF Daily Papers',
+    tags: ['paper'],
+    points: p.upvotes ?? 0,
+    publishedAt: iso(p.publishedAt),
+  }, 'AI'));
+});
+
+await collect('osv-recent', async () => {
+  const since = new Date(Date.now() - 2 * 86_400_000).toISOString();
+  const res = await fetchWithRetry('https://api.osv.dev/v1/query', {
+    method: 'POST',
+    headers: { 'User-Agent': UA, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ modified: since }),
+    signal: AbortSignal.timeout(12_000),
+  });
+  const data = await res.json();
+  return (data.vulns ?? []).slice(0, 12).map((v) => {
+    const aliases = Array.isArray(v.aliases)
+      ? v.aliases.filter((a) => /^CVE-/.test(a))
+      : [];
+    return routed({
+      id: `osv-${v.id}`,
+      title: `${v.id}${aliases[0] ? ` (${aliases[0]})` : ''} — ${String(v.summary ?? 'Vulnerability')}`.slice(0, 180),
+      url: `https://osv.dev/vulnerability/${v.id}`,
+      summary: String(v.details ?? v.summary ?? '').replace(/\s+/g, ' ').slice(0, 300),
+      source: 'OSV',
+      tags: [v.id, ...aliases].slice(0, 4),
+      points: 180,
+      publishedAt: iso(v.modified),
+    }, 'Security');
+  });
+});
+
 /* ---------------- stale-fallback for failed sources ---------------- */
 
 const FALLBACK_SOURCES = {
@@ -1223,8 +1310,13 @@ const FALLBACK_SOURCES = {
   'hf-spaces': (s) => s === 'HF Spaces',
   'hf-datasets': (s) => s === 'HF Datasets',
   'usgs-significant': (s) => s === 'USGS Significant',
+  'hn-fully-funded': (s) => s === 'HN Fully Funded',
+  'hn-llm': (s) => s === 'HN LLM',
+  'hn-vuln': (s) => s === 'HN Vulnerability',
+  'hf-daily-papers': (s) => s === 'HF Daily Papers',
+  'osv-recent': (s) => s === 'OSV',
 };
-for (const q of ['student discount', 'free credits', 'bug bounty', 'scholarship', 'beasiswa', 'lowongan kerja', 'diskon', 'IHSG', 'gempa bumi', 'startup indonesia']) {
+for (const q of ['student discount', 'free credits', 'bug bounty', 'scholarship', 'beasiswa', 'lowongan kerja', 'diskon', 'IHSG', 'gempa bumi', 'startup indonesia', 'LPDP', 'kuliah gratis', 'fully funded scholarship', 'scholarship deadline', 'LLM release', 'CVE', 'zero-day', 'data breach']) {
   FALLBACK_SOURCES[`bluesky-${q}`] = (s) => s.startsWith('Bluesky @');
 }
 
@@ -1335,6 +1427,19 @@ for (const s of dedupedAll) {
 }
 // Fill pass with a per-source soft cap (8) so one platform's burst can't
 // crowd minority sources out of the snapshot; final pass fills any rest.
+// Region guarantee: every represented region keeps up to 2 slots so
+// minority regions (Oceania, Africa, SEA…) survive the snapshot cap.
+for (const region of REGIONS) {
+  if (region === 'Worldwide') continue;
+  const inRegion = dedupedAll
+    .filter((s) => s.region === region && !pickedSet.has(s))
+    .slice(0, 2);
+  for (const s of inRegion) {
+    picked.push(s);
+    pickedSet.add(s);
+    perSource.set(s.source, (perSource.get(s.source) ?? 0) + 1);
+  }
+}
 const perSourceFill = new Map(perSource);
 for (const s of dedupedAll) {
   if (picked.length >= CAP) break;

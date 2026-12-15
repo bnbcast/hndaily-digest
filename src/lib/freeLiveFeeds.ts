@@ -420,7 +420,7 @@ export async function fetchGithubTrendingRepos(limit = 15): Promise<LiveItem[]> 
  * NOTE: `sort=trending` 400s; correct value is `trendingScore`.
  */
 export async function fetchHuggingFaceTrending(
-  kind: 'models' | 'spaces' | 'datasets' | 'papers',
+  kind: 'models' | 'spaces' | 'datasets' | 'papers' | 'daily_papers',
   limit = 12
 ): Promise<LiveItem[]> {
   const base: Record<string, string> = {
@@ -428,18 +428,21 @@ export async function fetchHuggingFaceTrending(
     spaces: 'https://huggingface.co/api/spaces?sort=trendingScore&direction=-1',
     datasets: 'https://huggingface.co/api/datasets?sort=trendingScore&direction=-1',
     papers: 'https://huggingface.co/api/papers?sort=publishedAt&direction=-1',
+    daily_papers: 'https://huggingface.co/api/daily_papers',
   };
   const label: Record<string, string> = {
     models: 'HF Models',
     spaces: 'HF Spaces',
     datasets: 'HF Datasets',
     papers: 'HF Papers',
+    daily_papers: 'HF Daily Papers',
   };
   const linkBase: Record<string, string> = {
     models: 'https://huggingface.co/',
     spaces: 'https://huggingface.co/spaces/',
     datasets: 'https://huggingface.co/datasets/',
     papers: 'https://huggingface.co/papers/',
+    daily_papers: 'https://huggingface.co/papers/',
   };
   const data = await getJson<Array<Record<string, unknown>>>(
     `${base[kind]}&limit=${limit}`
@@ -451,7 +454,7 @@ export async function fetchHuggingFaceTrending(
     const upvotes = typeof it.upvotes === 'number' ? it.upvotes : undefined;
     const pipeline = typeof it.pipeline_tag === 'string' ? it.pipeline_tag : undefined;
     const summary =
-      kind === 'papers'
+      kind === 'papers' || kind === 'daily_papers'
         ? stripHtml(String(it.summary ?? '')).slice(0, 280) || undefined
         : [
             pipeline,
@@ -468,7 +471,7 @@ export async function fetchHuggingFaceTrending(
     return {
       source: label[kind],
       externalId: id,
-      title: kind === 'papers' ? String(it.title ?? id) : id,
+      title: kind === 'papers' || kind === 'daily_papers' ? String(it.title ?? id) : id,
       summary,
       link: id ? `${linkBase[kind]}${id}` : undefined,
       publishedAtIso: published,

@@ -655,6 +655,10 @@ export default function App() {
         { name: 'bsky:startup-id', run: () => bskySearch('startup indonesia', 'Industry') },
         { name: 'mastodon:indonesia', run: () => mastodonTag('indonesia') },
         { name: 'mastodon:opensource', run: () => mastodonTag('opensource') },
+        { name: 'bsky:lpdp', run: () => bskySearch('LPDP', 'Education') },
+        { name: 'bsky:fully-funded', run: () => bskySearch('fully funded scholarship', 'Education') },
+        { name: 'bsky:llm-release', run: () => bskySearch('LLM release', 'AI') },
+        { name: 'bsky:cve', run: () => bskySearch('CVE', 'Security') },
       ];
       if (heavyDue) {
         tasks.push(
@@ -670,7 +674,8 @@ export default function App() {
           { name: 'binance', run: () => fetchCryptoMovers() },
           { name: 'remotive', run: () => fetchRemotiveJobs(15) },
           { name: 'hf-spaces', run: () => fetchHuggingFaceTrending('spaces', 10) },
-          { name: 'hf-datasets', run: () => fetchHuggingFaceTrending('datasets', 8) }
+          { name: 'hf-datasets', run: () => fetchHuggingFaceTrending('datasets', 8) },
+          { name: 'hf-daily', run: () => fetchHuggingFaceTrending('daily_papers', 10) }
         );
       }
       if (orDue) {

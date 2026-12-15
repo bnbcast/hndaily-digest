@@ -76,6 +76,12 @@ export interface SignalItem {
   autoMatchedKeywords?: string[];
   /** The watch keyword (or radar) that makes this an edge hit, if any. */
   edgeMatch?: string;
+  /** Classifier/source tags (e.g. "zero-day", "open-weight", "scholarship"). */
+  tags?: string[];
+  /** Source-native score when available (HN points, likes, reactions). */
+  points?: number;
+  /** Source-native comment count when available. */
+  comments?: number;
 }
 
 export type EntityType = 'Organization' | 'Key Figure' | 'Facility' | 'Topic';

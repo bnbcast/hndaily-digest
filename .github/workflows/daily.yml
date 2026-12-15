@@ -1,4 +1,10 @@
 name: daily-digest
+
+# Daily HN digest markdown only (digest/YYYY/MM/*.md via bot.py).
+# Live signal polling for the Pages app lives in poll.yml (every 30 min) —
+# keeping bot.py out of that job means a digest hiccup can never block
+# signal freshness, and vice versa.
+
 on:
   schedule:
     - cron: '0 3 * * *'
@@ -7,25 +13,25 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python bot.py
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Hao Grid daily update (HN/USGS/Bluesky -> public/daily.json)
-        run: |
-          node scripts/daily-update.mjs
-      - name: Commit
+      - name: Commit digest
         run: |
           git config user.name "bnbcast"
           git config user.email "127808721+bnbcast@users.noreply.github.com"
-          git add digest public
+          git add digest
           git diff --cached --quiet || git commit -F msg.txt
+          git pull --rebase origin "${{ github.ref_name }}"
           git push

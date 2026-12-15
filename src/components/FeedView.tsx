@@ -8,6 +8,8 @@ import {
   MessageCircle,
   Repeat2,
   Search,
+  TrendingUp,
+  Zap,
 } from 'lucide-react';
 import type {
   IntelligenceNode,
@@ -19,24 +21,32 @@ import {
   freshnessBadgeClass,
   getFreshnessInfo,
 } from '../lib/freshness';
+import { classifyText } from '../lib/classify';
+import {
+  FEED_STREAMS,
+  isEdgeSignal,
+  matchesStream,
+  streamStyle,
+  type FeedStream,
+} from '../data/categories';
 import { SocialEmbeds } from './SocialEmbeds';
 
 interface FeedViewProps {
   signals: SignalItem[];
   nodes: IntelligenceNode[];
+  /** Controlled niche from the app shell (sidebar drives this). */
+  category: 'All' | SignalCategory;
+  onCategoryChange: (category: 'All' | SignalCategory) => void;
   onJumpToSignal: (signalId: string) => void;
   onVerifySignal: (signalId: string) => void;
   onOpenLogModal?: () => void;
+  /** Reports total unread (unique signals) up to the shell badges. */
+  onUnreadCountChange?: (count: number) => void;
+  lastCycleIso?: string | null;
+  isPolling?: boolean;
 }
 
-type FeedTab = 'foryou' | 'latest' | 'verified' | 'edge';
-
-const TABS: { id: FeedTab; label: string }[] = [
-  { id: 'foryou', label: 'For you' },
-  { id: 'latest', label: 'Latest' },
-  { id: 'verified', label: 'Verified' },
-  { id: 'edge', label: 'Edge hits' },
-];
+type SortTab = 'foryou' | 'latest';
 
 // Same keys as SignalDeskView so read/starred state is shared across pages
 const READ_STORAGE_KEY = 'hao-grid-read-signal-ids';
@@ -69,7 +79,7 @@ function handleOf(codename: string): string {
 }
 
 function formatRelative(iso: string | null): string {
-  if (!iso) return '';
+  if (!iso) return 'never';
   const diffMs = Math.max(0, Date.now() - new Date(iso).getTime());
   const mins = Math.floor(diffMs / 60_000);
   if (mins < 1) return 'now';
@@ -114,6 +124,16 @@ function saveIdSet(key: string, ids: Set<string>) {
   }
 }
 
+/**
+ * 4096 Router (display side): the catch-all Industry bucket is re-routed by
+ * content classification so every signal surfaces in its true niche feed.
+ */
+function effectiveCategory(s: SignalItem): SignalCategory {
+  return s.category !== 'Industry'
+    ? s.category
+    : classifyText(`${s.title} ${s.summary}`).category;
+}
+
 function forYouScore(s: SignalItem): number {
   const ageH = Math.max(
     0,
@@ -124,10 +144,12 @@ function forYouScore(s: SignalItem): number {
   if (ageH > 24 * 30) score *= 0.03;
   else if (ageH > 24 * 7) score *= 0.15;
   else if (ageH > 24 * 2) score *= 0.5;
-  if (s.edgeMatch) score += 40;
+  if (isEdgeSignal(s)) score += 40;
+  if (s.tags?.includes('KEV')) score += 30;
   if (s.status === 'Verified') score += 25;
   if (s.priority === 'Critical') score += 30;
   else if (s.priority === 'High') score += 12;
+  score += Math.min(24, (s.points ?? 0) / 15);
   score += s.corroboratingNodeIds.length * 3;
   return score;
 }
@@ -137,13 +159,27 @@ const PAGE_SIZE = 15;
 export function FeedView({
   signals,
   nodes,
+  category,
+  onCategoryChange,
   onJumpToSignal,
   onVerifySignal,
   onOpenLogModal,
+  onUnreadCountChange,
+  lastCycleIso,
+  isPolling,
 }: FeedViewProps) {
-  const [tab, setTab] = useState<FeedTab>('foryou');
-  const [category, setCategory] = useState<'All' | SignalCategory>('All');
+  // Local stream includes the virtual Edge feed; shell-driven category
+  // (All | niche) syncs in from the sidebar, Edge stays view-local.
+  const [stream, setStream] = useState<FeedStream>(category);
+  useEffect(() => {
+    setStream(category);
+  }, [category]);
+
+  const [sortTab, setSortTab] = useState<SortTab>('foryou');
   const [query, setQuery] = useState('');
+  const [verifiedOnly, setVerifiedOnly] = useState(false);
+  const [edgeOnly, setEdgeOnly] = useState(false);
+  const [freshOnly, setFreshOnly] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
   const [readIds, setReadIds] = useState<Set<string>>(() => loadIdSet(READ_STORAGE_KEY));
@@ -153,54 +189,143 @@ export function FeedView({
   const [likedIds, setLikedIds] = useState<Set<string>>(() =>
     loadIdSet(LIKED_STORAGE_KEY)
   );
-  const [freshOnly, setFreshOnly] = useState(false);
   const [sharedId, setSharedId] = useState<string | null>(null);
+  const [newIds, setNewIds] = useState<Set<string>>(new Set());
+  const seenIdsRef = useRef<Set<string> | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
+
+  const selectStream = (next: FeedStream) => {
+    setStream(next);
+    if (next !== 'Edge') onCategoryChange(next);
+  };
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [tab, category, query, freshOnly]);
+  }, [stream, sortTab, query, verifiedOnly, edgeOnly, freshOnly]);
+
+  // Jump back to top when switching niche feeds
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [stream]);
+
+  // Shareable ?tab= deep link for the active niche feed
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (stream === 'All') params.delete('tab');
+      else params.set('tab', stream);
+      const qs = params.toString();
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`
+      );
+    } catch {
+      // non-http contexts skip URL sync
+    }
+  }, [stream]);
 
   const nodeMap = useMemo(
     () => new Map(nodes.map((n) => [n.id, n])),
     [nodes]
   );
 
-  const categories = useMemo(() => {
-    const counts = new Map<SignalCategory, number>();
-    for (const s of signals) counts.set(s.category, (counts.get(s.category) ?? 0) + 1);
-    return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+  // Routed category per signal (4096 Router), computed once per snapshot
+  const effMap = useMemo(() => {
+    const map = new Map<string, SignalCategory>();
+    for (const s of signals) map.set(s.id, effectiveCategory(s));
+    return map;
   }, [signals]);
+
+  // Per-stream totals + unread (Edge overlaps niches; totals are per-stream)
+  const streamStats = useMemo(() => {
+    const counts = new Map<FeedStream, number>();
+    const unread = new Map<FeedStream, number>();
+    const bump = (key: FeedStream, isUnread: boolean) => {
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+      if (isUnread) unread.set(key, (unread.get(key) ?? 0) + 1);
+    };
+    for (const s of signals) {
+      const isUnread = !readIds.has(s.id);
+      bump('All', isUnread);
+      bump(effMap.get(s.id) ?? effectiveCategory(s), isUnread);
+      if (isEdgeSignal(s)) bump('Edge', isUnread);
+    }
+    return { counts, unread };
+  }, [signals, effMap, readIds]);
+
+  useEffect(() => {
+    onUnreadCountChange?.(
+      signals.filter((s) => !readIds.has(s.id)).length
+    );
+  }, [signals, readIds, onUnreadCountChange]);
+
+  // "N new posts" pill: track ids arriving after first render, filtered to
+  // the active stream. Never auto-scrolls or auto-marks-read.
+  useEffect(() => {
+    const ids = new Set(signals.map((s) => s.id));
+    const prev = seenIdsRef.current;
+    seenIdsRef.current = ids;
+    if (!prev) return;
+    const added = signals.filter((s) => !prev.has(s.id));
+    if (added.length === 0) return;
+    const relevant = added.filter((s) =>
+      matchesStream(s, stream, effMap.get(s.id) ?? effectiveCategory(s))
+    );
+    if (relevant.length > 0) {
+      setNewIds((p) => {
+        const next = new Set(p);
+        for (const s of relevant) next.add(s.id);
+        return next;
+      });
+    }
+  }, [signals, effMap, stream]);
 
   const feedSignals = useMemo(() => {
     const q = query.trim().toLowerCase();
-    let list = signals.filter((s) => {
-      if (tab === 'verified' && s.status !== 'Verified') return false;
-      if (tab === 'edge' && !s.edgeMatch) return false;
-      if (category !== 'All' && s.category !== category) return false;
+    const list = signals.filter((s) => {
+      const eff = effMap.get(s.id) ?? effectiveCategory(s);
+      if (!matchesStream(s, stream, eff)) return false;
+      if (verifiedOnly && s.status !== 'Verified') return false;
+      if (edgeOnly && !isEdgeSignal(s)) return false;
       if (freshOnly && Date.now() - new Date(s.createdAtIso).getTime() > 24 * 60 * 60 * 1000)
         return false;
       if (
         q &&
-        !`${s.title} ${s.summary} ${s.id} ${nodeMap.get(s.sourceNodeId)?.codename ?? ''}`
+        !`${s.title} ${s.summary} ${s.id} ${(s.tags ?? []).join(' ')} ${nodeMap.get(s.sourceNodeId)?.codename ?? ''}`
           .toLowerCase()
           .includes(q)
       )
         return false;
       return true;
     });
-    if (tab === 'foryou') {
-      list = [...list].sort((a, b) => forYouScore(b) - forYouScore(a));
-    } else {
-      list = [...list].sort(
-        (a, b) =>
-          new Date(b.createdAtIso).getTime() - new Date(a.createdAtIso).getTime()
-      );
+    if (sortTab === 'foryou') {
+      return [...list].sort((a, b) => forYouScore(b) - forYouScore(a));
     }
-    return list;
-  }, [signals, tab, category, query, nodeMap, freshOnly]);
+    return [...list].sort(
+      (a, b) =>
+        new Date(b.createdAtIso).getTime() - new Date(a.createdAtIso).getTime()
+    );
+  }, [signals, stream, sortTab, query, nodeMap, freshOnly, verifiedOnly, edgeOnly, effMap]);
 
   const visible = feedSignals.slice(0, visibleCount);
+
+  const heroStyle = streamStyle(stream);
+  const HeroIcon = heroStyle.icon;
+  const heroStats = useMemo(() => {
+    const inStream = signals.filter((s) =>
+      matchesStream(s, stream, effMap.get(s.id) ?? effectiveCategory(s))
+    );
+    const fresh24 = inStream.filter(
+      (s) => Date.now() - new Date(s.createdAtIso).getTime() <= 24 * 60 * 60 * 1000
+    ).length;
+    const sources = new Set(inStream.map((s) => s.sourceNodeId)).size;
+    const newest = inStream.reduce<string | null>(
+      (acc, s) => (acc && acc > s.createdAtIso ? acc : s.createdAtIso),
+      null
+    );
+    return { total: inStream.length, fresh24, sources, newest };
+  }, [signals, stream, effMap]);
 
   // Seamless scroll: load the next page as the sentinel enters the viewport
   useEffect(() => {
@@ -271,40 +396,61 @@ export function FeedView({
     }
   };
 
+  const jumpToNewest = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setNewIds(new Set());
+  };
+
   const actionBtn =
     'flex h-9 w-9 items-center justify-center rounded-full transition-colors cursor-pointer';
 
+  const chipToggle =
+    'inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors cursor-pointer';
+
   return (
     <div className="mx-auto w-full max-w-[640px] border-x border-separator bg-surface">
-      {/* Sticky X-style header + tabs */}
+      {/* Sticky niche tabs — each tab is its own feed */}
       <div className="material-toolbar sticky top-[52px] z-20 border-b border-separator">
-        <div className="flex items-center justify-between px-4 pt-3">
-          <h1 className="text-[20px] font-bold leading-6 text-label">Home</h1>
-          <span className="text-xs tabular-nums text-tertiary">
-            {feedSignals.length} posts
-          </span>
-        </div>
-        <div role="tablist" aria-label="Feed tabs" className="mt-1 flex">
-          {TABS.map((t) => {
-            const active = tab === t.id;
+        <div
+          role="tablist"
+          aria-label="Niche feeds (4096 Router)"
+          className="scrollbar-none flex overflow-x-auto px-2"
+        >
+          {FEED_STREAMS.map((id) => {
+            const style = streamStyle(id);
+            const Icon = style.icon;
+            const active = stream === id;
+            const unread = streamStats.unread.get(id) ?? 0;
             return (
               <button
-                key={t.id}
+                key={id}
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setTab(t.id)}
-                className={`relative flex-1 whitespace-nowrap py-4 text-[15px] transition-colors cursor-pointer ${
+                onClick={() => selectStream(id)}
+                className={`relative flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-3.5 text-[14px] transition-colors cursor-pointer ${
                   active
                     ? 'font-bold text-label'
                     : 'font-medium text-tertiary hover:bg-fill/60 hover:text-label'
                 }`}
               >
-                {t.label}
+                <Icon className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                {style.short}
+                <span className="text-[11px] tabular-nums text-tertiary">
+                  {streamStats.counts.get(id) ?? 0}
+                </span>
+                {unread > 0 && (
+                  <span
+                    aria-label={`${unread} unread`}
+                    className="rounded-full bg-sysred px-1.5 py-px text-[10px] font-bold tabular-nums leading-4 text-white"
+                  >
+                    {unread > 99 ? '99+' : unread}
+                  </span>
+                )}
                 {active && (
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0 left-1/2 h-1 w-14 -translate-x-1/2 rounded-full bg-accent"
+                    className="absolute bottom-0 left-1/2 h-1 w-12 -translate-x-1/2 rounded-full bg-accent"
                   />
                 )}
               </button>
@@ -312,6 +458,19 @@ export function FeedView({
           })}
         </div>
       </div>
+
+      {/* New posts pill (appears when the 4096 Router drops fresh intel here) */}
+      {newIds.size > 0 && (
+        <div className="flex justify-center border-b border-separator px-4 py-2 animate-rise">
+          <button
+            type="button"
+            onClick={jumpToNewest}
+            className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-[13px] font-semibold text-white shadow-sm transition-colors hover:bg-accent-hover cursor-pointer"
+          >
+            ↑ {newIds.size} new in {heroStyle.short} — jump to newest
+          </button>
+        </div>
+      )}
 
       {/* Composer (X-style) */}
       {onOpenLogModal && (
@@ -346,54 +505,117 @@ export function FeedView({
         </div>
       )}
 
-      {/* Search + filters */}
+      {/* Niche hero — subreddit header for the active feed */}
+      <div className="flex gap-3.5 border-b border-separator px-4 py-4">
+        <span
+          aria-hidden="true"
+          className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-[16px] ${heroStyle.chipClass}`}
+        >
+          <HeroIcon className="h-7 w-7" strokeWidth={1.8} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-[20px] font-bold leading-6 text-label">
+              {heroStyle.label}
+            </h1>
+            <span
+              className="inline-flex items-center gap-1 rounded-full bg-sysorange/15 px-2 py-0.5 text-[11px] font-semibold text-sysorange"
+              title="Every signal is auto-sorted into its niche — nothing is filed manually"
+            >
+              <Zap className="h-3 w-3" aria-hidden="true" />
+              4096 Router
+            </span>
+          </div>
+          <p className="mt-1 text-[14px] leading-relaxed text-secondary">
+            {heroStyle.blurb}
+          </p>
+          <p className="mt-1.5 text-[12px] tabular-nums text-tertiary">
+            {heroStats.total} posts · {heroStats.fresh24} fresh 24h ·{' '}
+            {heroStats.sources} sources
+            {heroStats.newest ? ` · updated ${formatRelative(heroStats.newest)} ago` : ''}
+            {isPolling
+              ? ' · polling live…'
+              : lastCycleIso
+                ? ` · checked ${formatRelative(lastCycleIso)} ago`
+                : ''}
+          </p>
+        </div>
+      </div>
+
+      {/* Search + sort + filter chips */}
       <div className="space-y-2.5 border-b border-separator px-4 py-3">
         <div className="relative">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-tertiary" />
           <input
             type="text"
-            aria-label="Search the feed"
+            aria-label={`Search ${heroStyle.short} feed`}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search posts…"
+            placeholder={`Search ${heroStyle.short} posts…`}
             className="w-full rounded-full border border-transparent bg-fill2 py-2 pl-11 pr-3 text-[14px] text-label placeholder:text-tertiary focus:border-accent focus:bg-input focus:outline-none"
           />
         </div>
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5" aria-label="Filter by category">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          <div
+            role="tablist"
+            aria-label="Feed sort"
+            className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-fill2 p-0.5"
+          >
+            {(
+              [
+                ['foryou', 'For you'],
+                ['latest', 'Latest'],
+              ] as [SortTab, string][]
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={sortTab === id}
+                onClick={() => setSortTab(id)}
+                className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                  sortTab === id
+                    ? 'bg-surface text-label shadow-[0_1px_3px_rgba(0,0,0,0.14)]'
+                    : 'text-secondary hover:text-label'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
           <button
             type="button"
-            aria-pressed={category === 'All'}
-            onClick={() => setCategory('All')}
-            className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors cursor-pointer ${
-              category === 'All'
-                ? 'bg-accent text-white'
+            aria-pressed={verifiedOnly}
+            onClick={() => setVerifiedOnly((v) => !v)}
+            className={`${chipToggle} ${
+              verifiedOnly
+                ? 'bg-sysgreen text-white'
                 : 'bg-fill text-secondary hover:text-label'
             }`}
           >
-            All · {signals.length}
+            <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            Verified
           </button>
-          {categories.map(([cat, count]) => (
-            <button
-              key={cat}
-              type="button"
-              aria-pressed={category === cat}
-              onClick={() => setCategory(cat)}
-              className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors cursor-pointer ${
-                category === cat
-                  ? 'bg-accent text-white'
-                  : 'bg-fill text-secondary hover:text-label'
-              }`}
-            >
-              {cat} · {count}
-            </button>
-          ))}
+          <button
+            type="button"
+            aria-pressed={edgeOnly}
+            onClick={() => setEdgeOnly((v) => !v)}
+            className={`${chipToggle} ${
+              edgeOnly
+                ? 'bg-sysorange text-white'
+                : 'bg-fill text-secondary hover:text-label'
+            }`}
+          >
+            <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+            Edge hits
+          </button>
           <button
             type="button"
             aria-pressed={freshOnly}
             onClick={() => setFreshOnly((v) => !v)}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors cursor-pointer ${
+            className={`${chipToggle} ${
               freshOnly
-                ? 'bg-sysgreen text-white'
+                ? 'bg-accent text-white'
                 : 'bg-fill text-secondary hover:text-label'
             }`}
           >
@@ -406,19 +628,23 @@ export function FeedView({
         </div>
       </div>
 
-      {/* Live embeds (X / Threads / IG / FB) */}
-      <div className="border-b border-separator px-4 py-3">
-        <SocialEmbeds />
-      </div>
+      {/* Live embeds (X / Threads / IG / FB) — home feed only */}
+      {stream === 'All' && (
+        <div className="border-b border-separator px-4 py-3">
+          <SocialEmbeds />
+        </div>
+      )}
 
       {/* Posts */}
       {visible.length === 0 ? (
         <div className="px-4 py-14 text-center">
-          <p className="text-[17px] font-bold text-label">Nothing here yet</p>
+          <p className="text-[17px] font-bold text-label">
+            Nothing in {heroStyle.short} yet
+          </p>
           <p className="mx-auto mt-1.5 max-w-sm text-[14px] leading-relaxed text-secondary">
             {signals.length === 0
-              ? 'Poll the sensors from the Signal Desk and fresh posts will stream in here.'
-              : 'Try a different tab, category, or search term.'}
+              ? 'Live feeds are polling — the first signals will stream in here automatically.'
+              : 'The 4096 Router files new intel here the moment it matches this niche. Try another tab or clear filters.'}
           </p>
         </div>
       ) : (
@@ -432,6 +658,12 @@ export function FeedView({
           const fresh = getFreshnessInfo(sig.createdAtIso);
           const ytId = youtubeId(sig.sourceUrl);
           const showThreadLine = expanded && sig.corroboratingNodeIds.length > 0;
+          const eff = effMap.get(sig.id) ?? effectiveCategory(sig);
+          const effStyle = streamStyle(eff);
+          const isNew = newIds.has(sig.id);
+          const allTags = Array.from(
+            new Set([...(sig.tags ?? []), ...(sig.autoMatchedKeywords ?? [])])
+          ).slice(0, 5);
           return (
             <article
               key={sig.id}
@@ -441,7 +673,7 @@ export function FeedView({
               }}
               className={`cursor-pointer border-b border-separator px-4 py-3 transition-colors hover:bg-fill/40 ${
                 fresh.isStale ? 'opacity-75' : ''
-              }`}
+              } ${isNew ? 'animate-rise bg-accent/5' : ''}`}
             >
               <div className="flex gap-3">
                 {/* Avatar rail (Threads-style connector line) */}
@@ -489,6 +721,11 @@ export function FeedView({
                     {!readIds.has(sig.id) && (
                       <span aria-label="Unread" className="h-2 w-2 shrink-0 rounded-full bg-accent" />
                     )}
+                    {isNew && (
+                      <span className="shrink-0 rounded-full bg-accent px-1.5 py-px text-[10px] font-bold text-white">
+                        NEW
+                      </span>
+                    )}
                     <span
                       className={`shrink-0 rounded-full px-1.5 py-px text-[10px] font-semibold ${freshnessBadgeClass(fresh.tier)}`}
                       title={`Published ${formatAbsoluteUtc(sig.createdAtIso)}`}
@@ -501,12 +738,31 @@ export function FeedView({
                       </span>
                     )}
                   </div>
-                  <div className="truncate text-[13px] text-tertiary">
-                    {sig.category} · {sig.region} · {totalSources}{' '}
-                    {totalSources === 1 ? 'source' : 'sources'}
-                    {source && ` · Grade ${source.reliability}${sig.credibility}`}
-                    {sig.edgeMatch && (
-                      <span className="ml-1.5 font-medium text-sysorange">★ Edge hit</span>
+                  <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 truncate text-[13px] text-tertiary">
+                    <span className={`shrink-0 rounded-full px-1.5 py-px text-[10px] font-semibold ${effStyle.chipClass}`}>
+                      {effStyle.short}
+                    </span>
+                    <span>
+                      {sig.region} · {totalSources}{' '}
+                      {totalSources === 1 ? 'source' : 'sources'}
+                    </span>
+                    {source && <span>· Grade {source.reliability}{sig.credibility}</span>}
+                    {typeof sig.points === 'number' && sig.points > 0 && (
+                      <span className="inline-flex items-center gap-0.5 tabular-nums">
+                        · <TrendingUp className="h-3 w-3" aria-hidden="true" />
+                        {sig.points.toLocaleString()}
+                      </span>
+                    )}
+                    {typeof sig.comments === 'number' && sig.comments > 0 && (
+                      <span className="tabular-nums">· {sig.comments.toLocaleString()} comments</span>
+                    )}
+                    {eff !== sig.category && (
+                      <span className="font-medium text-sysorange" title="Auto-routed out of the Industry catch-all by content">
+                        4096 routed
+                      </span>
+                    )}
+                    {isEdgeSignal(sig) && (
+                      <span className="font-medium text-sysorange">★ Edge hit</span>
                     )}
                   </div>
 
@@ -520,6 +776,21 @@ export function FeedView({
                     >
                       {sig.summary}
                     </p>
+                  )}
+
+                  {allTags.length > 0 && (
+                    <div className="mt-1.5 flex flex-wrap gap-1">
+                      {allTags.map((tag) => (
+                        <button
+                          key={tag}
+                          type="button"
+                          onClick={() => setQuery(tag)}
+                          className="rounded-full bg-fill px-2 py-0.5 text-[11px] font-medium text-secondary transition-colors hover:text-accent cursor-pointer"
+                        >
+                          #{tag}
+                        </button>
+                      ))}
+                    </div>
                   )}
 
                   {/* Media: YouTube thumbnail */}

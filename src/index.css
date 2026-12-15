@@ -69,8 +69,46 @@
     linear-gradient(160deg, #dfeaff 0%, #eef1f8 45%, #f6eef6 100%);
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Explicit dark (header toggle) — identical tokens to system-dark below. */
+:root[data-theme="dark"] {
+  /* iOS/macOS dark system colors */
+  --app: #000000;
+  --surface: #1c1c1e; /* secondarySystemBackground (dark) */
+  --surface2: #2c2c2e; /* tertiarySystemBackground (dark) */
+  --inset: #101012;
+  --input: #1c1c1e;
+  --label: #ffffff;
+  --secondary: rgba(235, 235, 245, 0.6);
+  --tertiary: rgba(235, 235, 245, 0.3);
+  --quaternary: rgba(235, 235, 245, 0.16);
+  --separator: rgba(235, 235, 245, 0.15);
+  --fill: rgba(120, 120, 128, 0.24);
+  --fill2: rgba(120, 120, 128, 0.16);
+  --accent: #0091ff;
+  --accent-hover: #4da3ff;
+  --sysgreen: #30d158;
+  --sysorange: #ff9230;
+  --sysred: #ff4245;
+  --sysyellow: #ffd600;
+  --sidebar: rgba(30, 30, 34, 0.62);
+  --toolbar: rgba(28, 28, 30, 0.72);
+  --selected: rgba(255, 255, 255, 0.13);
+  --wallpaper:
+    radial-gradient(1100px 700px at 12% -10%, rgba(10, 132, 255, 0.34), transparent 60%),
+    radial-gradient(900px 640px at 88% 0%, rgba(191, 90, 242, 0.26), transparent 55%),
+    radial-gradient(1000px 800px at 55% 110%, rgba(255, 159, 10, 0.16), transparent 60%),
+    linear-gradient(160deg, #0b1220 0%, #11131c 45%, #171019 100%);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     /* iOS/macOS dark system colors */
     --app: #000000;
     --surface: #1c1c1e; /* secondarySystemBackground (dark) */
@@ -218,6 +256,16 @@
   .animate-fade-in {
     animation: fade-in 0.25s ease-out both;
   }
+  .animate-rise {
+    animation: rise 0.3s cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+  /* Hide scrollbars on horizontally scrolling tab rails */
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @keyframes sheet-in {
@@ -231,6 +279,10 @@
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

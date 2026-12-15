@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronRight,
   Layers,
+  Monitor,
+  Moon,
   Newspaper,
   PanelLeft,
   Plus,
@@ -9,7 +11,32 @@ import {
   Search,
   Radio,
   SlidersHorizontal,
+  Sun,
 } from 'lucide-react';
+import { classifyText, matchedKeywords } from './lib/classify';
+import {
+  fetchArbeitnowJobs,
+  fetchBlueskySearch,
+  fetchCryptoMovers,
+  fetchDevToLatest,
+  fetchGithubAdvisories,
+  fetchGithubTrendingRepos,
+  fetchHnFrontPage,
+  fetchHnTopStories,
+  fetchHuggingFaceTrending,
+  fetchNpmRecentPackages,
+  fetchOpenRouterNewModels,
+  fetchPypiRecentReleases,
+  fetchRemoteOkJobs,
+  fetchTldrFeed,
+  fetchUsgsEarthquakes,
+  type LiveItem,
+} from './lib/freeLiveFeeds';
+import {
+  ALL_FEED_STYLE,
+  CATEGORY_ORDER,
+  CATEGORY_STYLE,
+} from './data/categories';
 import { CommandPalette } from './components/CommandPalette';
 import { FeedView } from './components/FeedView';
 import { DigestView } from './components/DigestView';
@@ -27,6 +54,7 @@ import {
   NodeStatus,
   ReliabilityGrade,
   ScaleTier,
+  SignalCategory,
   SignalItem,
   ViewId,
   WorkspaceSnapshot,
@@ -77,7 +105,32 @@ interface DailyJsonSignal {
   source?: string;
   category?: string;
   points?: number;
+  comments?: number;
+  tags?: string[];
   publishedAt?: string;
+}
+
+const DEFAULT_WATCH_KEYWORDS = [
+  'student discount',
+  'free credits',
+  'bug bounty',
+  'scholarship',
+  'hiring bonus',
+];
+
+function loadStoredKeywords(): string[] {
+  try {
+    const raw = window.localStorage.getItem('hao-grid-watch-keywords');
+    if (raw) {
+      const parsed = JSON.parse(raw) as unknown;
+      if (Array.isArray(parsed) && parsed.every((v) => typeof v === 'string')) {
+        return parsed;
+      }
+    }
+  } catch {
+    // fall through to defaults
+  }
+  return [...DEFAULT_WATCH_KEYWORDS];
 }
 
 interface DailyJson {
@@ -99,7 +152,10 @@ const STATIC_CATEGORIES = new Set(['Deal', 'Job', 'Security', 'AI', 'Industry', 
  * GitHub Pages (static) mode: when no live server is reachable, synthesize
  * a workspace snapshot from public/daily.json (refreshed daily by cron).
  */
-async function buildStaticSnapshot(data: DailyJson): Promise<WorkspaceSnapshot> {
+async function buildStaticSnapshot(
+  data: DailyJson,
+  watchKeywords: string[] = [...DEFAULT_WATCH_KEYWORDS]
+): Promise<WorkspaceSnapshot> {
   const nodeBySource = new Map<string, IntelligenceNode>();
   const nodeFor = (sourceName: string, publishedAt: string): IntelligenceNode => {
     const key = sourceName.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 48) || 'source';
@@ -132,23 +188,37 @@ async function buildStaticSnapshot(data: DailyJson): Promise<WorkspaceSnapshot> 
     (a, b) => new Date(b.publishedAt ?? 0).getTime() - new Date(a.publishedAt ?? 0).getTime()
   );
   const signals: SignalItem[] = await Promise.all(
-    rawSignals.map(async (s, i) => {
+    rawSignals.map(async (s) => {
       const node = nodeFor(s.source ?? 'Daily source', s.publishedAt ?? data.generatedAt ?? new Date().toISOString());
       node.itemsIngested += 1;
-      const category = STATIC_CATEGORIES.has(s.category ?? '')
+      // Stable identity from content hash — never positional SIG-n, so read/
+      // starred state and deep links survive snapshot refreshes.
+      const hash = await sha256Hex(`${s.url ?? ''}|${s.id}|${s.title}`);
+      const text = `${s.title} ${s.summary ?? ''}`;
+      const cls = classifyText(text);
+      const declared = STATIC_CATEGORIES.has(s.category ?? '')
         ? (s.category as SignalItem['category'])
-        : 'Industry';
+        : undefined;
+      // 4096 Router: source-declared niche wins unless it's the catch-all,
+      // in which case the classifier auto-routes by content.
+      const category =
+        declared && declared !== 'Industry' ? declared : cls.category;
+      const autoMatched = matchedKeywords(text, watchKeywords);
+      const tags = Array.from(
+        new Set([...(s.tags ?? []), ...cls.tags])
+      ).slice(0, 5);
       const points = typeof s.points === 'number' ? s.points : 0;
+      const isKev = tags.includes('KEV');
       return {
-        id: `SIG-${i + 1}`,
-        contentHash: await sha256Hex(`${s.url ?? ''}|${s.id}|${s.title}`),
+        id: `SIG-${hash.slice(0, 10)}`,
+        contentHash: hash,
         title: s.title,
         summary: s.summary ?? s.title,
         rawEvidence: `Static daily snapshot \u00b7 ${s.source ?? 'daily'} \u00b7 ${s.url ?? ''}`,
         sourceUrl: s.url,
         category,
-        priority: points >= 150 ? 'High' : 'Routine',
-        status: points >= 300 ? 'Corroborating' : 'Unverified',
+        priority: points >= 150 || isKev ? 'High' : 'Routine',
+        status: points >= 300 || isKev ? 'Corroborating' : 'Unverified',
         sourceNodeId: node.id,
         corroboratingNodeIds: [],
         reliability: 'B',
@@ -156,6 +226,11 @@ async function buildStaticSnapshot(data: DailyJson): Promise<WorkspaceSnapshot> 
         linkedDossierId: null,
         region: 'Global',
         createdAtIso: s.publishedAt ?? data.generatedAt ?? new Date().toISOString(),
+        autoMatchedKeywords: autoMatched.length ? autoMatched : undefined,
+        edgeMatch: autoMatched[0],
+        tags,
+        points: points || undefined,
+        comments: s.comments,
       } satisfies SignalItem;
     })
   );
@@ -167,7 +242,7 @@ async function buildStaticSnapshot(data: DailyJson): Promise<WorkspaceSnapshot> 
     dossiers: [],
     alertChannels: [],
     dispatchLogs: [],
-    watchKeywords: ['student discount', 'free credits', 'bug bounty', 'scholarship', 'hiring bonus'],
+    watchKeywords,
     scaleTier: 'solo',
     domainFocus: 'market',
     digestHourLocal: 7,
@@ -180,6 +255,145 @@ async function buildStaticSnapshot(data: DailyJson): Promise<WorkspaceSnapshot> 
       isPollingNow: false,
     },
     ingestEndpointInfo: { tokenConfiguredViaEnv: false, activeToken: '', ingestPath: '/api/ingest' },
+  };
+}
+
+function isActionableBluesky(title: string, fullText: string): boolean {
+  if (
+    /(i am \d+|i got given|everything should|my first (computer|job|car)|when i was \d+)/i.test(
+      fullText
+    )
+  ) {
+    return false;
+  }
+  const strong =
+    /(\d+\s*%|coupon|promo code|free credits|student discount|code\s*:|bug bounty|zero-day|vulnerabilit|cve-\d{4})/i;
+  return strong.test(title) || /(\d+\s*%|coupon|promo code)/i.test(fullText);
+}
+
+/**
+ * Merge browser-polled live items into a snapshot (static/Pages mode).
+ * The 4096 Router auto-assigns each item's niche: a source-declared
+ * category wins unless it's the Industry catch-all, in which case the
+ * content classifier decides. Users never sort anything manually.
+ */
+async function mergeLiveItems(
+  base: WorkspaceSnapshot,
+  items: LiveItem[],
+  watchKeywords: string[]
+): Promise<{ state: WorkspaceSnapshot; added: number }> {
+  const nodeById = new Map(base.nodes.map((n) => [n.id, n]));
+  const ensureNode = (
+    sourceName: string,
+    publishedAtIso: string
+  ): IntelligenceNode => {
+    const key =
+      sourceName.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 48) ||
+      'source';
+    const id = `node-live-${key}`;
+    const existing = nodeById.get(id);
+    if (existing) return existing;
+    const node: IntelligenceNode = {
+      id,
+      codename: sourceName.slice(0, 64),
+      kind: 'Open Registry',
+      region: 'Always-On Bot',
+      channel: 'Browser live poll (4096 Router)',
+      defaultCategory: 'Industry',
+      reliability: 'B',
+      verifiedCount: 0,
+      falseCount: 0,
+      status: 'Active',
+      health: 'Manual',
+      shiftStartUtc: 0,
+      shiftEndUtc: 24,
+      specialty: 'Browser-direct live source (static mode)',
+      lastReportIso: publishedAtIso,
+      itemsIngested: 0,
+      pollMinutes: 5,
+    };
+    nodeById.set(id, node);
+    return node;
+  };
+
+  const seenKey = (url: string | undefined, title: string) =>
+    `${url ?? ''}|${title.toLowerCase()}`;
+  const batchKeys = new Set<string>();
+  for (const s of base.signals) {
+    batchKeys.add(seenKey(s.sourceUrl, s.title));
+    batchKeys.add(`title|${s.title.toLowerCase()}`);
+  }
+
+  const fresh: SignalItem[] = [];
+  for (const item of items) {
+    const title = item.title.trim();
+    if (!title) continue;
+    const text = `${title} ${item.summary ?? ''}`;
+    if (item.source.startsWith('Bluesky') && !isActionableBluesky(title, text)) continue;
+    const url = item.link;
+    const dedupeKeys = [
+      seenKey(url, title),
+      `title|${title.toLowerCase()}`,
+    ];
+    if (/hacker news|hn algolia/i.test(item.source) && item.externalId) {
+      dedupeKeys.push(`hn-${item.externalId}`);
+    }
+    if (dedupeKeys.some((k) => batchKeys.has(k))) continue;
+    dedupeKeys.forEach((k) => batchKeys.add(k));
+
+    const cls = classifyText(text);
+    const declared =
+      item.category && STATIC_CATEGORIES.has(item.category)
+        ? (item.category as SignalItem['category'])
+        : undefined;
+    const category =
+      declared && declared !== 'Industry' ? declared : cls.category;
+    const autoMatched = matchedKeywords(text, watchKeywords);
+    const tags = Array.from(
+      new Set([...(item.tags ?? []), ...cls.tags])
+    ).slice(0, 5);
+    const points = item.points ?? 0;
+    const isKev = tags.includes('KEV');
+    const hash = await sha256Hex(`${url ?? ''}|${item.externalId}|${title}`);
+    const publishedAt = item.publishedAtIso ?? new Date().toISOString();
+    const node = ensureNode(item.source, publishedAt);
+    node.itemsIngested += 1;
+    if (publishedAt > node.lastReportIso) node.lastReportIso = publishedAt;
+
+    fresh.push({
+      id: `SIG-${hash.slice(0, 10)}`,
+      contentHash: hash,
+      title,
+      summary: item.summary ?? title,
+      rawEvidence: `Browser live poll \u00b7 ${item.source} \u00b7 ${url ?? ''}`,
+      sourceUrl: url,
+      category,
+      priority: points >= 150 || isKev ? 'High' : 'Routine',
+      status: points >= 300 || isKev ? 'Corroborating' : 'Unverified',
+      sourceNodeId: node.id,
+      corroboratingNodeIds: [],
+      reliability: 'B',
+      credibility: 3,
+      linkedDossierId: null,
+      region: 'Global',
+      createdAtIso: publishedAt,
+      autoMatchedKeywords: autoMatched.length ? autoMatched : undefined,
+      edgeMatch: autoMatched[0],
+      tags,
+      points: points || undefined,
+      comments: item.comments,
+    });
+  }
+
+  const signals = [...fresh, ...base.signals]
+    .sort(
+      (a, b) =>
+        new Date(b.createdAtIso).getTime() - new Date(a.createdAtIso).getTime()
+    )
+    .slice(0, 500);
+  return {
+    state: { ...base, signals, nodes: Array.from(nodeById.values()) },
+    added: fresh.length,
   };
 }
 
@@ -216,6 +430,202 @@ export default function App() {
   const helpSheetRef = useSheet<HTMLDivElement>(showShortcuts, () =>
     setShowShortcuts(false)
   );
+
+  // Mirror latest snapshot for poll callbacks (avoids stale closures)
+  const snapshotRef = useRef<WorkspaceSnapshot | null>(null);
+  useEffect(() => {
+    snapshotRef.current = snapshot;
+  }, [snapshot]);
+  const [staticPolling, setStaticPolling] = useState(false);
+  const staticCycleRef = useRef(0);
+  const staticInflightRef = useRef(false);
+  const lastHeavyRef = useRef(0);
+  const lastOrRef = useRef(0);
+
+  // Theme (system / light / dark), persisted; index.html boot script applies
+  // the stored choice before first paint to avoid a flash.
+  const [theme, setTheme] = useState<'system' | 'light' | 'dark'>(() => {
+    try {
+      const t = window.localStorage.getItem('hao-grid-theme');
+      return t === 'light' || t === 'dark' ? t : 'system';
+    } catch {
+      return 'system';
+    }
+  });
+  useEffect(() => {
+    try {
+      if (theme === 'system') {
+        delete document.documentElement.dataset.theme;
+        window.localStorage.removeItem('hao-grid-theme');
+      } else {
+        document.documentElement.dataset.theme = theme;
+        window.localStorage.setItem('hao-grid-theme', theme);
+      }
+    } catch {
+      // Storage unavailable: theme still applies for this session
+    }
+  }, [theme]);
+  const cycleTheme = () =>
+    setTheme((t) => (t === 'system' ? 'light' : t === 'light' ? 'dark' : 'system'));
+  const ThemeIcon = theme === 'dark' ? Moon : theme === 'light' ? Sun : Monitor;
+
+  // Active niche feed in the Feed view (lifted so the sidebar can drive it)
+  const [feedCategory, setFeedCategory] = useState<'All' | SignalCategory>(
+    () => {
+      try {
+        const c = new URLSearchParams(window.location.search).get('tab');
+        return c === 'All' || (c && (CATEGORY_ORDER as string[]).includes(c))
+          ? (c as 'All' | SignalCategory)
+          : 'All';
+      } catch {
+        return 'All';
+      }
+    }
+  );
+
+  /**
+   * Static-mode (GitHub Pages) live poll: refetch daily.json (kept fresh by
+   * the 30-min cron) + browser-direct CORS feeds, merge with 4096 routing.
+   * Light sources every ~90s; heavy (GitHub/HF/npm/jobs) >= 15 min;
+   * OpenRouter's large catalog >= 45 min (invite-friendly cadences).
+   */
+  const runStaticPoll = useCallback(async (): Promise<{
+    added: number;
+    failures: number;
+  }> => {
+    if (staticInflightRef.current) return { added: 0, failures: 0 };
+    staticInflightRef.current = true;
+    setStaticPolling(true);
+    try {
+      const prev = snapshotRef.current;
+      const keywords = prev?.watchKeywords?.length
+        ? prev.watchKeywords
+        : loadStoredKeywords();
+      let base: WorkspaceSnapshot | null = null;
+      try {
+        const res = await fetch(
+          `${import.meta.env.BASE_URL}daily.json?_=${Date.now()}`,
+          { cache: 'no-store' }
+        );
+        if (res.ok) {
+          base = await buildStaticSnapshot(
+            (await res.json()) as DailyJson,
+            keywords
+          );
+        }
+      } catch {
+        // Keep previous snapshot as base
+      }
+      if (!base) {
+        if (!prev) return { added: 0, failures: 1 };
+        base = prev;
+      }
+      const now = Date.now();
+      const heavyDue = now - lastHeavyRef.current >= 15 * 60_000;
+      if (heavyDue) lastHeavyRef.current = now;
+      const orDue = now - lastOrRef.current >= 45 * 60_000;
+      if (orDue) lastOrRef.current = now;
+
+      const tasks: Array<Promise<LiveItem[]>> = [
+        fetchHnFrontPage(10),
+        fetchHnTopStories(15),
+        fetchUsgsEarthquakes('2.5'),
+        fetchDevToLatest(15),
+        ...keywords.slice(0, 5).map((k) =>
+          fetchBlueskySearch(k, 5).then(
+            (posts): LiveItem[] =>
+              posts.map((p) => ({
+                source: `Bluesky @${p.author}`,
+                externalId: p.externalId,
+                title: p.text.split('\n')[0].slice(0, 180),
+                summary: p.text.slice(0, 340),
+                link: p.link,
+                publishedAtIso: p.publishedAtIso,
+                points: p.likes,
+                category: 'Deal',
+              }))
+          )
+        ),
+      ];
+      if (heavyDue) {
+        tasks.push(
+          fetchGithubTrendingRepos(15),
+          fetchGithubAdvisories(12),
+          fetchHuggingFaceTrending('models', 12),
+          fetchHuggingFaceTrending('papers', 10),
+          fetchNpmRecentPackages(12),
+          fetchPypiRecentReleases(10),
+          fetchRemoteOkJobs(12),
+          fetchArbeitnowJobs(12),
+          fetchCryptoMovers(),
+          fetchTldrFeed('ai', 8),
+          fetchTldrFeed('tech', 8)
+        );
+      }
+      if (orDue) tasks.push(fetchOpenRouterNewModels(10));
+
+      const settled = await Promise.allSettled(tasks);
+      const live: LiveItem[] = [];
+      let failures = 0;
+      for (const r of settled) {
+        if (r.status === 'fulfilled') live.push(...r.value);
+        else failures += 1;
+      }
+      const { state, added } = await mergeLiveItems(base, live, keywords);
+      staticCycleRef.current = (prev?.poller.totalCycles ?? 0) + 1;
+      setSnapshot({
+        ...state,
+        watchKeywords: keywords,
+        poller: {
+          running: true,
+          intervalSeconds: 90,
+          lastCycleIso: new Date().toISOString(),
+          nextCycleIso: new Date(Date.now() + 90_000).toISOString(),
+          totalCycles: staticCycleRef.current,
+          isPollingNow: false,
+        },
+      });
+      setStaticMode(true);
+      return { added, failures };
+    } finally {
+      staticInflightRef.current = false;
+      setStaticPolling(false);
+    }
+  }, []);
+
+  // 24/7-while-open loop for static mode: visibility-aware with backoff.
+  useEffect(() => {
+    if (!staticMode) return;
+    let alive = true;
+    let timer: number | undefined;
+    let failStreak = 0;
+    const schedule = () => {
+      if (!alive) return;
+      const delay = 90_000 * Math.min(2 ** failStreak, 4);
+      timer = window.setTimeout(async () => {
+        if (document.hidden) {
+          schedule();
+          return;
+        }
+        const r = await runStaticPoll();
+        failStreak = r.failures >= 3 ? Math.min(failStreak + 1, 2) : 0;
+        schedule();
+      }, delay);
+    };
+    runStaticPoll().then((r) => {
+      if (r.failures >= 3) failStreak = 1;
+      schedule();
+    });
+    const onVis = () => {
+      if (!document.hidden) void runStaticPoll();
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      alive = false;
+      if (timer) window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }, [staticMode, runStaticPoll]);
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -257,7 +667,7 @@ export default function App() {
           const res = await fetch(`${import.meta.env.BASE_URL}daily.json`);
           if (!res.ok) throw new Error(`daily.json HTTP ${res.status}`);
           const data = (await res.json()) as DailyJson;
-          const snapshot = await buildStaticSnapshot(data);
+          const snapshot = await buildStaticSnapshot(data, loadStoredKeywords());
           if (active) {
             setSnapshot(snapshot);
             setStaticMode(true);
@@ -301,7 +711,32 @@ export default function App() {
     [snapshot]
   );
 
+  // Per-niche counts using routed (4096) categories — Industry catch-all
+  // items are re-routed by content classifier for display.
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const s of snapshot?.signals ?? []) {
+      const eff =
+        s.category !== 'Industry'
+          ? s.category
+          : classifyText(`${s.title} ${s.summary}`).category;
+      counts[eff] = (counts[eff] ?? 0) + 1;
+    }
+    return counts;
+  }, [snapshot]);
+
   const handlePollNow = async () => {
+    if (staticMode) {
+      const r = await runStaticPoll();
+      showToast(
+        r.added > 0
+          ? `Live poll · ${r.added} new signal${r.added === 1 ? '' : 's'} routed by 4096.`
+          : r.failures >= 8
+            ? 'Live poll finished with source errors.'
+            : 'Live feeds checked — no new signals.'
+      );
+      return;
+    }
     try {
       const res = await apiJson<{
         polled: number;
@@ -341,6 +776,14 @@ export default function App() {
     running: boolean,
     intervalSeconds?: number
   ) => {
+    if (staticMode) {
+      showToast(
+        running
+          ? 'Browser polling is automatic while this tab stays open (every ~90s).'
+          : 'Static mode keeps polling while the tab is open — close the tab to pause.'
+      );
+      return;
+    }
     try {
       const updated = await apiJson<WorkspaceSnapshot>('/api/poller', {
         method: 'PATCH',
@@ -360,6 +803,19 @@ export default function App() {
   };
 
   const handleUpdateWatchKeywords = async (keywords: string[]) => {
+    if (staticMode) {
+      setSnapshot((s) => (s ? { ...s, watchKeywords: keywords } : s));
+      try {
+        window.localStorage.setItem(
+          'hao-grid-watch-keywords',
+          JSON.stringify(keywords)
+        );
+      } catch {
+        // Session-only keywords
+      }
+      showToast(`Updated ${keywords.length} watch keywords (saved locally).`);
+      return;
+    }
     try {
       const updated = await apiJson<WorkspaceSnapshot>('/api/keywords', {
         method: 'PUT',
@@ -383,6 +839,12 @@ export default function App() {
       | 'reliability'
     >
   ) => {
+    if (staticMode) {
+      showToast(
+        'Static mode (GitHub Pages) cannot save field signals — run `npm run dev` locally for the full desk.'
+      );
+      return false;
+    }
     try {
       const res = await apiJson<{
         created: boolean;
@@ -427,6 +889,20 @@ export default function App() {
   };
 
   const handleVerifySignal = async (signalId: string) => {
+    if (staticMode) {
+      setSnapshot((s) =>
+        s
+          ? {
+              ...s,
+              signals: s.signals.map((x) =>
+                x.id === signalId ? { ...x, status: 'Verified' as const } : x
+              ),
+            }
+          : s
+      );
+      showToast(`Verified ${signalId} locally (static mode).`);
+      return;
+    }
     try {
       const res = await apiJson<{ state: WorkspaceSnapshot }>(
         `/api/signals/${encodeURIComponent(signalId)}/verify`,
@@ -716,6 +1192,15 @@ export default function App() {
     try {
       const params = new URLSearchParams(window.location.search);
       params.set('signal', id);
+      const sig = snapshot?.signals.find((s) => s.id === id);
+      if (sig) {
+        const eff =
+          sig.category !== 'Industry'
+            ? sig.category
+            : classifyText(`${sig.title} ${sig.summary}`).category;
+        if (eff !== 'Industry') params.set('category', eff);
+        setFeedCategory(eff);
+      }
       window.history.replaceState(
         null,
         '',
@@ -895,6 +1380,51 @@ export default function App() {
               </div>
             </div>
           ))}
+
+          {/* Niche feeds — each is its own stream, auto-filled by the 4096 Router */}
+          <div>
+            <div className="px-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-tertiary">
+              Niche feeds · 4096 Router
+            </div>
+            <div className="space-y-0.5">
+              {(['All', ...CATEGORY_ORDER] as const).map((cat) => {
+                const style =
+                  cat === 'All' ? ALL_FEED_STYLE : CATEGORY_STYLE[cat];
+                const Icon = style.icon;
+                const active = activeView === 'feed' && feedCategory === cat;
+                const count =
+                  cat === 'All'
+                    ? stats.totalSignals
+                    : (categoryCounts[cat] ?? 0);
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    aria-current={active ? 'page' : undefined}
+                    onClick={() => {
+                      setFeedCategory(cat);
+                      handleNavigate('feed');
+                    }}
+                    className={`w-full flex items-center gap-2.5 rounded-md px-2.5 py-[5px] text-[13px] leading-5 transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-selected font-medium text-label'
+                        : 'text-secondary hover:bg-fill hover:text-label'
+                    }`}
+                  >
+                    <Icon
+                      className={`h-[18px] w-[18px] shrink-0 ${active ? 'text-accent' : ''}`}
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">{style.short}</span>
+                    <span className="ml-auto text-xs tabular-nums text-tertiary">
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </nav>
 
         <div className="border-t border-separator px-4 py-3">
@@ -951,6 +1481,35 @@ export default function App() {
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
+            {(staticMode || snapshot?.poller.running) && (
+              <span
+                className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-fill px-2.5 py-1 text-[11px] font-semibold text-secondary"
+                title={
+                  snapshot?.poller.lastCycleIso
+                    ? `Last poll ${new Date(snapshot.poller.lastCycleIso).toLocaleString()}`
+                    : 'Live polling active'
+                }
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    staticPolling
+                      ? 'bg-sysorange animate-pulse'
+                      : 'bg-sysgreen'
+                  }`}
+                />
+                {staticPolling ? 'Polling live…' : 'Live 24/7'}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={cycleTheme}
+              aria-label={`Theme: ${theme}. Activate to switch theme.`}
+              title={`Theme: ${theme} (system / light / dark)`}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-secondary transition-colors hover:bg-fill hover:text-label cursor-pointer"
+            >
+              <ThemeIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
+            </button>
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
@@ -996,11 +1555,13 @@ export default function App() {
                   role="status"
                   className="mb-4 rounded-full border border-separator bg-surface px-3.5 py-2 text-[12px] font-medium text-secondary"
                 >
-                  Static mode — live server unreachable; showing the daily snapshot
+                  Static mode (GitHub Pages) — this tab polls live feeds every
+                  ~90s and the 4096 Router auto-sorts everything into its
+                  niche. Last check:{' '}
                   {snapshot.poller.lastCycleIso
-                    ? ` generated ${new Date(snapshot.poller.lastCycleIso).toLocaleString()}`
-                    : ''}
-                  . Run the local server for live polling.
+                    ? new Date(snapshot.poller.lastCycleIso).toLocaleTimeString()
+                    : 'pending…'}
+                  . Run the local server for full triage powers.
                 </p>
               )}
 
@@ -1008,9 +1569,14 @@ export default function App() {
                 <FeedView
                   signals={snapshot.signals}
                   nodes={snapshot.nodes}
+                  category={feedCategory}
+                  onCategoryChange={setFeedCategory}
                   onJumpToSignal={handleJumpToSignal}
                   onVerifySignal={handleVerifySignal}
                   onOpenLogModal={() => setLogModalOpen(true)}
+                  onUnreadCountChange={setUnreadCount}
+                  lastCycleIso={snapshot.poller.lastCycleIso}
+                  isPolling={staticPolling || snapshot.poller.isPollingNow}
                 />
               )}
 

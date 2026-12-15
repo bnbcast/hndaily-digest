@@ -3,6 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      // Apply stored explicit theme before first paint (no flash).
+      // 'system' (or unset) leaves data-theme absent → OS scheme wins.
+      try {
+        var t = localStorage.getItem('hao-grid-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <title>Hao Grid — Daily Digest &amp; 24/7 Intelligence Network</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta

@@ -213,7 +213,7 @@ function isSafeExternalLink(url?: string): boolean {
 function effectiveCategory(sig: SignalItem): SignalCategory {
   return sig.category !== 'Industry'
     ? sig.category
-    : classifyText(`${sig.title} ${sig.summary}`).category;
+    : classifyText(sig.title, sig.summary).category;
 }
 
 export function SignalDeskView({
@@ -457,7 +457,7 @@ export function SignalDeskView({
   const regionCounts = useMemo(() => {
     const counts: Record<string, number> = { 'All regions': signals.length };
     for (const s of signals) {
-      const r = routeRegion(`${s.title} ${s.summary}`, s.region);
+      const r = routeRegion(`${s.title} ${s.summary}`, s.region, s.sourceUrl);
       counts[r] = (counts[r] ?? 0) + 1;
     }
     return counts;
@@ -602,7 +602,7 @@ export function SignalDeskView({
         return false;
       if (
         regionFilter !== 'All regions' &&
-        routeRegion(`${sig.title} ${sig.summary}`, sig.region) !== regionFilter
+        routeRegion(`${sig.title} ${sig.summary}`, sig.region, sig.sourceUrl) !== regionFilter
       )
         return false;
       if (unreadOnly && readIds.has(sig.id)) return false;
@@ -629,7 +629,7 @@ export function SignalDeskView({
     return diversifyFeed(
       list,
       (sig) =>
-        advantageScore(sig) +
+        advantageScore(sig, nodeMap.get(sig.sourceNodeId)?.reliability) +
         40 /
           (1 +
             Math.max(
@@ -638,7 +638,9 @@ export function SignalDeskView({
             )),
       (sig) =>
         platformOf(nodeMap.get(sig.sourceNodeId)?.codename ?? 'Unknown source'),
-      isImportantSignal
+      isImportantSignal,
+      (sig) =>
+        advantageScore(sig, nodeMap.get(sig.sourceNodeId)?.reliability) >= 100
     );
   }, [
     signals,

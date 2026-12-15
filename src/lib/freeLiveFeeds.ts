@@ -46,7 +46,8 @@ async function getText(url: string, timeoutMs = 15_000): Promise<string> {
       const status = /HTTP (\d+)/.exec(msg)?.[1];
       if (status && status !== '429' && Number(status) < 500) break;
       if (attempt < 2) {
-        await new Promise((r) => setTimeout(r, 600 * 2 ** attempt));
+        const base = status === '429' ? 2000 : 600;
+        await new Promise((r) => setTimeout(r, base * 2 ** attempt));
       }
     } finally {
       clearTimeout(timer);
@@ -775,4 +776,63 @@ export async function fetchOpenRouterNewModels(limit = 10): Promise<LiveItem[]> 
       category: 'AI',
     };
   });
+}
+
+/**
+ * OpenAlex recent works — newest research papers, CORS `*`, no key.
+ * Filtered to the last 7 days, newest first.
+ */
+export async function fetchOpenAlexRecent(limit = 10): Promise<LiveItem[]> {
+  const since = new Date(Date.now() - 7 * 86_400_000).toISOString().slice(0, 10);
+  const data = await getJson<{ results?: Array<Record<string, unknown>> }>(
+    `https://api.openalex.org/works?filter=from_publication_date:${since},type:article&sort=publication_date:desc&per-page=${limit}`
+  );
+  return (data.results ?? [])
+    .map((w) => {
+      const doi = typeof w.doi === 'string' ? w.doi : '';
+      return {
+        source: 'OpenAlex',
+        externalId: String(w.id ?? ''),
+        title: String(w.title ?? w.display_name ?? ''),
+        summary: undefined,
+        link: doi
+          ? doi.startsWith('http')
+            ? doi
+            : `https://doi.org/${doi}`
+          : String(w.id ?? '') || undefined,
+        publishedAtIso: String(w.publication_date ?? '') || undefined,
+        points: typeof w.cited_by_count === 'number' ? w.cited_by_count : 0,
+        tags: Array.isArray(w.concepts)
+          ? (w.concepts as Array<Record<string, unknown>>)
+              .slice(0, 3)
+              .map((c) => String(c.display_name ?? ''))
+              .filter(Boolean)
+          : undefined,
+        category: 'Industry',
+      };
+    })
+    .filter((i) => i.title);
+}
+
+/** Remotive remote jobs. CORS `*`, no key. */
+export async function fetchRemotiveJobs(limit = 15): Promise<LiveItem[]> {
+  const data = await getJson<{ jobs?: Array<Record<string, unknown>> }>(
+    `https://remotive.com/api/remote-jobs?limit=${limit}`
+  );
+  return (data.jobs ?? []).map((j) => ({
+    source: 'Remotive',
+    externalId: String(j.id ?? j.url ?? ''),
+    title: `${String(j.title ?? '')} @ ${String(j.company_name ?? '')}`.trim(),
+    summary: [
+      String(j.category ?? ''),
+      String(j.candidate_required_location ?? ''),
+      String(j.job_type ?? ''),
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    link: String(j.url ?? ''),
+    publishedAtIso: String(j.publication_date ?? '') || undefined,
+    tags: Array.isArray(j.tags) ? (j.tags as string[]).slice(0, 4) : undefined,
+    category: 'Job',
+  }));
 }

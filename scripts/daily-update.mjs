@@ -36,7 +36,7 @@ const GH_TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
 
 async function fetchWithRetry(url, options = {}) {
   let lastErr;
-  for (let attempt = 0; attempt < 3; attempt += 1) {
+  for (let attempt = 0; attempt < 4; attempt += 1) {
     try {
       const res = await fetch(url, { ...options, signal: AbortSignal.timeout(20_000) });
       if (res.status === 429 || res.status >= 500) throw new Error(`HTTP ${res.status} for ${url}`);
@@ -46,8 +46,9 @@ async function fetchWithRetry(url, options = {}) {
       lastErr = err;
       const status = /HTTP (\d+)/.exec(err instanceof Error ? err.message : '')?.[1];
       if (status && status !== '429' && Number(status) < 500) break; // non-retryable 4xx
-      if (attempt < 2) {
-        await new Promise((r) => setTimeout(r, 700 * 2 ** attempt + Math.random() * 300));
+      if (attempt < 3) {
+        const base = status === '429' ? 5000 : 700;
+        await new Promise((r) => setTimeout(r, base * 2 ** attempt + Math.random() * 300));
       }
     }
   }
@@ -95,6 +96,12 @@ const RULES = [
     [/known exploited/i, 'KEV', 3], [/data leak/i, 'data leak', 2],
     [/peretas\w*|dibobol|kebocoran data/i, 'peretasan', 2],
     [/hacked\b/i, 'hacked', 1], [/emergency patch|out-of-band patch/i, 'emergency patch', 2],
+    [/remote code execution|\brce\b/i, 'RCE', 3],
+    [/sql injection|\bxss\b|\bcsrf\b|\bssrf\b|\bidor\b/i, 'web vuln', 2],
+    [/account takeover/i, 'account takeover', 2],
+    [/supply chain attack/i, 'supply chain', 3],
+    [/botnet|\bddos\b/i, 'botnet/ddos', 2],
+    [/pencurian data|penipuan online/i, 'kejahatan siber', 2],
   ]],
   ['AI', [
     [/\bllm\b/i, 'LLM', 3], [/\bgpt-\d/i, 'GPT', 3], [/\bchatgpt\b/i, 'ChatGPT', 3],
@@ -108,6 +115,10 @@ const RULES = [
     [/stable diffusion|midjourney|text-to-image/i, 'generative AI', 2],
     [/rag\b|retrieval-augmented/i, 'RAG', 2], [/artificial intelligence/i, 'AI', 2],
     [/kecerdasan buatan/i, 'AI (ID)', 3], [/\bai\b/i, 'AI', 1],
+    [/model (release|launch|dropped)|released (the|a new) model/i, 'model release', 2],
+    [/vector database|embeddings?\b/i, 'embeddings/vector', 2],
+    [/model bahasa/i, 'model bahasa', 2],
+    [/fine-tuned|fine tuned/i, 'fine-tuned', 2],
   ]],
   ['Job', [
     [/we('re| are) hiring/i, 'hiring', 3], [/\bhiring\b/i, 'hiring', 2],
@@ -120,6 +131,10 @@ const RULES = [
     [/\bgaji\b|\bkarir\b/i, 'gaji/karir', 2],
     [/referral bonus/i, 'referral bonus', 2],
     [/work from home|\bwfh\b/i, 'WFH', 1], [/career fair/i, 'career fair', 2],
+    [/now hiring|open position|we are looking for/i, 'hiring', 2],
+    [/dibutuhkan|kesempatan karir/i, 'lowongan', 2],
+    [/magang\b/i, 'magang', 2],
+    [/kerja remote/i, 'kerja remote', 2],
   ]],
   ['Money', [
     [/funding round|series [a-e]\b|seed round/i, 'funding', 3],
@@ -135,6 +150,10 @@ const RULES = [
     [/stock market|share price/i, 'stocks', 2],
     [/central bank|bank sentral/i, 'central bank', 2],
     [/rate (cut|hike)|gold price|harga emas/i, 'rates/gold', 2],
+    [/pre-seed|acquisition|acquired by/i, 'funding/acquisition', 2],
+    [/unicorn|decacorn/i, 'unicorn', 2],
+    [/market cap/i, 'market cap', 2],
+    [/emiten|bursa efek/i, 'emiten', 2],
   ]],
   ['Education', [
     [/scholarship/i, 'scholarship', 3], [/\bfellowship\b/i, 'fellowship', 3],
@@ -143,6 +162,9 @@ const RULES = [
     [/\bgrant(s)?\b.*\b(students?|research|university|apply)\b/i, 'grant', 2],
     [/online course/i, 'online course', 2], [/free course/i, 'free course', 2],
     [/student loan/i, 'student loan', 2], [/universitas|kuliah gratis/i, 'kuliah', 2],
+    [/lpdp|bidikmisi|kip kuliah/i, 'LPDP', 3],
+    [/fully funded/i, 'fully funded', 3],
+    [/kursus online|pelatihan gratis/i, 'free training', 2],
   ]],
   ['Deal', [
     [/student discount/i, 'student discount', 3], [/free credits?/i, 'free credits', 3],
@@ -152,26 +174,69 @@ const RULES = [
     [/voucher belanja/i, 'voucher', 2], [/cashback/i, 'cashback', 2],
     [/flash sale/i, 'flash sale', 2], [/gratis ongkir|free shipping/i, 'free shipping', 1],
     [/\bpromo\b/i, 'promo', 1],
+    [/buy one get one|\bbogo\b|giveaway/i, 'giveaway/bogo', 2],
+    [/potongan harga/i, 'potongan harga', 2],
+    [/\bvoucher\b/i, 'voucher', 1],
   ]],
 ];
 
 const TIE_BREAK = ['Security', 'AI', 'Job', 'Money', 'Education', 'Deal'];
 
-function classifyText(rawText) {
-  const text = String(rawText).replace(/agent orange/gi, 'agent-orange').toLowerCase();
-  const devJobContext = /\b(queue|scheduler|runner|batch|cron|worker)\b/i.test(text);
+const globalRegexCache = new Map();
+function countOccurrences(pattern, text) {
+  if (!text) return 0;
+  let global = globalRegexCache.get(pattern);
+  if (!global) {
+    global = new RegExp(pattern.source, 'gi');
+    globalRegexCache.set(pattern, global);
+  }
+  let count = 0;
+  for (const _m of text.matchAll(global)) {
+    count += 1;
+    if (count >= 3) break;
+  }
+  return count;
+}
+
+const BONUS_RULES = [
+  ['Security', /zero[- ]day/i, /actively exploited|in the wild|mass exploitation/i, 'exploited in the wild', 5],
+  ['Security', /\bcve-\d{4}/i, /\bexploit/i, 'CVE+exploit', 4],
+  ['AI', /\bllm\b|\bgpt-\d|claude|gemini|deepseek/i, /open[- ]weights?|open[- ]source/i, 'open model release', 4],
+  ['Money', /funding|raised/i, /\bseed\b|series [a-e]\b|\$[\d.]+[mb]\b/i, 'funding round', 4],
+  ['Education', /scholarship|beasiswa|fellowship/i, /deadline|apply|ditutup|pendaftaran/i, 'application open', 4],
+  ['Deal', /\d+\s*%\s*off|diskon/i, /ends|expires|berakhir|hari ini/i, 'expiring deal', 3],
+  ['Job', /hiring|lowongan/i, /remote|work from home|\bwfh\b/i, 'remote hiring', 3],
+];
+
+function classifyText(titleText, bodyText = '') {
+  const clean = (t) => String(t).replace(/agent orange/gi, 'agent-orange').toLowerCase();
+  const title = clean(titleText);
+  const body = clean(bodyText);
+  const combined = title ? `${title} ${body}` : body;
+  const devJobContext = /\b(queue|scheduler|runner|batch|cron|worker)\b/i.test(combined);
   const scores = new Map();
   const tagWeights = new Map();
   for (const [category, patterns] of RULES) {
     let score = 0;
     for (const [pattern, tag, weight] of patterns) {
       if (category === 'Job' && devJobContext && /\bjob/i.test(tag)) continue;
-      if (pattern.test(text)) {
-        score += weight;
-        tagWeights.set(tag, Math.max(tagWeights.get(tag) ?? 0, weight));
-      }
+      const occTitle = countOccurrences(pattern, title);
+      const occBody = countOccurrences(pattern, body);
+      const occ = occTitle + occBody;
+      if (occ === 0) continue;
+      const titleBoost = occTitle > 0 ? 1.6 : 1;
+      const occFactor = 1 + 0.25 * (Math.min(3, occ) - 1);
+      const effective = weight * titleBoost * occFactor;
+      score += effective;
+      tagWeights.set(tag, Math.max(tagWeights.get(tag) ?? 0, effective));
     }
     if (score > 0) scores.set(category, score);
+  }
+  for (const [category, reA, reB, tag, weight] of BONUS_RULES) {
+    if (reA.test(combined) && (!reB || reB.test(combined))) {
+      scores.set(category, (scores.get(category) ?? 0) + weight);
+      tagWeights.set(tag, Math.max(tagWeights.get(tag) ?? 0, weight));
+    }
   }
   if (scores.size === 0) return { category: 'Industry', tags: [], confidence: 0 };
   let winner = 'Industry';
@@ -205,6 +270,9 @@ const REGION_RULES = [
     [/tokopedia|bukalapak|telkom|traveloka|gojek|grab indonesia/i, 2],
     [/\bbeasiswa\b|\blowongan\b|\bdiskon\b/i, 3],
     [/\.id\b(?=[:/\s]|$)/i, 2],
+    [/\bojk\b|umkm|bpjs/i, 2],
+    [/pertamina|telkomsel|indihome|\bbumn\b/i, 2],
+    [/kabupaten|kecamatan/i, 1],
   ]],
   ['Southeast Asia', [
     [/southeast asia|asean/i, 3], [/singapore|singapura/i, 3],
@@ -288,7 +356,18 @@ const INDONESIAN_STOPWORDS = new Set([
   'bisa', 'lebih', 'baru', 'sudah',
 ]);
 
-function classifyRegion(rawText) {
+const TLD_SIGNALS = [
+  ['.co.id', 'Indonesia', 4], ['.id/', 'Indonesia', 3], ['.id?', 'Indonesia', 3],
+  ['.sg/', 'Southeast Asia', 2], ['.my/', 'Southeast Asia', 2],
+  ['.co.th', 'Southeast Asia', 3], ['.vn/', 'Southeast Asia', 2], ['.ph/', 'Southeast Asia', 2],
+  ['.jp/', 'Asia', 2], ['.kr/', 'Asia', 2], ['.cn/', 'Asia', 2], ['.in/', 'Asia', 1],
+  ['.au/', 'Oceania', 3], ['.nz/', 'Oceania', 3],
+  ['.uk/', 'Europe', 2], ['.de/', 'Europe', 2], ['.fr/', 'Europe', 2],
+  ['.ca/', 'Americas', 2], ['.br/', 'Americas', 2], ['.mx/', 'Americas', 2],
+  ['.za/', 'Africa', 2], ['.ae/', 'Middle East', 3], ['.il/', 'Middle East', 3],
+];
+
+function classifyRegion(rawText, url = '') {
   const text = String(rawText).toLowerCase();
   const scores = new Map();
   for (const [region, patterns] of REGION_RULES) {
@@ -302,6 +381,14 @@ function classifyRegion(rawText) {
   let idHits = 0;
   for (const tok of tokens) if (INDONESIAN_STOPWORDS.has(tok)) idHits += 1;
   if (idHits >= 4) scores.set('Indonesia', (scores.get('Indonesia') ?? 0) + 3);
+  const urlLower = String(url ?? '').toLowerCase();
+  if (urlLower) {
+    for (const [needle, region, weight] of TLD_SIGNALS) {
+      if (urlLower.includes(needle)) {
+        scores.set(region, (scores.get(region) ?? 0) + weight);
+      }
+    }
+  }
   if (scores.size === 0) return 'Worldwide';
   let winner = 'Worldwide';
   let best = 0;
@@ -312,8 +399,8 @@ function classifyRegion(rawText) {
   return winner;
 }
 
-function routeRegion(text, declared) {
-  const classified = classifyRegion(text);
+function routeRegion(text, declared, url) {
+  const classified = classifyRegion(text, url ?? '');
   if (classified !== 'Worldwide') return classified;
   if (declared === 'Global') return 'Worldwide';
   return declared && REGIONS.includes(declared) ? declared : 'Worldwide';
@@ -322,11 +409,11 @@ function routeRegion(text, declared) {
 /** Source category wins unless Industry; tags + region + confidence merge in. */
 function routed(item, fallbackCategory) {
   const text = `${item.title} ${item.summary ?? ''} ${item.source ?? ''}`;
-  const cls = classifyText(text);
+  const cls = classifyText(item.title, `${item.summary ?? ''} ${item.source ?? ''}`);
   const category =
     fallbackCategory && fallbackCategory !== 'Industry' ? fallbackCategory : cls.category;
   const tags = [...new Set([...(item.tags ?? []), ...cls.tags])].slice(0, 6);
-  return { ...item, category, tags, region: routeRegion(text, item.region), confidence: cls.confidence };
+  return { ...item, category, tags, region: routeRegion(text, item.region, item.url), confidence: cls.confidence };
 }
 
 function isActionableDeal(title, fullText) {
@@ -342,18 +429,9 @@ const signals = [];
 const errors = [];
 const sourceCounts = [];
 
-async function collect(name, fn) {
-  try {
-    const items = await fn();
-    signals.push(...items);
-    sourceCounts.push({ name, count: items.length });
-    console.log(`[daily] ${name}: ${items.length} items`);
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    errors.push({ source: name, error: msg });
-    sourceCounts.push({ name, count: 0, failed: true });
-    console.warn(`[daily] ${name}: FAILED ${msg}`);
-  }
+const TASKS = [];
+function collect(name, fn) {
+  TASKS.push({ name, fn });
 }
 
 const ghHeaders = GH_TOKEN ? { Authorization: `Bearer ${GH_TOKEN}` } : {};
@@ -484,7 +562,7 @@ await collect('usgs-earthquakes', async () => {
       summary: `Magnitude ${mag.toFixed(1)} near ${f.properties?.place ?? 'unknown'}`,
       source: 'USGS Earthquakes',
       category: 'Industry',
-      region: routeRegion(title),
+      region: routeRegion(title, undefined, f.properties?.url),
       tags: [`M${mag.toFixed(1)}`],
       points: Math.round(mag * 25),
       publishedAt: iso(f.properties?.time),
@@ -500,6 +578,9 @@ for (const { q, cat } of [
   { q: 'beasiswa', cat: 'Education' },
   { q: 'lowongan kerja', cat: 'Job' },
   { q: 'diskon', cat: 'Deal' },
+  { q: 'IHSG', cat: 'Money' },
+  { q: 'gempa bumi', cat: 'Industry' },
+  { q: 'startup indonesia', cat: 'Industry' },
 ]) {
   await collect(`bluesky-${q}`, async () => {
     const data = await fetchJson(
@@ -919,6 +1000,189 @@ await collect('sec-filings', async () => {
   return out;
 });
 
+/* ---------------- 128k source expansion ---------------- */
+
+await collect('hn-bugbounty', async () => {
+  const data = await fetchJson(
+    'https://hn.algolia.com/api/v1/search_by_date?query=bug%20bounty&tags=story&hitsPerPage=8'
+  );
+  return (data.hits ?? [])
+    .filter((h) => h.title)
+    .map((h) => {
+      const r = routed({
+        id: `hn-${h.objectID}`,
+        title: h.title,
+        url: h.url || `https://news.ycombinator.com/item?id=${h.objectID}`,
+        summary: stripHtml(h.story_text || '').slice(0, 300)
+          || `${h.points ?? 0} points · ${h.num_comments ?? 0} comments`,
+        source: 'HN Bug Bounty',
+        points: h.points ?? 0,
+        comments: h.num_comments ?? 0,
+        publishedAt: iso(h.created_at),
+      }, 'Security');
+      const text = `${r.title} ${r.summary}`;
+      if (!/(bug bounty|vulnerabilit|exploit|disclos)/i.test(text)) {
+        r.category = classifyText(r.title, r.summary).category;
+      }
+      return r;
+    });
+});
+
+await collect('hn-showhn', async () => {
+  const data = await fetchJson(
+    'https://hn.algolia.com/api/v1/search_by_date?tags=show_hn&hitsPerPage=10'
+  );
+  return (data.hits ?? [])
+    .filter((h) => h.title)
+    .map((h) => routed({
+      id: `hn-${h.objectID}`,
+      title: h.title,
+      url: h.url || `https://news.ycombinator.com/item?id=${h.objectID}`,
+      summary: stripHtml(h.story_text || '').slice(0, 300)
+        || `${h.points ?? 0} points · ${h.num_comments ?? 0} comments`,
+      source: 'Show HN',
+      points: h.points ?? 0,
+      comments: h.num_comments ?? 0,
+      publishedAt: iso(h.created_at),
+    }, 'Industry'));
+});
+
+// NOTE: GDELT doc API removed 2026-12-16 — hard-throttled (429/fetch-failed
+// across 3 runs even at 5s→20s backoff) from residential + datacenter IPs.
+// Re-add fetchGdelt + a paced collect if a stable IP path appears.
+
+function parseAtom(xml) {
+  return [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, block]) => {
+    const field = (tag) => {
+      const m = new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`).exec(block);
+      return m ? decodeEntities(stripHtml(m[1].trim())) : '';
+    };
+    const links = [...block.matchAll(/<link[^>]*href="([^"]+)"/g)].map((m) => m[1]);
+    return {
+      title: field('title'),
+      link: links.find((l) => l.includes('/abs/')) || links[0] || field('id'),
+      pubDate: field('published') || field('updated'),
+      description: field('summary'),
+    };
+  }).filter((i) => i.title);
+}
+
+await collect('arxiv-ai', async () => {
+  const xml = await fetchText(
+    'https://export.arxiv.org/api/query?search_query=cat:cs.AI+AND+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&maxResults=8'
+  );
+  return parseAtom(xml).map((item, i) => routed({
+    id: `arxiv-${item.link || i}`,
+    title: item.title.slice(0, 180),
+    url: item.link,
+    summary: item.description.slice(0, 300),
+    source: 'arXiv',
+    tags: ['paper'],
+    publishedAt: iso(item.pubDate),
+  }, 'AI'));
+});
+
+for (const { name, url, source, fallback } of [
+  { name: 'bbc-world', url: 'https://feeds.bbci.co.uk/news/world/rss.xml', source: 'BBC World', fallback: 'Industry' },
+  { name: 'bbc-tech', url: 'https://feeds.bbci.co.uk/news/technology/rss.xml', source: 'BBC Tech', fallback: 'Industry' },
+  { name: 'ars-technica', url: 'https://feeds.arstechnica.com/arstechnica/index', source: 'Ars Technica', fallback: 'Industry' },
+  { name: 'wired-ai', url: 'https://www.wired.com/feed/tag/ai/latest/rss', source: 'WIRED AI', fallback: 'AI' },
+  { name: 'techcrunch', url: 'https://techcrunch.com/feed/', source: 'TechCrunch', fallback: 'Industry' },
+]) {
+  await collect(name, async () => {
+    const xml = await fetchText(url);
+    return parseRss(xml).slice(0, 8).map((item, i) => routed({
+      id: `${name}-${item.link || i}`,
+      title: item.title.slice(0, 180),
+      url: item.link,
+      summary: item.description.slice(0, 280),
+      source,
+      publishedAt: iso(item.pubDate),
+    }, fallback));
+  });
+}
+
+await collect('openalex-recent', async () => {
+  const since = new Date(Date.now() - 7 * 86_400_000).toISOString().slice(0, 10);
+  const data = await fetchJson(
+    `https://api.openalex.org/works?filter=from_publication_date:${since},type:article&sort=publication_date:desc&per-page=10`
+  );
+  return (data.results ?? [])
+    .map((w) => routed({
+      id: `openalex-${w.id}`,
+      title: String(w.title ?? w.display_name ?? '').slice(0, 180),
+      url: w.doi
+        ? (String(w.doi).startsWith('http') ? String(w.doi) : `https://doi.org/${w.doi}`)
+        : String(w.id ?? ''),
+      summary: '',
+      source: 'OpenAlex',
+      tags: Array.isArray(w.concepts)
+        ? w.concepts.slice(0, 3).map((c) => c.display_name).filter(Boolean)
+        : [],
+      points: w.cited_by_count ?? 0,
+      publishedAt: iso(w.publication_date),
+    }, 'Industry'))
+    .filter((s) => s.title);
+});
+
+await collect('remotive-jobs', async () => {
+  const data = await fetchJson('https://remotive.com/api/remote-jobs?limit=15');
+  return (data.jobs ?? []).map((j) => routed({
+    id: `remotive-${j.id ?? j.url}`,
+    title: `${j.title ?? ''} @ ${j.company_name ?? ''}`.trim().slice(0, 180),
+    url: j.url ?? 'https://remotive.com',
+    summary: [j.category, j.candidate_required_location, j.job_type].filter(Boolean).join(' · '),
+    source: 'Remotive',
+    tags: Array.isArray(j.tags) ? j.tags.slice(0, 4) : [],
+    publishedAt: iso(j.publication_date),
+  }, 'Job'));
+});
+
+for (const { name, kind, label, linkBase } of [
+  { name: 'hf-spaces', kind: 'spaces', label: 'HF Spaces', linkBase: 'https://huggingface.co/spaces/' },
+  { name: 'hf-datasets', kind: 'datasets', label: 'HF Datasets', linkBase: 'https://huggingface.co/datasets/' },
+]) {
+  await collect(name, async () => {
+    const data = await fetchJson(
+      `https://huggingface.co/api/${kind}?sort=trendingScore&direction=-1&limit=10`
+    );
+    return (data ?? []).map((m) => ({
+      id: `${name}-${m.id}`,
+      title: m.id,
+      url: `${linkBase}${m.id}`,
+      summary: [m.pipeline_tag, m.downloads ? `${Number(m.downloads).toLocaleString()} downloads` : null, m.likes ? `${Number(m.likes).toLocaleString()} likes` : null].filter(Boolean).join(' · '),
+      source: label,
+      category: 'AI',
+      region: routeRegion(String(m.id ?? ''), undefined, `${linkBase}${m.id}`),
+      tags: m.pipeline_tag ? [m.pipeline_tag] : [],
+      points: m.likes ?? m.downloads ?? 0,
+      publishedAt: iso(m.createdAt ?? m.lastModified),
+    }));
+  });
+}
+
+await collect('usgs-significant', async () => {
+  const data = await fetchJson(
+    'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson'
+  );
+  return (data.features ?? []).slice(0, 6).map((f) => {
+    const mag = typeof f.properties?.mag === 'number' ? f.properties.mag : 0;
+    const title = f.properties?.title ?? 'Significant seismic event';
+    return {
+      id: `usgs-sig-${f.id}`,
+      title,
+      url: f.properties?.url ?? 'https://earthquake.usgs.gov/',
+      summary: `Magnitude ${mag.toFixed(1)} near ${f.properties?.place ?? 'unknown'}`,
+      source: 'USGS Significant',
+      category: 'Industry',
+      region: routeRegion(title, undefined, f.properties?.url),
+      tags: [`M${mag.toFixed(1)}`, 'significant'],
+      points: Math.round(mag * 25),
+      publishedAt: iso(f.properties?.time),
+    };
+  });
+});
+
 /* ---------------- stale-fallback for failed sources ---------------- */
 
 const FALLBACK_SOURCES = {
@@ -946,10 +1210,60 @@ const FALLBACK_SOURCES = {
   'tldr-tech': (s) => s === 'TLDR Tech',
   'crypto-movers': (s) => s === 'Binance',
   'sec-filings': (s) => s === 'SEC EDGAR',
+  'hn-bugbounty': (s) => s === 'HN Bug Bounty',
+  'hn-showhn': (s) => s === 'Show HN',
+  'arxiv-ai': (s) => s === 'arXiv',
+  'bbc-world': (s) => s === 'BBC World',
+  'bbc-tech': (s) => s === 'BBC Tech',
+  'ars-technica': (s) => s === 'Ars Technica',
+  'wired-ai': (s) => s === 'WIRED AI',
+  'techcrunch': (s) => s === 'TechCrunch',
+  'openalex-recent': (s) => s === 'OpenAlex',
+  'remotive-jobs': (s) => s === 'Remotive',
+  'hf-spaces': (s) => s === 'HF Spaces',
+  'hf-datasets': (s) => s === 'HF Datasets',
+  'usgs-significant': (s) => s === 'USGS Significant',
 };
-for (const q of ['student discount', 'free credits', 'bug bounty', 'scholarship', 'beasiswa', 'lowongan kerja', 'diskon']) {
+for (const q of ['student discount', 'free credits', 'bug bounty', 'scholarship', 'beasiswa', 'lowongan kerja', 'diskon', 'IHSG', 'gempa bumi', 'startup indonesia']) {
   FALLBACK_SOURCES[`bluesky-${q}`] = (s) => s.startsWith('Bluesky @');
 }
+
+// Parallel poll pool: 6 concurrent workers instead of ~40 sequential waits.
+// Empty-but-successful responses with a stale fallback available are routed
+// through the same stale-restore path as hard failures (near-zero gaps).
+const CONCURRENCY = 6;
+let taskCursor = 0;
+async function pollWorker() {
+  while (taskCursor < TASKS.length) {
+    const { name, fn } = TASKS[taskCursor++];
+    try {
+      const items = await fn();
+      if (items.length === 0 && FALLBACK_SOURCES[name] && prevPayload) {
+        const hasStale = (prevPayload.signals ?? []).some((s) =>
+          FALLBACK_SOURCES[name](s.source ?? '')
+        );
+        if (hasStale) {
+          errors.push({ source: name, error: 'empty response (stale fallback applies)' });
+          sourceCounts.push({ name, count: 0, failed: true });
+        } else {
+          sourceCounts.push({ name, count: 0 });
+        }
+        console.log(`[daily] ${name}: 0 items`);
+        continue;
+      }
+      signals.push(...items);
+      sourceCounts.push({ name, count: items.length });
+      console.log(`[daily] ${name}: ${items.length} items`);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      errors.push({ source: name, error: msg });
+      sourceCounts.push({ name, count: 0, failed: true });
+      console.warn(`[daily] ${name}: FAILED ${msg}`);
+    }
+  }
+}
+await Promise.all(Array.from({ length: CONCURRENCY }, () => pollWorker()));
+console.log(`[daily] polled ${TASKS.length} sources (concurrency ${CONCURRENCY})`);
 
 if (prevPayload) {
   const prevSignals = prevPayload.signals ?? [];
@@ -991,7 +1305,7 @@ const dedupedAll = signals
 // Diversity-first selection: guarantee every source representation (KEV,
 // HF, jobs…) before filling by recency — a plain newest-first cap starves
 // slower-cadence high-value sources.
-const CAP = 120;
+const CAP = 150;
 const perSource = new Map();
 const picked = [];
 const pickedSet = new Set();
@@ -1006,7 +1320,7 @@ const importantPool = dedupedAll
   )
   .sort((a, b) => (b.points ?? 0) - (a.points ?? 0));
 for (const s of importantPool) {
-  if (picked.length >= 12) break;
+  if (picked.length >= 15) break;
   picked.push(s);
   pickedSet.add(s);
   perSource.set(s.source, (perSource.get(s.source) ?? 0) + 1);
@@ -1045,8 +1359,8 @@ const deduped = picked
 // Region + confidence backfill for source-authoritative items
 for (const s of deduped) {
   const text = `${s.title} ${s.summary ?? ''} ${s.source ?? ''}`;
-  if (!s.region) s.region = routeRegion(text);
-  if (typeof s.confidence !== 'number') s.confidence = classifyText(text).confidence;
+  if (!s.region) s.region = routeRegion(text, undefined, s.url);
+  if (typeof s.confidence !== 'number') s.confidence = classifyText(s.title, `${s.summary ?? ''} ${s.source ?? ''}`).confidence;
 }
 
 if (deduped.length === 0) {

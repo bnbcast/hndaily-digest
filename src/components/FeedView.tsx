@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import type {
   IntelligenceNode,
+  ReliabilityGrade,
   SignalCategory,
   SignalItem,
 } from '../types';
@@ -148,13 +149,13 @@ function saveIdSet(key: string, ids: Set<string>) {
 function effectiveCategory(s: SignalItem): SignalCategory {
   return s.category !== 'Industry'
     ? s.category
-    : classifyText(`${s.title} ${s.summary}`).category;
+    : classifyText(s.title, s.summary).category;
 }
 
-function forYouScore(s: SignalItem): number {
+function forYouScore(s: SignalItem, reliability?: ReliabilityGrade): number {
   // 128k Advantage Score (edge/trust/heat/corroboration/freshness) is the
   // For You ranking — important, advantageous intel surfaces first.
-  return advantageScore(s);
+  return advantageScore(s, reliability);
 }
 
 const PAGE_SIZE = 15;
@@ -246,7 +247,7 @@ export function FeedView({
   const regionMap = useMemo(() => {
     const map = new Map<string, string>();
     for (const s of signals) {
-      map.set(s.id, routeRegion(`${s.title} ${s.summary}`, s.region));
+      map.set(s.id, routeRegion(`${s.title} ${s.summary}`, s.region, s.sourceUrl));
     }
     return map;
   }, [signals]);
@@ -333,7 +334,13 @@ export function FeedView({
     const platformOfSig = (s: SignalItem) =>
       platformOf(nodeMap.get(s.sourceNodeId)?.codename ?? 'Unknown source');
     if (sortTab === 'foryou') {
-      return diversifyFeed(list, forYouScore, platformOfSig, isImportantSignal);
+      return diversifyFeed(
+        list,
+        (s) => forYouScore(s, nodeMap.get(s.sourceNodeId)?.reliability),
+        platformOfSig,
+        isImportantSignal,
+        (s) => forYouScore(s, nodeMap.get(s.sourceNodeId)?.reliability) >= 100
+      );
     }
     const recencyScore = (s: SignalItem) =>
       1 /
@@ -342,7 +349,13 @@ export function FeedView({
           0,
           (Date.now() - new Date(s.createdAtIso).getTime()) / 3_600_000
         ));
-    return diversifyFeed(list, recencyScore, platformOfSig, isImportantSignal);
+    return diversifyFeed(
+      list,
+      recencyScore,
+      platformOfSig,
+      isImportantSignal,
+      (s) => forYouScore(s, nodeMap.get(s.sourceNodeId)?.reliability) >= 100
+    );
   }, [signals, stream, sortTab, query, nodeMap, freshOnly, verifiedOnly, edgeOnly, effMap, regionFilter, regionMap, importantOnly]);
 
   const visible = feedSignals.slice(0, visibleCount);
@@ -411,9 +424,13 @@ export function FeedView({
     () =>
       signals
         .filter((s) => isImportantSignal(s))
-        .sort((a, b) => forYouScore(b) - forYouScore(a))
+        .sort(
+          (a, b) =>
+            forYouScore(b, nodeMap.get(b.sourceNodeId)?.reliability) -
+            forYouScore(a, nodeMap.get(a.sourceNodeId)?.reliability)
+        )
         .slice(0, 3),
-    [signals]
+    [signals, nodeMap]
   );
 
   const routedToday = useMemo(
@@ -906,7 +923,7 @@ export function FeedView({
           const showThreadLine = expanded && sig.corroboratingNodeIds.length > 0;
           const eff = effMap.get(sig.id) ?? effectiveCategory(sig);
           const effStyle = streamStyle(eff);
-          const adv = advantageScore(sig);
+          const adv = advantageScore(sig, source?.reliability);
           const isNew = newIds.has(sig.id);
           const allTags = Array.from(
             new Set([...(sig.tags ?? []), ...(sig.autoMatchedKeywords ?? [])])
@@ -1073,6 +1090,7 @@ export function FeedView({
                     >
                       <img
                         src={`https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`}
+                        decoding="async"
                         alt=""
                         loading="lazy"
                         className="aspect-video w-full object-cover"

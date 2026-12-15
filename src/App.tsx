@@ -33,10 +33,13 @@ import {
   fetchHnFrontPage,
   fetchHnTopStories,
   fetchHuggingFaceTrending,
+  fetchMastodonTag,
   fetchNpmRecentPackages,
+  fetchOpenAlexRecent,
   fetchOpenRouterNewModels,
   fetchPypiRecentReleases,
   fetchRemoteOkJobs,
+  fetchRemotiveJobs,
   fetchUsgsEarthquakes,
   type LiveItem,
 } from './lib/freeLiveFeeds';
@@ -47,7 +50,11 @@ import {
 } from './data/categories';
 import { CommandPalette } from './components/CommandPalette';
 import { FeedView } from './components/FeedView';
-import { LogSignalModal } from './components/LogSignalModal';
+const LogSignalModal = lazy(() =>
+  import('./components/LogSignalModal').then((m) => ({
+    default: m.LogSignalModal,
+  }))
+);
 import { useSheet } from './components/ui/useSheet';
 
 // Heavy secondary views load on demand — the default Feed paint stays lean.
@@ -138,6 +145,13 @@ const DEFAULT_WATCH_KEYWORDS = [
   'bug bounty',
   'scholarship',
   'hiring bonus',
+  'beasiswa',
+  'lowongan',
+  'zero-day',
+  'IHSG',
+  'gempa',
+  'layoff',
+  'funding round',
 ];
 
 function loadStoredKeywords(): string[] {
@@ -217,8 +231,8 @@ async function buildStaticSnapshot(
       // starred state and deep links survive snapshot refreshes.
       const hash = await sha256Hex(`${s.url ?? ''}|${s.id}|${s.title}`);
       const text = `${s.title} ${s.summary ?? ''}`;
-      const cls = classifyText(text);
-      const region = routeRegion(text, s.region);
+      const cls = classifyText(s.title, s.summary ?? '');
+      const region = routeRegion(text, s.region, s.url);
       const declared = STATIC_CATEGORIES.has(s.category ?? '')
         ? (s.category as SignalItem['category'])
         : undefined;
@@ -365,8 +379,8 @@ async function mergeLiveItems(
     if (dedupeKeys.some((k) => batchKeys.has(k))) continue;
     dedupeKeys.forEach((k) => batchKeys.add(k));
 
-    const cls = classifyText(text);
-    const region = routeRegion(text, item.region);
+    const cls = classifyText(title, item.summary ?? '');
+    const region = routeRegion(text, item.region, url);
     const declared =
       item.category && STATIC_CATEGORIES.has(item.category)
         ? (item.category as SignalItem['category'])
@@ -594,6 +608,21 @@ export default function App() {
       const orDue = now - lastOrRef.current >= 45 * 60_000;
       if (orDue) lastOrRef.current = now;
 
+      const mastodonTag = (tag: string): Promise<LiveItem[]> =>
+        fetchMastodonTag(tag, 'mastodon.social', 5).then(
+          (posts): LiveItem[] =>
+            posts.map((p) => ({
+              source: `Mastodon @${p.author}`,
+              externalId: p.externalId,
+              title: p.text.split('\n')[0].slice(0, 180),
+              summary: p.text.slice(0, 340),
+              link: p.link,
+              publishedAtIso: p.publishedAtIso,
+              points: p.likes,
+              category: 'Industry',
+            }))
+        );
+
       const bskySearch = (q: string, cat: string): Promise<LiveItem[]> =>
         fetchBlueskySearch(q, 5).then(
           (posts): LiveItem[] =>
@@ -621,6 +650,11 @@ export default function App() {
         { name: 'bsky:beasiswa', run: () => bskySearch('beasiswa', 'Education') },
         { name: 'bsky:lowongan', run: () => bskySearch('lowongan kerja', 'Job') },
         { name: 'bsky:diskon', run: () => bskySearch('diskon', 'Deal') },
+        { name: 'bsky:ihsg', run: () => bskySearch('IHSG', 'Money') },
+        { name: 'bsky:gempa', run: () => bskySearch('gempa bumi', 'Industry') },
+        { name: 'bsky:startup-id', run: () => bskySearch('startup indonesia', 'Industry') },
+        { name: 'mastodon:indonesia', run: () => mastodonTag('indonesia') },
+        { name: 'mastodon:opensource', run: () => mastodonTag('opensource') },
       ];
       if (heavyDue) {
         tasks.push(
@@ -629,10 +663,14 @@ export default function App() {
           { name: 'hf-models', run: () => fetchHuggingFaceTrending('models', 12) },
           { name: 'hf-papers', run: () => fetchHuggingFaceTrending('papers', 10) },
           { name: 'npm', run: () => fetchNpmRecentPackages(12) },
+          { name: 'openalex', run: () => fetchOpenAlexRecent(10) },
           { name: 'pypi', run: () => fetchPypiRecentReleases(10) },
           { name: 'remoteok', run: () => fetchRemoteOkJobs(12) },
           { name: 'arbeitnow', run: () => fetchArbeitnowJobs(12) },
-          { name: 'binance', run: () => fetchCryptoMovers() }
+          { name: 'binance', run: () => fetchCryptoMovers() },
+          { name: 'remotive', run: () => fetchRemotiveJobs(15) },
+          { name: 'hf-spaces', run: () => fetchHuggingFaceTrending('spaces', 10) },
+          { name: 'hf-datasets', run: () => fetchHuggingFaceTrending('datasets', 8) }
         );
       }
       if (orDue) {
@@ -1457,6 +1495,12 @@ export default function App() {
                         type="button"
                         aria-current={active ? 'page' : undefined}
                         onClick={() => handleNavigate(item.id)}
+                        onMouseEnter={() => {
+                          // Preload heavy view chunks on intent (perceived perf)
+                          if (item.id === 'signals') void import('./components/SignalDeskView');
+                          else if (item.id === 'digest') void import('./components/DigestView');
+                          else if (item.id === 'planner') void import('./components/StackPlannerView');
+                        }}
                         className={`w-full flex items-center gap-2.5 rounded-md px-2.5 py-[5px] text-[13px] leading-5 transition-colors cursor-pointer ${
                           active
                             ? 'bg-selected font-medium text-label'
@@ -1884,14 +1928,16 @@ export default function App() {
       </div>
 
       {/* Global Quick Signal Capture Sheet */}
-      {snapshot && (
-        <LogSignalModal
-          open={logModalOpen}
-          nodes={snapshot.nodes}
-          dossiers={snapshot.dossiers}
-          onClose={() => setLogModalOpen(false)}
-          onSubmit={handleLogSignal}
-        />
+      {snapshot && logModalOpen && (
+        <Suspense fallback={null}>
+          <LogSignalModal
+            open={logModalOpen}
+            nodes={snapshot.nodes}
+            dossiers={snapshot.dossiers}
+            onClose={() => setLogModalOpen(false)}
+            onSubmit={handleLogSignal}
+          />
+        </Suspense>
       )}
 
       {/* macOS-style notification banner */}

@@ -9,6 +9,10 @@ export default defineConfig(() => {
     // Relative base so the same build works on GitHub Pages project sites
     // (https://<user>.github.io/hndaily-digest/) and locally.
     base: './',
+    build: {
+      target: 'es2022',
+      reportCompressedSize: false,
+    },
     plugins: [
       react(),
       tailwindcss(),

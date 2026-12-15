@@ -1,4 +1,4 @@
-import type { SignalCategory, SignalItem } from '../types';
+import type { ReliabilityGrade, SignalCategory, SignalItem } from '../types';
 
 /**
  * 128k Router — weighted keyword classifier (zero-dependency).
@@ -43,6 +43,12 @@ const RULES: Rule[] = [
       [/peretas\w*|dibobol|kebocoran data/i, 'peretasan', 2],
       [/hacked\b/i, 'hacked', 1],
       [/emergency patch|out-of-band patch/i, 'emergency patch', 2],
+      [/remote code execution|\brce\b/i, 'RCE', 3],
+      [/sql injection|\bxss\b|\bcsrf\b|\bssrf\b|\bidor\b/i, 'web vuln', 2],
+      [/account takeover/i, 'account takeover', 2],
+      [/supply chain attack/i, 'supply chain', 3],
+      [/botnet|\bddos\b/i, 'botnet/ddos', 2],
+      [/pencurian data|penipuan online/i, 'kejahatan siber', 2],
     ],
   },
   {
@@ -68,6 +74,10 @@ const RULES: Rule[] = [
       [/artificial intelligence/i, 'AI', 2],
       [/kecerdasan buatan/i, 'AI (ID)', 3],
       [/\bai\b/i, 'AI', 1],
+      [/model (release|launch|dropped)|released (the|a new) model/i, 'model release', 2],
+      [/vector database|embeddings?\b/i, 'embeddings/vector', 2],
+      [/model bahasa/i, 'model bahasa', 2],
+      [/fine-tuned|fine tuned/i, 'fine-tuned', 2],
     ],
   },
   {
@@ -86,6 +96,10 @@ const RULES: Rule[] = [
       [/referral bonus/i, 'referral bonus', 2],
       [/work from home|\bwfh\b/i, 'WFH', 1],
       [/career fair/i, 'career fair', 2],
+      [/now hiring|open position|we are looking for/i, 'hiring', 2],
+      [/dibutuhkan|kesempatan karir/i, 'lowongan', 2],
+      [/magang\b/i, 'magang', 2],
+      [/kerja remote/i, 'kerja remote', 2],
     ],
   },
   {
@@ -107,6 +121,10 @@ const RULES: Rule[] = [
       [/stock market|share price/i, 'stocks', 2],
       [/central bank|bank sentral/i, 'central bank', 2],
       [/rate (cut|hike)|gold price|harga emas/i, 'rates/gold', 2],
+      [/pre-seed|acquisition|acquired by/i, 'funding/acquisition', 2],
+      [/unicorn|decacorn/i, 'unicorn', 2],
+      [/market cap/i, 'market cap', 2],
+      [/emiten|bursa efek/i, 'emiten', 2],
     ],
   },
   {
@@ -122,6 +140,9 @@ const RULES: Rule[] = [
       [/free course/i, 'free course', 2],
       [/student loan/i, 'student loan', 2],
       [/universitas|kuliah gratis/i, 'kuliah', 2],
+      [/lpdp|bidikmisi|kip kuliah/i, 'LPDP', 3],
+      [/fully funded/i, 'fully funded', 3],
+      [/kursus online|pelatihan gratis/i, 'free training', 2],
     ],
   },
   {
@@ -138,6 +159,9 @@ const RULES: Rule[] = [
       [/flash sale/i, 'flash sale', 2],
       [/gratis ongkir|free shipping/i, 'free shipping', 1],
       [/\bpromo\b/i, 'promo', 1],
+      [/buy one get one|\bbogo\b|giveaway/i, 'giveaway/bogo', 2],
+      [/potongan harga/i, 'potongan harga', 2],
+      [/\bvoucher\b/i, 'voucher', 1],
     ],
   },
 ];
@@ -159,10 +183,45 @@ export interface Classification {
   confidence: number;
 }
 
-export function classifyText(rawText: string): Classification {
+const globalRegexCache = new WeakMap<RegExp, RegExp>();
+function countOccurrences(pattern: RegExp, text: string): number {
+  if (!text) return 0;
+  let global = globalRegexCache.get(pattern);
+  if (!global) {
+    global = new RegExp(pattern.source, 'gi');
+    globalRegexCache.set(pattern, global);
+  }
+  let count = 0;
+  for (const _m of text.matchAll(global)) {
+    count += 1;
+    if (count >= 3) break;
+  }
+  return count;
+}
+
+/** Phrase-pair bonuses: co-occurring strong signals compound. */
+const BONUS_RULES: [SignalCategory, RegExp, RegExp | null, string, number][] = [
+  ['Security', /zero[- ]day/i, /actively exploited|in the wild|mass exploitation/i, 'exploited in the wild', 5],
+  ['Security', /\bcve-\d{4}/i, /\bexploit/i, 'CVE+exploit', 4],
+  ['AI', /\bllm\b|\bgpt-\d|claude|gemini|deepseek/i, /open[- ]weights?|open[- ]source/i, 'open model release', 4],
+  ['Money', /funding|raised/i, /\bseed\b|series [a-e]\b|\$[\d.]+[mb]\b/i, 'funding round', 4],
+  ['Education', /scholarship|beasiswa|fellowship/i, /deadline|apply|ditutup|pendaftaran/i, 'application open', 4],
+  ['Deal', /\d+\s*%\s*off|diskon/i, /ends|expires|berakhir|hari ini/i, 'expiring deal', 3],
+  ['Job', /hiring|lowongan/i, /remote|work from home|\bwfh\b/i, 'remote hiring', 3],
+];
+
+/**
+ * 128k scoring: patterns score by weight × title-boost (×1.6 when the term
+ * is in the title) × occurrence saturation (repeat mentions compound
+ * sublinearly, capped at 3). Phrase-pair bonuses compound further.
+ */
+export function classifyText(titleText: string, bodyText = ''): Classification {
   // "Agent Orange" is a chemical defoliant, never an AI agent.
-  const text = rawText.replace(/agent orange/gi, 'agent-orange').toLowerCase();
-  const devJobContext = /\b(queue|scheduler|runner|batch|cron|worker)\b/i.test(text);
+  const clean = (t: string) => t.replace(/agent orange/gi, 'agent-orange').toLowerCase();
+  const title = clean(titleText);
+  const body = clean(bodyText);
+  const combined = title ? `${title} ${body}` : body;
+  const devJobContext = /\b(queue|scheduler|runner|batch|cron|worker)\b/i.test(combined);
 
   const scores = new Map<SignalCategory, number>();
   const tagWeights = new Map<string, number>();
@@ -170,12 +229,23 @@ export function classifyText(rawText: string): Classification {
     let score = 0;
     for (const [pattern, tag, weight] of rule.patterns) {
       if (rule.category === 'Job' && devJobContext && /\bjob/i.test(tag)) continue;
-      if (pattern.test(text)) {
-        score += weight;
-        tagWeights.set(tag, Math.max(tagWeights.get(tag) ?? 0, weight));
-      }
+      const occTitle = countOccurrences(pattern, title);
+      const occBody = countOccurrences(pattern, body);
+      const occ = occTitle + occBody;
+      if (occ === 0) continue;
+      const titleBoost = occTitle > 0 ? 1.6 : 1;
+      const occFactor = 1 + 0.25 * (Math.min(3, occ) - 1);
+      const effective = weight * titleBoost * occFactor;
+      score += effective;
+      tagWeights.set(tag, Math.max(tagWeights.get(tag) ?? 0, effective));
     }
     if (score > 0) scores.set(rule.category, score);
+  }
+  for (const [category, reA, reB, tag, weight] of BONUS_RULES) {
+    if (reA.test(combined) && (!reB || reB.test(combined))) {
+      scores.set(category, (scores.get(category) ?? 0) + weight);
+      tagWeights.set(tag, Math.max(tagWeights.get(tag) ?? 0, weight));
+    }
   }
 
   if (scores.size === 0) return { category: 'Industry', tags: [], confidence: 0 };
@@ -201,19 +271,58 @@ export function classifyText(rawText: string): Classification {
   };
 }
 
-/** True when every whitespace-separated term of the keyword appears in text. */
-export function matchesKeyword(text: string, keyword: string): boolean {
-  const haystack = text.toLowerCase();
-  return keyword
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean)
-    .every((term) => haystack.includes(term));
+/** 128k keyword engine: stem + synonym aware watchlist matching. */
+const SYNONYMS: Record<string, string[]> = {
+  discount: ['diskon', 'promo', 'sale', 'voucher'],
+  scholarship: ['beasiswa', 'fellowship', 'grant'],
+  fellowship: ['beasiswa', 'scholarship'],
+  job: ['lowongan', 'loker', 'kerja', 'karir', 'position'],
+  hiring: ['lowongan', 'recruitment', 'rekrutmen'],
+  vulnerability: ['kerentanan', 'celah', 'kelemahan'],
+  exploit: ['eksploitasi', 'celah'],
+  earthquake: ['gempa', 'seismic', 'quake'],
+  free: ['gratis', 'bebas'],
+  salary: ['gaji', 'upah'],
+  internship: ['magang', 'intern'],
+  funding: ['pendanaan', 'investasi'],
+  startup: ['rintisan'],
+  security: ['keamanan', 'siber'],
+  remote: ['wfh', 'jarak'],
+};
+
+function stemWord(w: string): string {
+  if (w.length <= 4) return w;
+  return w.replace(/(ing|edly|ed|es|s)$/, '');
 }
 
-/** All keywords (watchlist) matched by the text. */
+function tokenStems(text: string): Set<string> {
+  const stems = new Set<string>();
+  for (const tok of text.toLowerCase().split(/[^a-z0-9]+/)) {
+    if (tok.length > 2) stems.add(stemWord(tok));
+  }
+  return stems;
+}
+
+/** True when the keyword matches the text (exact, stemmed, or synonym). */
+export function matchesKeyword(text: string, keyword: string): boolean {
+  return matchedKeywords(text, [keyword]).length > 0;
+}
+
+/** All watchlist keywords matched by the text (stem + synonym aware). */
 export function matchedKeywords(text: string, keywords: string[]): string[] {
-  return keywords.filter((k) => k.trim() && matchesKeyword(text, k.trim()));
+  const raw = text.toLowerCase();
+  const stems = tokenStems(text);
+  return keywords.filter((kw) => {
+    const k = kw.trim().toLowerCase();
+    if (!k) return false;
+    if (raw.includes(k)) return true;
+    const terms = k.split(/\s+/).filter(Boolean);
+    return terms.every((term) => {
+      if (stems.has(stemWord(term))) return true;
+      const syns = SYNONYMS[term] ?? [];
+      return syns.some((s) => stems.has(stemWord(s)));
+    });
+  });
 }
 
 /* ---------------- Region routing (128k) ---------------- */
@@ -250,6 +359,9 @@ const REGION_RULES: RegionRule[] = [
       [/tokopedia|bukalapak|telkom|traveloka|gojek|grab indonesia/i, 'ID company', 2],
       [/\bbeasiswa\b|\blowongan\b|\bdiskon\b/i, 'Bahasa term', 3],
       [/\.id\b(?=[:/\s]|$)/i, '.id domain', 2],
+      [/\bojk\b|umkm|bpjs/i, 'ID institution', 2],
+      [/pertamina|telkomsel|indihome|\bbumn\b/i, 'BUMN', 2],
+      [/kabupaten|kecamatan/i, 'ID admin', 1],
     ],
   },
   {
@@ -410,7 +522,18 @@ const INDONESIAN_STOPWORDS = new Set([
  * Weighted region classification. Returns 'Worldwide' when nothing matches.
  * Indonesian-language density (>=4 stopwords) is a strong Indonesia signal.
  */
-export function classifyRegion(rawText: string): RegionLabel {
+const TLD_SIGNALS: [string, RegionLabel, number][] = [
+  ['.co.id', 'Indonesia', 4], ['.id/', 'Indonesia', 3], ['.id?', 'Indonesia', 3],
+  ['.sg/', 'Southeast Asia', 2], ['.my/', 'Southeast Asia', 2],
+  ['.co.th', 'Southeast Asia', 3], ['.vn/', 'Southeast Asia', 2], ['.ph/', 'Southeast Asia', 2],
+  ['.jp/', 'Asia', 2], ['.kr/', 'Asia', 2], ['.cn/', 'Asia', 2], ['.in/', 'Asia', 1],
+  ['.au/', 'Oceania', 3], ['.nz/', 'Oceania', 3],
+  ['.uk/', 'Europe', 2], ['.de/', 'Europe', 2], ['.fr/', 'Europe', 2],
+  ['.ca/', 'Americas', 2], ['.br/', 'Americas', 2], ['.mx/', 'Americas', 2],
+  ['.za/', 'Africa', 2], ['.ae/', 'Middle East', 3], ['.il/', 'Middle East', 3],
+];
+
+export function classifyRegion(rawText: string, url = ''): RegionLabel {
   const text = rawText.toLowerCase();
   const scores = new Map<RegionLabel, number>();
 
@@ -427,6 +550,16 @@ export function classifyRegion(rawText: string): RegionLabel {
   let idHits = 0;
   for (const tok of tokens) if (INDONESIAN_STOPWORDS.has(tok)) idHits += 1;
   if (idHits >= 4) scores.set('Indonesia', (scores.get('Indonesia') ?? 0) + 3);
+
+  // URL TLD signals (.co.id, .sg, .au…) — publisher geography is strong evidence
+  const urlLower = url.toLowerCase();
+  if (urlLower) {
+    for (const [needle, region, weight] of TLD_SIGNALS) {
+      if (urlLower.includes(needle)) {
+        scores.set(region, (scores.get(region) ?? 0) + weight);
+      }
+    }
+  }
 
   if (scores.size === 0) return 'Worldwide';
   let winner: RegionLabel = 'Worldwide';
@@ -451,8 +584,12 @@ function normalizeRegion(raw?: string | null): RegionLabel | null {
  * Effective region for display/filtering: content classification wins;
  * a valid declared region is the fallback; default Worldwide.
  */
-export function routeRegion(text: string, declared?: string | null): RegionLabel {
-  const classified = classifyRegion(text);
+export function routeRegion(
+  text: string,
+  declared?: string | null,
+  url?: string
+): RegionLabel {
+  const classified = classifyRegion(text, url ?? '');
   if (classified !== 'Worldwide') return classified;
   return normalizeRegion(declared) ?? 'Worldwide';
 }
@@ -477,7 +614,7 @@ export function platformOf(codename: string): string {
  * corroboration count, route confidence — decayed by age so stale
  * content can't masquerade as fresh advantage. Higher = see it sooner.
  */
-export function advantageScore(s: SignalItem): number {
+export function advantageScore(s: SignalItem, reliability?: ReliabilityGrade): number {
   const ageH = Math.max(
     0,
     (Date.now() - new Date(s.createdAtIso).getTime()) / 3_600_000
@@ -501,6 +638,23 @@ export function advantageScore(s: SignalItem): number {
   score += Math.min(15, (s.comments ?? 0) / 25);
   score += Math.min(21, s.corroboratingNodeIds.length * 7);
   score += (s.routeConfidence ?? 0) * 10;
+  // Source-grade prior: A-grades get a trust tailwind, E/F a headwind.
+  const gradeBonus: Record<ReliabilityGrade, number> = {
+    A: 12, B: 6, C: 2, D: -6, E: -12, F: -18,
+  };
+  if (reliability) score += gradeBonus[reliability] ?? 0;
+  // Engagement heat: heavily discussed items break through echo chambers.
+  const pts = s.points ?? 0;
+  const com = s.comments ?? 0;
+  if (pts >= 50 && com / Math.max(1, pts) > 0.3) score += 8;
+  if (com >= 300) score += 6;
+  // Uncertainty dampener + confirmation bonus (probability hygiene:
+  // rumored/unconfirmed claims sink, officially-confirmed ones float).
+  const haystack = `${s.title} ${s.summary}`.toLowerCase();
+  if (/unconfirmed|rumou?red|allegedly|hoax|fake news/.test(haystack)) score *= 0.6;
+  else if (/confirmed|officially|verified by/.test(haystack)) score += 8;
+  // Discussion velocity: comments arriving fast right now = breaking signal.
+  score += Math.min(10, com / Math.max(1, ageH));
   score *= 1 / (1 + ageH / 36);
   if (ageH > 24 * 30) score *= 0.25;
   else if (ageH > 24 * 7) score *= 0.6;
@@ -530,7 +684,8 @@ export function diversifyFeed<T>(
   items: T[],
   scoreOf: (item: T) => number,
   platformOfItem: (item: T) => string,
-  isImportant: (item: T) => boolean
+  isImportant: (item: T) => boolean,
+  isTopTier?: (item: T) => boolean
 ): T[] {
   if (items.length <= 3) return items;
   const pool = items
@@ -570,6 +725,38 @@ export function diversifyFeed<T>(
     }
     selected.push(remaining.splice(bestIdx, 1)[0]);
   }
+  // S-tier guarantee: the very highest-advantage items (top tier) are
+  // forced into the first 5 slots so the best intel is seen immediately,
+  // not whenever its timestamp happens to surface.
+  if (isTopTier) {
+    const tierHead = Math.min(5, selected.length);
+    const tierTarget = Math.min(3, pool.filter((x) => isTopTier(x.item)).length);
+    let tierInHead = selected
+      .slice(0, tierHead)
+      .filter((x) => isTopTier(x.item)).length;
+    if (tierInHead < tierTarget) {
+      const missingTier = selected.filter(
+        (x, idx) => idx >= tierHead && isTopTier(x.item)
+      );
+      for (const cand of missingTier) {
+        if (tierInHead >= tierTarget) break;
+        for (let idx = tierHead - 1; idx >= 0; idx -= 1) {
+          if (isTopTier(selected[idx].item)) continue;
+          const prevP = selected[idx - 1]?.platform;
+          const nextP = selected[idx + 1]?.platform;
+          const next2P = selected[idx + 2]?.platform;
+          if (prevP === cand.platform && nextP === cand.platform) continue;
+          if (nextP === cand.platform && next2P === cand.platform) continue;
+          const candPos = selected.indexOf(cand);
+          selected[candPos] = selected[idx];
+          selected[idx] = cand;
+          tierInHead += 1;
+          break;
+        }
+      }
+    }
+  }
+
   // Head guarantee: the first page carries its share of important items
   // (target 40% of the head, bounded by what's available) — swap the
   // best missing important items in for the weakest non-important slots,

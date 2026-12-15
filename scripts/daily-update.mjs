@@ -25,6 +25,18 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  ARXIV_CATS,
+  BLUESKY_QUERIES,
+  GITHUB_QUERIES,
+  GOOGLE_NEWS_ID_QUERIES,
+  GOOGLE_NEWS_QUERIES,
+  HF_PIPELINES,
+  HN_EXTRA_QUERIES,
+  MASTODON_SENSORS,
+  OPENALEX_TERMS,
+  RSS_FEEDS,
+} from './sensorCatalog.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const appRoot = path.resolve(here, '..');
@@ -1109,18 +1121,28 @@ function parseAtom(xml) {
 }
 
 await collect('arxiv-ai', async () => {
-  const xml = await fetchText(
-    'https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.LG+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&maxResults=12'
-  );
-  return parseAtom(xml).map((item, i) => routed({
-    id: `arxiv-${item.link || i}`,
-    title: item.title.slice(0, 180),
-    url: item.link,
-    summary: item.description.slice(0, 300),
-    source: 'arXiv',
-    tags: ['paper'],
-    publishedAt: iso(item.pubDate),
-  }, 'AI'));
+  const out = [];
+  for (const [idx, cat] of ARXIV_CATS.entries()) {
+    // arXiv politeness: >=3s between calls, one dead category != dead batch
+    if (idx > 0) await new Promise((r) => setTimeout(r, 3000));
+    try {
+      const xml = await fetchText(
+        `https://export.arxiv.org/api/query?search_query=cat:${cat}&sortBy=submittedDate&sortOrder=descending&maxResults=6`
+      );
+      out.push(...parseAtom(xml).map((item, i) => routed({
+        id: `arxiv-${cat}-${item.link || i}`,
+        title: item.title.slice(0, 180),
+        url: item.link,
+        summary: item.description.slice(0, 300),
+        source: 'arXiv',
+        tags: ['paper'],
+        publishedAt: iso(item.pubDate),
+      }, 'AI')));
+    } catch {
+      // skip category on failure
+    }
+  }
+  return out;
 });
 
 for (const { name, url, source, fallback } of [
@@ -1333,6 +1355,274 @@ await collect('verge-tech', async () => {
   }, 'Industry'));
 });
 
+/* ---------------- 1.2m sensor matrices + RSS bundle ---------------- */
+
+const BASE_BSKY = new Set([
+  'student discount', 'free credits', 'bug bounty', 'scholarship', 'beasiswa',
+  'lowongan kerja', 'diskon', 'IHSG', 'gempa bumi', 'startup indonesia',
+  'LPDP', 'kuliah gratis', 'fully funded scholarship', 'scholarship deadline',
+  'LLM release', 'CVE', 'zero-day', 'data breach',
+]);
+// Bluesky matrix as ONE paced sequential task (burst-parallel queries hit
+// api.bsky.app rate limits): 250ms spacing, per-query failures skipped.
+await collect('bluesky-matrix', async () => {
+  const out = [];
+  for (const { q, cat } of BLUESKY_QUERIES) {
+    if (BASE_BSKY.has(q)) continue;
+    await new Promise((r) => setTimeout(r, 250));
+    try {
+      const data = await fetchJson(
+        `https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=${encodeURIComponent(q)}&limit=5`
+      );
+      for (const p of (data.posts ?? []).filter((x) => x?.record?.text)) {
+        const handle = p.author?.handle ?? '';
+        const rkey = String(p.uri ?? '').split('/').pop() ?? '';
+        const item = routed({
+          id: String(p.uri ?? handle),
+          title: p.record.text.split('\n')[0].slice(0, 180),
+          url: handle && rkey ? `https://bsky.app/profile/${handle}/post/${rkey}` : 'https://bsky.app',
+          summary: p.record.text.slice(0, 340),
+          source: `Bluesky @${handle}`,
+          points: p.likeCount ?? 0,
+          publishedAt: iso(p.record.createdAt),
+        }, cat);
+        if (cat === 'Deal' && !isActionableDeal(item.title, `${item.title} ${item.summary}`)) continue;
+        if (cat === 'Education' && !/(\$\d|apply|deadline|tuition|fully funded|full-ride|university|students?\b|beasiswa|universitas|gratis|lpdp)/i.test(`${item.title} ${item.summary}`)) continue;
+        out.push(item);
+      }
+    } catch {
+      // per-query failure skipped (matrix redundancy covers)
+    }
+  }
+  return out;
+});
+
+// Mastodon matrix as ONE paced sequential task; auth-gated instances skip.
+await collect('mastodon-matrix', async () => {
+  const out = [];
+  for (const s of MASTODON_SENSORS) {
+    await new Promise((r) => setTimeout(r, 200));
+    try {
+      const data = await fetchJson(
+        `https://${s.instance}/api/v1/timelines/tag/${encodeURIComponent(s.tag)}?limit=5`
+      );
+      for (const st of (data ?? [])) {
+        const item = routed({
+          id: `mastodon-${s.instance}-${st.id ?? st.url}`,
+          title: stripHtml(st.content ?? '').slice(0, 180),
+          url: st.url ?? `https://${s.instance}/@${st.account?.acct ?? ''}`,
+          summary: stripHtml(st.content ?? '').slice(0, 300),
+          source: `Mastodon @${st.account?.acct ?? s.instance}`,
+          points: st.favourites_count ?? 0,
+          publishedAt: iso(st.created_at),
+        }, 'Industry');
+        if (item.title) out.push(item);
+      }
+    } catch {
+      // instance unreachable/auth-gated — skip sensor
+    }
+  }
+  return out;
+});
+
+// GitHub search matrix as ONE sequential task (search API budget:
+// 10/min unauth, 30/min with token — paced per query).
+await collect('github-search', async () => {
+  const out = [];
+  for (const q of GITHUB_QUERIES) {
+    await new Promise((r) => setTimeout(r, 600));
+    try {
+      const since = new Date(Date.now() - q.days * 86_400_000).toISOString().slice(0, 10);
+      const query = encodeURIComponent(`topic:${q.topic} created:>=${since} stars:>=${q.minStars}`);
+      const data = await fetchJson(
+        `https://api.github.com/search/repositories?q=${query}&sort=stars&order=desc&per_page=8`,
+        ghHeaders
+      );
+      out.push(...(data.items ?? []).map((r) => routed({
+        id: `ghq-${r.full_name}`,
+        title: r.full_name,
+        url: r.html_url,
+        summary: String(r.description ?? '').slice(0, 280),
+        source: 'GitHub Search',
+        tags: Array.isArray(r.topics) ? r.topics.slice(0, 4) : [],
+        points: r.stargazers_count ?? 0,
+        publishedAt: iso(r.created_at),
+      }, 'Industry')));
+    } catch {
+      // rate-limited/failed query skipped; matrix redundancy covers
+    }
+  }
+  return out;
+});
+
+for (const { name, query, source, fallback, keepRe } of HN_EXTRA_QUERIES) {
+  await collect(name, async () => {
+    const data = await fetchJson(
+      `https://hn.algolia.com/api/v1/search_by_date?query=${encodeURIComponent(query)}&tags=story&hitsPerPage=8`
+    );
+    return (data.hits ?? [])
+      .filter((h) => h.title)
+      .map((h) => {
+        const r = routed({
+          id: `hn-${h.objectID}`,
+          title: h.title,
+          url: h.url || `https://news.ycombinator.com/item?id=${h.objectID}`,
+          summary: stripHtml(h.story_text || '').slice(0, 300)
+            || `${h.points ?? 0} points · ${h.num_comments ?? 0} comments`,
+          source,
+          points: h.points ?? 0,
+          comments: h.num_comments ?? 0,
+          publishedAt: iso(h.created_at),
+        }, fallback);
+        if (!keepRe.test(`${r.title} ${r.summary}`)) {
+          r.category = classifyText(r.title, r.summary).category;
+        }
+        return r;
+      });
+  });
+}
+
+await collect('google-news', async () => {
+  const out = [];
+  for (const [idx, query] of GOOGLE_NEWS_QUERIES.entries()) {
+    if (idx > 0) await new Promise((r) => setTimeout(r, 800));
+    try {
+      const xml = await fetchText(
+        `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=en&gl=US&ceid=US:en`
+      );
+      out.push(...parseRss(xml).slice(0, 5).map((item, i) => routed({
+        id: `gnews-${idx}-${item.link || i}`,
+        title: item.title.slice(0, 180),
+        url: item.link,
+        summary: item.description.slice(0, 240),
+        source: 'Google News',
+        publishedAt: iso(item.pubDate),
+      }, 'Industry')));
+    } catch {
+      // skip query on failure
+    }
+  }
+  return out.filter((s) => s.title);
+});
+
+for (const p of HF_PIPELINES) {
+  await collect(`hf-pipe-${p}`, async () => {
+    const data = await fetchJson(
+      `https://huggingface.co/api/models?pipeline_tag=${encodeURIComponent(p)}&sort=trendingScore&direction=-1&limit=8`
+    );
+    return (data ?? []).map((m) => ({
+      id: `hf-pipe-${p}-${m.id}`,
+      title: m.id,
+      url: `https://huggingface.co/${m.id}`,
+      summary: [m.pipeline_tag, m.downloads ? `${Number(m.downloads).toLocaleString()} downloads` : null, m.likes ? `${Number(m.likes).toLocaleString()} likes` : null].filter(Boolean).join(' · '),
+      source: 'HF Models',
+      category: 'AI',
+      region: routeRegion(String(m.id ?? ''), undefined, `https://huggingface.co/${m.id}`),
+      tags: [p],
+      points: m.likes ?? 0,
+      publishedAt: iso(m.createdAt ?? m.lastModified),
+    }));
+  });
+}
+
+await collect('openalex-topics', async () => {
+  const since = new Date(Date.now() - 7 * 86_400_000).toISOString().slice(0, 10);
+  const out = [];
+  for (const term of OPENALEX_TERMS) {
+    try {
+      const data = await fetchJson(
+        `https://api.openalex.org/works?search=${encodeURIComponent(term)}&filter=from_publication_date:${since},type:article&sort=cited_by_count:desc&per-page=5`
+      );
+      out.push(...(data.results ?? []).map((w) => routed({
+        id: `openalex-${w.id}`,
+        title: String(w.title ?? w.display_name ?? '').slice(0, 180),
+        url: w.doi
+          ? (String(w.doi).startsWith('http') ? String(w.doi) : `https://doi.org/${w.doi}`)
+          : String(w.id ?? ''),
+        summary: '',
+        source: 'OpenAlex',
+        tags: Array.isArray(w.concepts) ? w.concepts.slice(0, 3).map((c) => c.display_name).filter(Boolean) : [],
+        points: w.cited_by_count ?? 0,
+        publishedAt: iso(w.publication_date),
+      }, 'Industry')));
+    } catch {
+      // skip term on failure
+    }
+  }
+  return out.filter((s) => s.title);
+});
+
+// RSS bundle: core feeds every run + rotating quarter of the long tail,
+// 8-way internal concurrency, single-attempt 8s timeouts (dead feeds cost
+// seconds, never minutes), 7-day recency window.
+const RSS_NAMES = new Set(RSS_FEEDS.map((f) => f.name));
+const rssRunIndex = Math.floor(Date.now() / 1_800_000) % 4;
+let rssRotateCounter = 0;
+const rssSlice = RSS_FEEDS.filter(
+  (f) => f.tier === 'core' || rssRotateCounter++ % 4 === rssRunIndex
+);
+await collect('rss-bundle', async () => {
+  const out = [];
+  let ok = 0;
+  let fail = 0;
+  let cursor = 0;
+  async function feedWorker() {
+    while (cursor < rssSlice.length) {
+      const feed = rssSlice[cursor++];
+      try {
+        const res = await fetch(feed.url, {
+          headers: { 'User-Agent': UA },
+          signal: AbortSignal.timeout(8000),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const xml = await res.text();
+        const items = parseRss(xml)
+          .filter((it) => Date.now() - new Date(it.pubDate).getTime() < 7 * 86_400_000)
+          .slice(0, 5);
+        ok += 1;
+        for (const [i, it] of items.entries()) {
+          out.push(routed({
+            id: `rss-${feed.name}-${it.link || i}`,
+            title: it.title.slice(0, 160),
+            url: it.link,
+            summary: it.description.slice(0, 240),
+            source: feed.name,
+            publishedAt: iso(it.pubDate),
+          }, 'Industry'));
+        }
+      } catch {
+        fail += 1;
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: 8 }, () => feedWorker()));
+  console.log(`[rss-bundle] slice=${rssSlice.length} ok=${ok} fail=${fail} items=${out.length}`);
+  return out;
+});
+
+await collect('google-news-id', async () => {
+  const out = [];
+  for (const [idx, query] of GOOGLE_NEWS_ID_QUERIES.entries()) {
+    if (idx > 0) await new Promise((r) => setTimeout(r, 800));
+    try {
+      const xml = await fetchText(
+        `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=id&gl=ID&ceid=ID:id`
+      );
+      out.push(...parseRss(xml).slice(0, 5).map((item, i) => routed({
+        id: `gnews-id-${idx}-${item.link || i}`,
+        title: item.title.slice(0, 180),
+        url: item.link,
+        summary: item.description.slice(0, 240),
+        source: 'Google News',
+        publishedAt: iso(item.pubDate),
+      }, 'Industry')));
+    } catch {
+      // skip query on failure
+    }
+  }
+  return out.filter((s) => s.title);
+});
+
 /* ---------------- stale-fallback for failed sources ---------------- */
 
 const FALLBACK_SOURCES = {
@@ -1384,6 +1674,19 @@ const FALLBACK_SOURCES = {
 for (const q of ['student discount', 'free credits', 'bug bounty', 'scholarship', 'beasiswa', 'lowongan kerja', 'diskon', 'IHSG', 'gempa bumi', 'startup indonesia', 'LPDP', 'kuliah gratis', 'fully funded scholarship', 'scholarship deadline', 'LLM release', 'CVE', 'zero-day', 'data breach']) {
   FALLBACK_SOURCES[`bluesky-${q}`] = (s) => s.startsWith('Bluesky @');
 }
+FALLBACK_SOURCES['bluesky-matrix'] = (s) => s.startsWith('Bluesky @');
+FALLBACK_SOURCES['mastodon-matrix'] = (src) => src.startsWith('Mastodon @');
+FALLBACK_SOURCES['github-search'] = (src) => src === 'GitHub Search';
+for (const q of HN_EXTRA_QUERIES) {
+  FALLBACK_SOURCES[q.name] = (src) => src === q.source;
+}
+for (const p of HF_PIPELINES) {
+  FALLBACK_SOURCES[`hf-pipe-${p}`] = (src) => src === 'HF Models';
+}
+FALLBACK_SOURCES['rss-bundle'] = (src) => RSS_NAMES.has(src);
+FALLBACK_SOURCES['google-news'] = (src) => src === 'Google News';
+FALLBACK_SOURCES['google-news-id'] = (src) => src === 'Google News';
+FALLBACK_SOURCES['openalex-topics'] = (src) => src === 'OpenAlex';
 
 // Parallel poll pool: 6 concurrent workers instead of ~40 sequential waits.
 // Empty-but-successful responses with a stale fallback available are routed
@@ -1466,6 +1769,9 @@ const CAP = 150;
 const perSource = new Map();
 const picked = [];
 const pickedSet = new Set();
+// Guaranteed picks (important / region / category passes) survive the
+// final cap slice — tracked separately from ordinary quota picks.
+const guaranteed = new Set();
 // Pass 0: guarantee slots for proven-important items (hot, KEV/CVE)
 // regardless of age or source — advantage intel must survive the cap.
 const importantPool = dedupedAll
@@ -1480,11 +1786,13 @@ for (const s of importantPool) {
   if (picked.length >= 15) break;
   picked.push(s);
   pickedSet.add(s);
+  guaranteed.add(s);
   perSource.set(s.source, (perSource.get(s.source) ?? 0) + 1);
 }
 for (const s of dedupedAll) {
+  if (picked.length >= 130) break;
   const c = perSource.get(s.source) ?? 0;
-  if (c < 3) {
+  if (c < 2) {
     picked.push(s);
     pickedSet.add(s);
     perSource.set(s.source, c + 1);
@@ -1502,6 +1810,20 @@ for (const region of REGIONS) {
   for (const s of inRegion) {
     picked.push(s);
     pickedSet.add(s);
+    guaranteed.add(s);
+    perSource.set(s.source, (perSource.get(s.source) ?? 0) + 1);
+  }
+}
+// Category guarantee: every niche keeps up to 6 slots regardless of how
+// many sensors exist — prevents majority-niche flooding at 1000-sensor scale.
+for (const category of ['Deal', 'Job', 'AI', 'Tools', 'Hardware', 'Security', 'Money', 'Education', 'Industry']) {
+  const inCategory = dedupedAll
+    .filter((s) => s.category === category && !pickedSet.has(s))
+    .slice(0, 6);
+  for (const s of inCategory) {
+    picked.push(s);
+    pickedSet.add(s);
+    guaranteed.add(s);
     perSource.set(s.source, (perSource.get(s.source) ?? 0) + 1);
   }
 }
@@ -1522,9 +1844,17 @@ for (const s of dedupedAll) {
     pickedSet.add(s);
   }
 }
-const deduped = picked
-  .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
-  .slice(0, CAP);
+const deduped = (() => {
+  const sorted = [...picked].sort(
+    (a, b) => new Date(b.publishedAt) - new Date(a.publishedAt)
+  );
+  if (sorted.length <= CAP) return sorted;
+  const guaranteedItems = sorted.filter((s) => guaranteed.has(s));
+  const rest = sorted.filter((s) => !guaranteed.has(s));
+  return [...guaranteedItems, ...rest]
+    .slice(0, CAP)
+    .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+})();
 
 // Region + confidence backfill for source-authoritative items
 for (const s of deduped) {
@@ -1558,6 +1888,33 @@ for (const sc of sourceCounts) {
   };
 }
 
+const matrixTaskCount =
+  3 + HN_EXTRA_QUERIES.length + HF_PIPELINES.length + 4; // bluesky/mastodon/github matrices + hn extras + hf pipes + rss-bundle + 2×gnews + openalex-topics
+const baseTaskCount = TASKS.length - matrixTaskCount;
+const sensorRegistry = {
+  registered:
+    RSS_FEEDS.length + BLUESKY_QUERIES.length + MASTODON_SENSORS.length +
+    GITHUB_QUERIES.length + HN_EXTRA_QUERIES.length + HF_PIPELINES.length +
+    ARXIV_CATS.length + OPENALEX_TERMS.length + GOOGLE_NEWS_QUERIES.length +
+    GOOGLE_NEWS_ID_QUERIES.length + baseTaskCount,
+  polledThisRun:
+    rssSlice.length + BLUESKY_QUERIES.length + MASTODON_SENSORS.length +
+    GITHUB_QUERIES.length + HN_EXTRA_QUERIES.length + HF_PIPELINES.length +
+    ARXIV_CATS.length + OPENALEX_TERMS.length + GOOGLE_NEWS_QUERIES.length +
+    GOOGLE_NEWS_ID_QUERIES.length + baseTaskCount,
+  rssFeeds: RSS_FEEDS.length,
+  rssInSlice: rssSlice.length,
+  blueskyQueries: BLUESKY_QUERIES.length,
+  mastodonSensors: MASTODON_SENSORS.length,
+  githubQueries: GITHUB_QUERIES.length,
+  hnExtraQueries: HN_EXTRA_QUERIES.length,
+  googleNewsQueries: GOOGLE_NEWS_QUERIES.length,
+  arxivCategories: ARXIV_CATS.length,
+  hfPipelines: HF_PIPELINES.length,
+  openalexTerms: OPENALEX_TERMS.length,
+  baseTasks: baseTaskCount,
+};
+
 const fp = fingerprint(deduped);
 
 if (prevPayload?.meta?.fingerprint === fp) {
@@ -1567,7 +1924,7 @@ if (prevPayload?.meta?.fingerprint === fp) {
     generatedAt: nowIso,
     count: deduped.length,
     signals: deduped,
-    meta: { errors, sources: sourceCounts, health, fingerprint: fp },
+    meta: { errors, sources: sourceCounts, health, sensorRegistry, fingerprint: fp },
   };
   await mkdir(path.dirname(outFile), { recursive: true });
   await writeFile(outFile, JSON.stringify(payload, null, 2) + '\n');

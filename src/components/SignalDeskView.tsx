@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { Switch } from './ui/Switch';
 import { freshnessBadgeClass, getFreshnessInfo } from '../lib/freshness';
-import { classifyText } from '../lib/classify';
+import { classifyText, REGIONS, routeRegion } from '../lib/classify';
 import {
   ALL_FEED_STYLE,
   CATEGORY_ORDER,
@@ -200,7 +200,7 @@ function isSafeExternalLink(url?: string): boolean {
   }
 }
 
-/** 4096 Router (display side): re-route the Industry catch-all by content. */
+/** 8192 Router (display side): re-route the Industry catch-all by content. */
 function effectiveCategory(sig: SignalItem): SignalCategory {
   return sig.category !== 'Industry'
     ? sig.category
@@ -269,6 +269,7 @@ export function SignalDeskView({
   const [unreadOnly, setUnreadOnly] = useState(false);
   const [starredOnly, setStarredOnly] = useState(false);
   const [orphanOnly, setOrphanOnly] = useState(false);
+  const [regionFilter, setRegionFilter] = useState<string>('All regions');
   const [mobileReading, setMobileReading] = useState(false);
   const [starredIds, setStarredIds] = useState<Set<string>>(() => {
     try {
@@ -444,6 +445,15 @@ export function SignalDeskView({
     return counts;
   }, [signals]);
 
+  const regionCounts = useMemo(() => {
+    const counts: Record<string, number> = { 'All regions': signals.length };
+    for (const s of signals) {
+      const r = routeRegion(`${s.title} ${s.summary}`, s.region);
+      counts[r] = (counts[r] ?? 0) + 1;
+    }
+    return counts;
+  }, [signals]);
+
   const unreadCount = useMemo(
     () => signals.filter((s) => !readIds.has(s.id)).length,
     [signals, readIds]
@@ -581,6 +591,11 @@ export function SignalDeskView({
         return false;
       if (priorityFilter !== 'All' && sig.priority !== priorityFilter)
         return false;
+      if (
+        regionFilter !== 'All regions' &&
+        routeRegion(`${sig.title} ${sig.summary}`, sig.region) !== regionFilter
+      )
+        return false;
       if (unreadOnly && readIds.has(sig.id)) return false;
       if (starredOnly && !starredIds.has(sig.id)) return false;
       if (orphanOnly && sig.linkedDossierId) return false;
@@ -614,6 +629,7 @@ export function SignalDeskView({
     readIds,
     starredOnly,
     starredIds,
+    regionFilter,
     orphanOnly,
   ]);
 
@@ -843,7 +859,7 @@ export function SignalDeskView({
           <p className="text-sm text-secondary max-w-2xl">
             Real-time 24/7 feed ingestion from active RSS, GeoJSON, and JSON
             sensors plus external webhook tips—with SHA-256 deduplication,
-            automatic dossier matching, and NATO Admiralty grading. The 4096 Router
+            automatic dossier matching, and NATO Admiralty grading. The 8192 Router
             auto-sorts every signal into its niche feed — no manual filing.
           </p>
         </div>
@@ -1155,7 +1171,7 @@ export function SignalDeskView({
         <div className="flex flex-wrap items-center gap-2">
           <div
             role="tablist"
-            aria-label="Niche feeds (4096 Router)"
+            aria-label="Niche feeds (8192 Router)"
             className="scrollbar-none inline-flex max-w-full items-center gap-0.5 overflow-x-auto p-0.5 bg-fill rounded-[10px]"
           >
             {(['All', ...CATEGORY_ORDER] as const).map((cat) => {
@@ -1208,6 +1224,21 @@ export function SignalDeskView({
           >
             <option value="newest">Newest first</option>
             <option value="oldest">Oldest first</option>
+          </select>
+
+          <select
+            aria-label="Filter by region (8192 Router)"
+            value={regionFilter}
+            onChange={(e) => setRegionFilter(e.target.value)}
+            className="px-2.5 py-1.5 text-[13px] bg-input border border-separator rounded-[10px] text-label focus:border-accent focus:outline-none cursor-pointer"
+          >
+            {(['All regions', ...REGIONS] as string[]).map((r) => (
+              <option key={r} value={r}>
+                {r === 'All regions'
+                  ? `All regions · ${signals.length}`
+                  : `${r} · ${regionCounts[r] ?? 0}`}
+              </option>
+            ))}
           </select>
 
           <button

@@ -7,14 +7,20 @@
  *
  *   node scripts/daily-update.mjs
  *
- * Writes public/daily.json. The 4096 Router (classifyText below, mirrored
- * in src/lib/classify.ts) auto-assigns every item's niche category: a
- * source-declared category wins unless it's the Industry catch-all, then
- * content decides. No manual sorting anywhere.
+ * Writes public/daily.json. The 8192 Router below (weighted classifier +
+ * region routing, mirrored in src/lib/classify.ts) auto-assigns every
+ * item's niche AND region: Indonesia / Southeast Asia / Asia / Middle
+ * East / Europe / Africa / Oceania / Americas / Worldwide. A source-
+ * declared category wins unless it's the Industry catch-all, then
+ * weighted content patterns decide. No manual sorting anywhere.
  *
- * No-op safety: if the signal fingerprint is unchanged vs the existing
- * file, nothing is written (no churn commits). If every source fails, the
- * script exits 1 WITHOUT overwriting the last good snapshot.
+ * Near-zero-error design:
+ * - every fetch retries (3 attempts, exponential backoff, 429/5xx/network)
+ * - a failed source restores its items from the previous snapshot
+ *   (stale-fallback) instead of blanking its niche
+ * - per-source health (meta.health) tracks consecutive failures
+ * - if the signal fingerprint is unchanged, nothing is written
+ * - if EVERYTHING fails and there is no previous snapshot, exit 1
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -26,21 +32,37 @@ const outFile = path.join(appRoot, 'public', 'daily.json');
 const UA = 'HaoGrid-Daily/1.0 (+https://github.com/bnbcast/hndaily-digest)';
 const GH_TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
 
+/* ---------------- resilient fetch (retry + backoff) ---------------- */
+
+async function fetchWithRetry(url, options = {}) {
+  let lastErr;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const res = await fetch(url, { ...options, signal: AbortSignal.timeout(20_000) });
+      if (res.status === 429 || res.status >= 500) throw new Error(`HTTP ${res.status} for ${url}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+      return res;
+    } catch (err) {
+      lastErr = err;
+      const status = /HTTP (\d+)/.exec(err instanceof Error ? err.message : '')?.[1];
+      if (status && status !== '429' && Number(status) < 500) break; // non-retryable 4xx
+      if (attempt < 2) {
+        await new Promise((r) => setTimeout(r, 700 * 2 ** attempt + Math.random() * 300));
+      }
+    }
+  }
+  throw lastErr;
+}
+
 async function fetchJson(url, extraHeaders = {}) {
-  const res = await fetch(url, {
+  const res = await fetchWithRetry(url, {
     headers: { 'User-Agent': UA, Accept: 'application/json', ...extraHeaders },
-    signal: AbortSignal.timeout(20_000),
   });
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   return res.json();
 }
 
 async function fetchText(url) {
-  const res = await fetch(url, {
-    headers: { 'User-Agent': UA },
-    signal: AbortSignal.timeout(20_000),
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+  const res = await fetchWithRetry(url, { headers: { 'User-Agent': UA } });
   return res.text();
 }
 
@@ -50,87 +72,268 @@ const iso = (v) => {
   return Number.isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
 };
 
-/* ---------------- 4096 Router classifier (mirror of src/lib/classify.ts) ---------------- */
+/* ---------------- previous snapshot (fallback + health) ---------------- */
+
+let prevPayload = null;
+try {
+  prevPayload = JSON.parse(await readFile(outFile, 'utf8'));
+} catch {
+  prevPayload = null;
+}
+const prevHealth = prevPayload?.meta?.health ?? {};
+
+/* ---------------- 8192 Router classifier (mirror of src/lib/classify.ts) ---------------- */
 
 const RULES = [
   ['Security', [
-    [/spyware/i, 'spyware'], [/malware/i, 'malware'], [/ransomware/i, 'ransomware'],
-    [/vulnerabilit\w*/i, 'vulnerability'], [/zero[- ]day/i, 'zero-day'],
-    [/phishing/i, 'phishing'], [/backdoor/i, 'backdoor'],
-    [/data breach|breached/i, 'data breach'], [/\bcve-\d{4}/i, 'CVE'],
-    [/cyberattack/i, 'cyberattack'], [/credential stuffing/i, 'credential stuffing'],
-    [/\bexploit(ed|s|ing)?\b/i, 'exploit'], [/bug bounty/i, 'bug bounty'],
-    [/known exploited/i, 'KEV'],
+    [/spyware/i, 'spyware', 3], [/malware/i, 'malware', 3], [/ransomware/i, 'ransomware', 3],
+    [/vulnerabilit\w*/i, 'vulnerability', 3], [/zero[- ]day/i, 'zero-day', 3],
+    [/phishing/i, 'phishing', 3], [/backdoor/i, 'backdoor', 3],
+    [/data breach|breached/i, 'data breach', 3], [/\bcve-\d{4}/i, 'CVE', 3],
+    [/cyberattack/i, 'cyberattack', 3], [/credential stuffing/i, 'credential stuffing', 3],
+    [/\bexploit(ed|s|ing)?\b/i, 'exploit', 2], [/bug bounty/i, 'bug bounty', 2],
+    [/known exploited/i, 'KEV', 3], [/data leak/i, 'data leak', 2],
+    [/peretas\w*|dibobol|kebocoran data/i, 'peretasan', 2],
+    [/hacked\b/i, 'hacked', 1], [/emergency patch|out-of-band patch/i, 'emergency patch', 2],
   ]],
   ['AI', [
-    [/\bllm\b/i, 'LLM'], [/\bgpt-\d/i, 'GPT'], [/\bchatgpt\b/i, 'ChatGPT'],
-    [/\bclaude\b/i, 'Claude'], [/\bgemini\b/i, 'Gemini'], [/deepseek/i, 'DeepSeek'],
-    [/\bllama\b/i, 'Llama'], [/mistral|qwen|mixtral/i, 'open model'],
-    [/open[- ]weights?|open[- ]source model/i, 'open-weight'],
-    [/post-training|fine-?tuning/i, 'post-training'],
-    [/machine learning|deep learning|neural net/i, 'ML'],
-    [/\bai agent/i, 'AI agent'], [/language model|foundation model/i, 'language model'],
-    [/\bai\b/i, 'AI'],
+    [/\bllm\b/i, 'LLM', 3], [/\bgpt-\d/i, 'GPT', 3], [/\bchatgpt\b/i, 'ChatGPT', 3],
+    [/\bclaude\b/i, 'Claude', 2], [/\bgemini\b/i, 'Gemini', 3], [/deepseek/i, 'DeepSeek', 3],
+    [/\bllama\b/i, 'Llama', 3], [/mistral|qwen|mixtral/i, 'open model', 3],
+    [/open[- ]weights?|open[- ]source model/i, 'open-weight', 3],
+    [/post-training|fine-?tuning/i, 'post-training', 2],
+    [/machine learning|deep learning|neural net/i, 'ML', 2],
+    [/\bai agent/i, 'AI agent', 3], [/language model|foundation model/i, 'language model', 3],
+    [/openai|anthropic/i, 'AI lab', 2], [/chatbot|ai assistant/i, 'chatbot', 2],
+    [/stable diffusion|midjourney|text-to-image/i, 'generative AI', 2],
+    [/rag\b|retrieval-augmented/i, 'RAG', 2], [/artificial intelligence/i, 'AI', 2],
+    [/kecerdasan buatan/i, 'AI (ID)', 3], [/\bai\b/i, 'AI', 1],
   ]],
   ['Job', [
-    [/we('re| are) hiring/i, 'hiring'], [/\bhiring\b/i, 'hiring'],
-    [/\bjob (posting|listing|opening|board)\b/i, 'job posting'],
-    [/\blayoffs?\b/i, 'layoffs'], [/internship/i, 'internship'],
-    [/\bsalary\b|sign-on bonus/i, 'compensation'],
-    [/open role|remote role|work remotely/i, 'remote role'],
-    [/\bcareers?\b(?= at| page)/i, 'careers'],
+    [/we('re| are) hiring/i, 'hiring', 3], [/\bhiring\b/i, 'hiring', 2],
+    [/\bjob (posting|listing|opening|board)\b/i, 'job posting', 3],
+    [/\blayoffs?\b/i, 'layoffs', 3], [/internship/i, 'internship', 2],
+    [/\bsalary\b|sign-on bonus/i, 'compensation', 2],
+    [/open role|remote role|work remotely/i, 'remote role', 2],
+    [/\bcareers?\b(?= at| page)/i, 'careers', 1],
+    [/lowongan kerja|lowongan\b/i, 'lowongan', 3],
+    [/\bgaji\b|\bkarir\b/i, 'gaji/karir', 2],
+    [/referral bonus/i, 'referral bonus', 2],
+    [/work from home|\bwfh\b/i, 'WFH', 1], [/career fair/i, 'career fair', 2],
   ]],
   ['Money', [
-    [/funding round|series [a-e]\b|seed round/i, 'funding'],
-    [/\braised \$|\$[\d.]+[bm] (raised|round|funding)/i, 'funding'],
-    [/\bvaluation\b/i, 'valuation'], [/\bipo\b/i, 'IPO'], [/\brevenue\b/i, 'revenue'],
-    [/\binflation\b|interest rates?\b/i, 'macro'], [/venture capital/i, 'venture capital'],
-    [/\bbitcoin\b|\bcrypto\b|\betf\b/i, 'crypto'],
-    [/earnings (beat|miss|report)/i, 'earnings'],
-    [/\bstocks?\b.*\b(rally|plunge|surge|falls?|rises?|market)\b/i, 'stocks'],
+    [/funding round|series [a-e]\b|seed round/i, 'funding', 3],
+    [/\braised \$|\$[\d.]+[bm] (raised|round|funding)/i, 'funding', 3],
+    [/\bvaluation\b/i, 'valuation', 2], [/\bipo\b/i, 'IPO', 3],
+    [/\brevenue\b/i, 'revenue', 2], [/\binflation\b|interest rates?\b/i, 'macro', 2],
+    [/venture capital/i, 'venture capital', 3],
+    [/\bbitcoin\b|\bcrypto\b|\betf\b/i, 'crypto', 2],
+    [/earnings (beat|miss|report)/i, 'earnings', 3],
+    [/\bstocks?\b.*\b(rally|plunge|surge|falls?|rises?|market)\b/i, 'stocks', 2],
+    [/saham|ihsg|indeks harga saham/i, 'IDX', 3],
+    [/obligasi|reksadana/i, 'obligasi', 2], [/rupiah|\bidr\b/i, 'rupiah', 1],
+    [/stock market|share price/i, 'stocks', 2],
+    [/central bank|bank sentral/i, 'central bank', 2],
+    [/rate (cut|hike)|gold price|harga emas/i, 'rates/gold', 2],
   ]],
   ['Education', [
-    [/scholarship/i, 'scholarship'], [/\bfellowship\b/i, 'fellowship'],
-    [/tuition/i, 'tuition'], [/bootcamp/i, 'bootcamp'],
-    [/\bgrant(s)?\b.*\b(students?|research|university|apply)\b/i, 'grant'],
-    [/online course/i, 'online course'], [/free course/i, 'free course'],
+    [/scholarship/i, 'scholarship', 3], [/\bfellowship\b/i, 'fellowship', 3],
+    [/beasiswa/i, 'beasiswa', 3], [/tuition/i, 'tuition', 2],
+    [/bootcamp/i, 'bootcamp', 2],
+    [/\bgrant(s)?\b.*\b(students?|research|university|apply)\b/i, 'grant', 2],
+    [/online course/i, 'online course', 2], [/free course/i, 'free course', 2],
+    [/student loan/i, 'student loan', 2], [/universitas|kuliah gratis/i, 'kuliah', 2],
   ]],
   ['Deal', [
-    [/student discount/i, 'student discount'], [/free credits?/i, 'free credits'],
-    [/\d+\s*%\s*off/i, '% off'], [/coupon|promo code/i, 'coupon'],
-    [/\bdiscount\b/i, 'discount'], [/\bsale ends\b|limited-time offer/i, 'limited offer'],
+    [/student discount/i, 'student discount', 3], [/free credits?/i, 'free credits', 3],
+    [/\d+\s*%\s*off/i, '% off', 3], [/coupon|promo code|kode promo/i, 'coupon', 3],
+    [/\bdiscount\b|diskon/i, 'discount', 2],
+    [/\bsale ends\b|limited-time offer/i, 'limited offer', 2],
+    [/voucher belanja/i, 'voucher', 2], [/cashback/i, 'cashback', 2],
+    [/flash sale/i, 'flash sale', 2], [/gratis ongkir|free shipping/i, 'free shipping', 1],
+    [/\bpromo\b/i, 'promo', 1],
   ]],
 ];
 
+const TIE_BREAK = ['Security', 'AI', 'Job', 'Money', 'Education', 'Deal'];
+
 function classifyText(rawText) {
-  const text = String(rawText).replace(/agent orange/gi, 'agent-orange');
+  const text = String(rawText).replace(/agent orange/gi, 'agent-orange').toLowerCase();
   const devJobContext = /\b(queue|scheduler|runner|batch|cron|worker)\b/i.test(text);
+  const scores = new Map();
+  const tagWeights = new Map();
   for (const [category, patterns] of RULES) {
-    const tags = [];
-    for (const [pattern, tag] of patterns) {
+    let score = 0;
+    for (const [pattern, tag, weight] of patterns) {
       if (category === 'Job' && devJobContext && /\bjob/i.test(tag)) continue;
-      if (pattern.test(text) && !tags.includes(tag)) tags.push(tag);
+      if (pattern.test(text)) {
+        score += weight;
+        tagWeights.set(tag, Math.max(tagWeights.get(tag) ?? 0, weight));
+      }
     }
-    if (tags.length) return { category, tags: tags.slice(0, 4) };
+    if (score > 0) scores.set(category, score);
   }
-  return { category: 'Industry', tags: [] };
+  if (scores.size === 0) return { category: 'Industry', tags: [], confidence: 0 };
+  let winner = 'Industry';
+  let winnerScore = 0;
+  for (const cat of TIE_BREAK) {
+    const s = scores.get(cat) ?? 0;
+    if (s > winnerScore) { winner = cat; winnerScore = s; }
+  }
+  const total = [...scores.values()].reduce((a, b) => a + b, 0);
+  const tags = [...tagWeights.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([tag]) => tag)
+    .slice(0, 6);
+  return {
+    category: winner,
+    tags,
+    confidence: total > 0 ? Math.round((winnerScore / total) * 100) / 100 : 0,
+  };
 }
 
-/** Source category wins unless Industry; classifier tags always merge in. */
+/* ---------------- region routing (mirror of src/lib/classify.ts) ---------------- */
+
+const REGIONS = ['Worldwide', 'Indonesia', 'Southeast Asia', 'Asia', 'Europe', 'Americas', 'Africa', 'Oceania', 'Middle East'];
+
+const REGION_RULES = [
+  ['Indonesia', [
+    [/\bindonesia\b/i, 3], [/\bindonesian\b/i, 3],
+    [/jakarta|surabaya|bandung|medan|semarang|yogyakarta|makassar|palembang|batam/i, 2],
+    [/\bbali\b/i, 1], [/\brupiah\b|\bidr\b/i, 2],
+    [/kominfo|pemerintah indonesia/i, 3],
+    [/tokopedia|bukalapak|telkom|traveloka|gojek|grab indonesia/i, 2],
+    [/\bbeasiswa\b|\blowongan\b|\bdiskon\b/i, 3],
+    [/\.id\b(?=[:/\s]|$)/i, 2],
+  ]],
+  ['Southeast Asia', [
+    [/southeast asia|asean/i, 3], [/singapore|singapura/i, 3],
+    [/malaysia|kuala lumpur|penang/i, 3], [/thailand|bangkok/i, 3],
+    [/vietnam|hanoi|ho chi minh/i, 3], [/philippines|manila/i, 3],
+    [/myanmar|yangon/i, 3], [/cambodia|phnom penh/i, 3],
+    [/\blaos\b|vientiane/i, 3], [/brunei/i, 3], [/timor-leste|east timor/i, 2],
+  ]],
+  ['Middle East', [
+    [/middle east/i, 3], [/israel|tel aviv|jerusalem/i, 3],
+    [/palestin\w*|gaza|west bank/i, 3], [/lebanon|beirut/i, 3],
+    [/\biran\b|tehran/i, 3], [/iraq|baghdad/i, 3], [/saudi|riyadh/i, 3],
+    [/emirates|dubai|abu dhabi|sharjah/i, 3], [/qatar|doha/i, 3],
+    [/turkey|turkiye|ankara|istanbul/i, 2],
+    [/yemen|jordan|amman|syria|damascus/i, 3], [/kuwait|oman|muscat|bahrain/i, 3],
+  ]],
+  ['Asia', [
+    [/china|chinese|beijing|shanghai|shenzhen/i, 3],
+    [/japan|japanese|tokyo|osaka/i, 3],
+    [/south korea|\bkorea\b|seoul|samsung|hyundai/i, 3],
+    [/taiwan|taipei|tsmc/i, 3], [/hong kong/i, 3],
+    [/india|indian|new delhi|mumbai|bengaluru|bangalore/i, 3],
+    [/pakistan|karachi|lahore/i, 3], [/bangladesh|dhaka/i, 3],
+    [/sri lanka|colombo/i, 3], [/nepal|kathmandu/i, 3],
+    [/asia-pacific|\bapac\b/i, 2], [/\basia\b/i, 1],
+  ]],
+  ['Europe', [
+    [/\beurope\b|european union|\beu\b/i, 2], [/brussels|strasbourg/i, 3],
+    [/london|britain|england|scotland|wales|\buk\b/i, 2],
+    [/germany|german|berlin|munich/i, 3], [/france|french|paris/i, 3],
+    [/spain|spanish|madrid|barcelona/i, 3], [/italy|italian|rome|milan/i, 3],
+    [/netherlands|dutch|amsterdam|rotterdam/i, 3],
+    [/sweden|swedish|stockholm/i, 3], [/norway|norwegian|oslo/i, 3],
+    [/finland|finnish|helsinki/i, 3], [/denmark|danish|copenhagen/i, 3],
+    [/poland|polish|warsaw/i, 3], [/ukraine|kyiv|kiev/i, 3],
+    [/russia|russian|moscow/i, 2], [/portugal|lisbon/i, 3],
+    [/greece|athens/i, 3], [/ireland|dublin/i, 3],
+    [/switzerland|zurich|geneva/i, 3], [/austria|vienna/i, 3],
+    [/belgium/i, 3], [/czech|prague/i, 3], [/hungary|budapest/i, 3],
+    [/romania|bulgaria|croatia|serbia|iceland|baltics/i, 3], [/\bnato\b/i, 1],
+  ]],
+  ['Africa', [
+    [/\bafrica\b|african/i, 2], [/nigeria|lagos|abuja/i, 3],
+    [/kenya|nairobi/i, 3], [/south africa|johannesburg|cape town|pretoria/i, 3],
+    [/egypt|cairo|alexandria/i, 3], [/ghana|accra/i, 3],
+    [/ethiopia|addis ababa/i, 3], [/morocco|casablanca|rabat/i, 3],
+    [/algeria|tunisia|tripoli|libya/i, 3], [/sudan|khartoum/i, 3],
+    [/angola|luanda/i, 3], [/mozambique|maputo/i, 3],
+    [/zimbabwe|harare/i, 3], [/uganda|kampala/i, 3],
+    [/tanzania|dar es salaam/i, 3], [/rwanda|kigali/i, 3],
+    [/senegal|dakar/i, 3], [/ivory coast|cote d'ivoire|abidjan/i, 3],
+    [/cameroon|yaounde/i, 3],
+  ]],
+  ['Oceania', [
+    [/oceania|pacific islands/i, 2],
+    [/australia|australian|sydney|melbourne|brisbane|canberra|adelaide/i, 3],
+    [/new zealand|wellington|auckland|christchurch/i, 3],
+    [/papua new guinea|port moresby/i, 3], [/fiji|suva/i, 3],
+    [/solomon islands|vanuatu|samoa|tonga|kiribati/i, 3],
+    [/mariana|guam|saipan/i, 3], [/micronesia|marshall islands|palau/i, 3],
+  ]],
+  ['Americas', [
+    [/\bamericas\b|latin america/i, 2], [/\busa\b|united states|u\.s\./i, 2],
+    [/new york|los angeles|chicago|houston|dallas|san francisco|seattle|austin|denver|boston|miami|atlanta|phoenix|washington/i, 2],
+    [/california|texas|florida|silicon valley/i, 2],
+    [/canada|canadian|toronto|vancouver|montreal|ottawa|calgary/i, 3],
+    [/mexico|mexican|mexico city|guadalajara|monterrey/i, 3],
+    [/brazil|brazilian|sao paulo|rio de janeiro|brasilia/i, 3],
+    [/argentina|buenos aires/i, 3], [/chile|santiago/i, 3],
+    [/colombia|bogota|medellin/i, 3], [/peru|venezuela|caracas/i, 3],
+    [/cuba|havana/i, 3],
+    [/uruguay|paraguay|ecuador|bolivia|panama|jamaica/i, 3],
+  ]],
+];
+
+const REGION_TIE_BREAK = ['Indonesia', 'Southeast Asia', 'Middle East', 'Asia', 'Europe', 'Africa', 'Oceania', 'Americas'];
+
+const INDONESIAN_STOPWORDS = new Set([
+  'dan', 'yang', 'untuk', 'dengan', 'adalah', 'tidak', 'ini', 'itu',
+  'sebagai', 'karena', 'juga', 'dari', 'dalam', 'akan', 'pada', 'oleh',
+  'bisa', 'lebih', 'baru', 'sudah',
+]);
+
+function classifyRegion(rawText) {
+  const text = String(rawText).toLowerCase();
+  const scores = new Map();
+  for (const [region, patterns] of REGION_RULES) {
+    let score = 0;
+    for (const [pattern, weight] of patterns) {
+      if (pattern.test(text)) score += weight;
+    }
+    if (score > 0) scores.set(region, score);
+  }
+  const tokens = text.split(/[^a-z]+/).filter(Boolean);
+  let idHits = 0;
+  for (const tok of tokens) if (INDONESIAN_STOPWORDS.has(tok)) idHits += 1;
+  if (idHits >= 4) scores.set('Indonesia', (scores.get('Indonesia') ?? 0) + 3);
+  if (scores.size === 0) return 'Worldwide';
+  let winner = 'Worldwide';
+  let best = 0;
+  for (const region of REGION_TIE_BREAK) {
+    const s = scores.get(region) ?? 0;
+    if (s > best) { winner = region; best = s; }
+  }
+  return winner;
+}
+
+function routeRegion(text, declared) {
+  const classified = classifyRegion(text);
+  if (classified !== 'Worldwide') return classified;
+  if (declared === 'Global') return 'Worldwide';
+  return declared && REGIONS.includes(declared) ? declared : 'Worldwide';
+}
+
+/** Source category wins unless Industry; tags + region + confidence merge in. */
 function routed(item, fallbackCategory) {
-  const cls = classifyText(`${item.title} ${item.summary ?? ''}`);
-  const category = fallbackCategory && fallbackCategory !== 'Industry'
-    ? fallbackCategory
-    : cls.category;
-  const tags = [...new Set([...(item.tags ?? []), ...cls.tags])].slice(0, 5);
-  return { ...item, category, tags };
+  const text = `${item.title} ${item.summary ?? ''} ${item.source ?? ''}`;
+  const cls = classifyText(text);
+  const category =
+    fallbackCategory && fallbackCategory !== 'Industry' ? fallbackCategory : cls.category;
+  const tags = [...new Set([...(item.tags ?? []), ...cls.tags])].slice(0, 6);
+  return { ...item, category, tags, region: routeRegion(text, item.region), confidence: cls.confidence };
 }
 
 function isActionableDeal(title, fullText) {
   const full = fullText ?? title;
   if (/(i am \d+|i got given|everything should|my first (computer|job|car)|when i was \d+)/i.test(full)) return false;
-  const strong = /(\d+\s*%|coupon|promo code|free credits|student discount|code\s*:|bug bounty|zero-day|vulnerabilit|cve-\d{4})/i;
-  return strong.test(title) || /(\d+\s*%|coupon|promo code)/i.test(full);
+  const strong = /(\d+\s*%|coupon|promo code|kode promo|free credits|student discount|code\s*:|bug bounty|zero-day|vulnerabilit|cve-\d{4}|diskon|gratis|voucher)/i;
+  return strong.test(title) || /(\d+\s*%|coupon|promo code|diskon)/i.test(full);
 }
 
 /* ---------------- collection plumbing ---------------- */
@@ -241,11 +444,30 @@ await collect('hn-scholarships', async () => {
         publishedAt: iso(h.created_at),
       }, 'Education');
       const text = `${r.title} ${r.summary}`;
-      if (!/(scholarship|fellowship|tuition|bursary|\bgrants?\b)/i.test(text)) {
+      if (!/(scholarship|fellowship|tuition|bursary|\bgrants?\b|beasiswa)/i.test(text)) {
         r.category = classifyText(text).category;
       }
       return r;
     });
+});
+
+await collect('hn-indonesia', async () => {
+  const data = await fetchJson(
+    'https://hn.algolia.com/api/v1/search_by_date?query=indonesia&tags=story&hitsPerPage=8'
+  );
+  return (data.hits ?? [])
+    .filter((h) => h.title)
+    .map((h) => routed({
+      id: `hn-${h.objectID}`,
+      title: h.title,
+      url: h.url || `https://news.ycombinator.com/item?id=${h.objectID}`,
+      summary: stripHtml(h.story_text || '').slice(0, 300)
+        || `${h.points ?? 0} points · ${h.num_comments ?? 0} comments`,
+      source: 'HN Indonesia',
+      points: h.points ?? 0,
+      comments: h.num_comments ?? 0,
+      publishedAt: iso(h.created_at),
+    }, 'Industry'));
 });
 
 await collect('usgs-earthquakes', async () => {
@@ -254,13 +476,15 @@ await collect('usgs-earthquakes', async () => {
   );
   return (data.features ?? []).slice(0, 10).map((f) => {
     const mag = typeof f.properties?.mag === 'number' ? f.properties.mag : 0;
+    const title = f.properties?.title ?? 'Seismic event';
     return {
       id: `usgs-${f.id}`,
-      title: f.properties?.title ?? 'Seismic event',
+      title,
       url: f.properties?.url ?? 'https://earthquake.usgs.gov/',
       summary: `Magnitude ${mag.toFixed(1)} near ${f.properties?.place ?? 'unknown'}`,
       source: 'USGS Earthquakes',
       category: 'Industry',
+      region: routeRegion(title),
       tags: [`M${mag.toFixed(1)}`],
       points: Math.round(mag * 25),
       publishedAt: iso(f.properties?.time),
@@ -273,6 +497,9 @@ for (const { q, cat } of [
   { q: 'free credits', cat: 'Deal' },
   { q: 'bug bounty', cat: 'Security' },
   { q: 'scholarship', cat: 'Education' },
+  { q: 'beasiswa', cat: 'Education' },
+  { q: 'lowongan kerja', cat: 'Job' },
+  { q: 'diskon', cat: 'Deal' },
 ]) {
   await collect(`bluesky-${q}`, async () => {
     const data = await fetchJson(
@@ -283,21 +510,20 @@ for (const { q, cat } of [
       .map((p) => {
         const handle = p.author?.handle ?? '';
         const rkey = String(p.uri ?? '').split('/').pop() ?? '';
-        return {
+        return routed({
           id: String(p.uri ?? handle),
           title: p.record.text.split('\n')[0].slice(0, 180),
           url: handle && rkey ? `https://bsky.app/profile/${handle}/post/${rkey}` : 'https://bsky.app',
           summary: p.record.text.slice(0, 340),
           source: `Bluesky @${handle}`,
-          category: cat,
           points: p.likeCount ?? 0,
           publishedAt: iso(p.record.createdAt),
-        };
+        }, cat);
       })
       .filter((s) => {
         const full = `${s.title} ${s.summary}`;
         if (cat === 'Deal') return isActionableDeal(s.title, full);
-        if (cat === 'Education') return /(\$\d|apply|deadline|tuition|fully funded|full-ride|university|students?\b)/i.test(full);
+        if (cat === 'Education') return /(\$\d|apply|deadline|tuition|fully funded|full-ride|university|students?\b|beasiswa|universitas)/i.test(full);
         return true;
       });
   });
@@ -310,17 +536,23 @@ await collect('cisa-kev', async () => {
   return [...(data.vulnerabilities ?? [])]
     .sort((a, b) => String(b.dateAdded).localeCompare(String(a.dateAdded)))
     .slice(0, 12)
-    .map((v) => ({
-      id: `kev-${v.cveID}`,
-      title: `${v.cveID} — ${v.vendorProject} ${v.product}`.slice(0, 180),
-      url: v.notes || 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog',
-      summary: `${String(v.shortDescription ?? '').slice(0, 220)} · Due ${v.dueDate ?? '?'}${v.knownRansomwareCampaignUse === 'Known' ? ' · Known ransomware use' : ''}`,
-      source: 'CISA KEV',
-      category: 'Security',
-      tags: ['KEV', v.cveID],
-      points: 300,
-      publishedAt: iso(v.dateAdded),
-    }));
+    .map((v) => {
+      const title = `${v.cveID} — ${v.vendorProject} ${v.product}`.slice(0, 180);
+      const summary = `${String(v.shortDescription ?? '').slice(0, 220)} · Due ${v.dueDate ?? '?'}${v.knownRansomwareCampaignUse === 'Known' ? ' · Known ransomware use' : ''}`;
+      return {
+        id: `kev-${v.cveID}`,
+        title,
+        url: v.notes || 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog',
+        summary,
+        source: 'CISA KEV',
+        category: 'Security',
+        region: routeRegion(`${title} ${summary}`),
+        confidence: 1,
+        tags: ['KEV', v.cveID],
+        points: 300,
+        publishedAt: iso(v.dateAdded),
+      };
+    });
 });
 
 await collect('github-advisories', async () => {
@@ -329,17 +561,22 @@ await collect('github-advisories', async () => {
     ghHeaders
   );
   const sevPoints = { critical: 300, high: 200, moderate: 80 };
-  return (data ?? []).map((a) => ({
-    id: `ghsa-${a.ghsa_id}`,
-    title: `${a.ghsa_id}${a.cve_id ? ` (${a.cve_id})` : ''} — ${a.summary ?? 'Advisory'}`.slice(0, 180),
-    url: a.html_url ?? 'https://github.com/advisories',
-    summary: String(a.description ?? a.summary ?? '').slice(0, 340),
-    source: 'GitHub Advisories',
-    category: 'Security',
-    tags: [a.ghsa_id, a.cve_id, a.severity].filter(Boolean),
-    points: sevPoints[a.severity] ?? 40,
-    publishedAt: iso(a.published_at),
-  }));
+  return (data ?? []).map((a) => {
+    const title = `${a.ghsa_id}${a.cve_id ? ` (${a.cve_id})` : ''} — ${a.summary ?? 'Advisory'}`.slice(0, 180);
+    const summary = String(a.description ?? a.summary ?? '').slice(0, 340);
+    return {
+      id: `ghsa-${a.ghsa_id}`,
+      title,
+      url: a.html_url ?? 'https://github.com/advisories',
+      summary,
+      source: 'GitHub Advisories',
+      category: 'Security',
+      region: routeRegion(`${title} ${summary}`),
+      tags: [a.ghsa_id, a.cve_id, a.severity].filter(Boolean),
+      points: sevPoints[a.severity] ?? 40,
+      publishedAt: iso(a.published_at),
+    };
+  });
 });
 
 await collect('hf-models', async () => {
@@ -353,6 +590,7 @@ await collect('hf-models', async () => {
     summary: [m.pipeline_tag, m.downloads ? `${Number(m.downloads).toLocaleString()} downloads` : null, m.likes ? `${Number(m.likes).toLocaleString()} likes` : null].filter(Boolean).join(' · '),
     source: 'HF Models',
     category: 'AI',
+    region: routeRegion(String(m.id ?? '')),
     tags: m.pipeline_tag ? [m.pipeline_tag] : [],
     points: m.likes ?? 0,
     publishedAt: iso(m.createdAt ?? m.lastModified),
@@ -363,17 +601,16 @@ await collect('hf-papers', async () => {
   const data = await fetchJson(
     'https://huggingface.co/api/papers?sort=publishedAt&direction=-1&limit=10'
   );
-  return (data ?? []).map((p) => ({
+  return (data ?? []).map((p) => routed({
     id: `hf-paper-${p.id}`,
     title: p.title ?? p.id,
     url: `https://huggingface.co/papers/${p.id}`,
     summary: stripHtml(p.summary ?? '').slice(0, 300),
     source: 'HF Papers',
-    category: 'AI',
     tags: ['paper'],
     points: p.upvotes ?? 0,
     publishedAt: iso(p.publishedAt),
-  }));
+  }, 'AI'));
 });
 
 await collect('devto-latest', async () => {
@@ -424,6 +661,26 @@ await collect('github-trending-repos', async () => {
   }, 'Industry'));
 });
 
+await collect('github-indonesia-repos', async () => {
+  const since = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10);
+  const q = encodeURIComponent(`created:>=${since} stars:>=20 indonesia`);
+  const data = await fetchJson(
+    `https://api.github.com/search/repositories?q=${q}&sort=stars&order=desc&per_page=12`,
+    ghHeaders
+  );
+  return (data.items ?? []).map((r) => routed({
+    id: `gh-${r.full_name}`,
+    title: r.full_name,
+    url: r.html_url,
+    summary: String(r.description ?? '').slice(0, 300),
+    source: 'GitHub Indonesia',
+    region: 'Indonesia',
+    tags: Array.isArray(r.topics) ? r.topics.slice(0, 4) : [],
+    points: r.stargazers_count ?? 0,
+    publishedAt: iso(r.created_at),
+  }, 'Industry'));
+});
+
 await collect('npm-recent', async () => {
   const cutoff = Date.now() - 21 * 86_400_000;
   const seen = new Set();
@@ -456,47 +713,46 @@ await collect('npm-recent', async () => {
 
 await collect('remoteok-jobs', async () => {
   const data = await fetchJson('https://remoteok.com/api');
-  return (data ?? [])
-    .filter((j) => j.position)
-    .slice(0, 12)
-    .map((j) => ({
+  const out = [];
+  for (const j of (data ?? []).filter((x) => x.position).slice(0, 12)) {
+    const item = {
       id: `remoteok-${j.id ?? j.url}`,
       title: `${j.position} @ ${j.company ?? ''}`.trim().slice(0, 180),
       url: j.url || j.apply_url || 'https://remoteok.com',
       summary: [j.location || 'Remote', ...(j.tags ?? []).slice(0, 3)].join(' · '),
       source: 'RemoteOK',
-      category: 'Job',
       tags: (j.tags ?? []).slice(0, 4),
       publishedAt: iso(j.date),
-    }));
+    };
+    out.push(routed(item, 'Job'));
+  }
+  return out;
 });
 
 await collect('arbeitnow-jobs', async () => {
   const data = await fetchJson('https://www.arbeitnow.com/api/job-board-api?page=1');
-  return (data.data ?? []).slice(0, 12).map((j) => ({
+  return (data.data ?? []).slice(0, 12).map((j) => routed({
     id: `arbeitnow-${j.slug ?? j.url}`,
     title: `${j.title ?? ''} @ ${j.company_name ?? ''}`.trim().slice(0, 180),
     url: j.url ?? 'https://www.arbeitnow.com',
     summary: [j.location || 'Remote', ...(j.tags ?? []).slice(0, 3)].join(' · '),
     source: 'Arbeitnow',
-    category: 'Job',
     tags: (j.tags ?? []).slice(0, 4),
     publishedAt: iso(j.created_at),
-  }));
+  }, 'Job'));
 });
 
 await collect('jobicy-jobs', async () => {
   const data = await fetchJson('https://jobicy.com/api/jobs?count=15');
-  return (data.jobs ?? []).map((j) => ({
+  return (data.jobs ?? []).map((j) => routed({
     id: `jobicy-${j.jobId ?? j.jobSlug ?? j.jobTitle}`,
     title: `${j.jobTitle ?? ''} @ ${j.companyName ?? ''}`.trim().slice(0, 180),
     url: j.jobLink ?? j.url ?? 'https://jobicy.com',
     summary: [j.jobGeo || 'Remote', ...(Array.isArray(j.jobTags) ? j.jobTags.slice(0, 3) : [])].join(' · '),
     source: 'Jobicy',
-    category: 'Job',
     tags: Array.isArray(j.jobTags) ? j.jobTags.slice(0, 4) : [],
     publishedAt: iso(j.pubDateISO ?? j.pubDate),
-  }));
+  }, 'Job'));
 });
 
 await collect('openrouter-new-models', async () => {
@@ -516,6 +772,7 @@ await collect('openrouter-new-models', async () => {
       ].filter(Boolean).join(' · '),
       source: 'OpenRouter',
       category: 'AI',
+      region: routeRegion(String(m.name ?? m.id ?? '')),
       publishedAt: iso(m.created * 1000),
     }));
 });
@@ -549,16 +806,15 @@ await collect('pypi-recent', async () => {
     if (seen.has(name)) continue;
     seen.add(name);
     const aiHint = /(^|[-_])(ai|llm|ml|agent|gpt|transformer)/i.test(name);
-    out.push({
+    out.push(routed({
       id: `pypi-${name}`,
       title: `${name} ${m[2]}`,
       url: item.link || `https://pypi.org/project/${name}/`,
       summary: 'Stable PyPI release',
       source: 'PyPI RSS',
-      category: aiHint ? 'AI' : 'Industry',
       tags: aiHint ? ['PyPI'] : [],
       publishedAt: iso(item.pubDate),
-    });
+    }, aiHint ? 'AI' : 'Industry'));
     if (out.length >= 10) break;
   }
   return out;
@@ -602,6 +858,7 @@ await collect('crypto-movers', async () => {
     summary: `Binance Vision 24h ticker · ${r.sym} momentum ${r.pct >= 0 ? 'up' : 'down'} ${Math.abs(r.pct).toFixed(1)}%`,
     source: 'Binance',
     category: 'Money',
+    region: 'Worldwide',
     tags: ['crypto', r.sym],
     points: Math.round(Math.abs(r.pct) * 10),
     publishedAt: iso(dayStart),
@@ -650,6 +907,7 @@ await collect('sec-filings', async () => {
         summary: `SEC ${form} filed ${dateStr}${rec.reportDate?.[i] ? ` · period ${rec.reportDate[i]}` : ''}`,
         source: 'SEC EDGAR',
         category: 'Money',
+        region: t === 'ARM' ? 'Europe' : 'Americas',
         tags: [form, t],
         points: 120,
         publishedAt: iso(dateStr),
@@ -660,6 +918,51 @@ await collect('sec-filings', async () => {
   if (secOk === 0) throw new Error('SEC blocked all submission requests (HTTP 403)');
   return out;
 });
+
+/* ---------------- stale-fallback for failed sources ---------------- */
+
+const FALLBACK_SOURCES = {
+  'hacker-news-top': (s) => s === 'Hacker News (Firebase)',
+  'hacker-news-frontpage': (s) => s === 'Hacker News (Algolia)',
+  'hn-funding': (s) => s === 'HN Funding',
+  'hn-scholarships': (s) => s === 'HN Scholarships',
+  'hn-indonesia': (s) => s === 'HN Indonesia',
+  'usgs-earthquakes': (s) => s === 'USGS Earthquakes',
+  'cisa-kev': (s) => s === 'CISA KEV',
+  'github-advisories': (s) => s === 'GitHub Advisories',
+  'hf-models': (s) => s === 'HF Models',
+  'hf-papers': (s) => s === 'HF Papers',
+  'devto-latest': (s) => s === 'DEV.to',
+  'lobsters-hottest': (s) => s === 'Lobsters',
+  'github-trending-repos': (s) => s === 'GitHub Trending',
+  'github-indonesia-repos': (s) => s === 'GitHub Indonesia',
+  'npm-recent': (s) => s === 'npm registry',
+  'remoteok-jobs': (s) => s === 'RemoteOK',
+  'arbeitnow-jobs': (s) => s === 'Arbeitnow',
+  'jobicy-jobs': (s) => s === 'Jobicy',
+  'openrouter-new-models': (s) => s === 'OpenRouter',
+  'pypi-recent': (s) => s === 'PyPI RSS',
+  'tldr-ai': (s) => s === 'TLDR AI',
+  'tldr-tech': (s) => s === 'TLDR Tech',
+  'crypto-movers': (s) => s === 'Binance',
+  'sec-filings': (s) => s === 'SEC EDGAR',
+};
+for (const q of ['student discount', 'free credits', 'bug bounty', 'scholarship', 'beasiswa', 'lowongan kerja', 'diskon']) {
+  FALLBACK_SOURCES[`bluesky-${q}`] = (s) => s.startsWith('Bluesky @');
+}
+
+if (prevPayload) {
+  const prevSignals = prevPayload.signals ?? [];
+  for (const { source: name } of errors) {
+    const pred = FALLBACK_SOURCES[name];
+    if (!pred) continue;
+    const stale = prevSignals.filter((s) => pred(s.source ?? '')).slice(0, 12);
+    if (stale.length) {
+      signals.push(...stale);
+      console.log(`[daily] ${name}: FAILED — restored ${stale.length} stale item(s) from previous snapshot`);
+    }
+  }
+}
 
 /* ---------------- dedupe (canonical HN id + normalized url|title) ---------------- */
 
@@ -711,6 +1014,13 @@ const deduped = picked
   .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
   .slice(0, CAP);
 
+// Region + confidence backfill for source-authoritative items
+for (const s of deduped) {
+  const text = `${s.title} ${s.summary ?? ''} ${s.source ?? ''}`;
+  if (!s.region) s.region = routeRegion(text);
+  if (typeof s.confidence !== 'number') s.confidence = classifyText(text).confidence;
+}
+
 if (deduped.length === 0) {
   console.error('[daily] FATAL: zero signals collected — refusing to overwrite last good snapshot');
   process.exit(1);
@@ -723,25 +1033,32 @@ function fingerprint(list) {
   return h.toString(16);
 }
 
-const fp = fingerprint(deduped);
-let existing = null;
-try {
-  existing = JSON.parse(await readFile(outFile, 'utf8'));
-} catch {
-  existing = null;
+// Per-source health: consecutive failures persist across runs in meta.health
+const nowIso = new Date().toISOString();
+const health = {};
+for (const sc of sourceCounts) {
+  const failed = errors.some((e) => e.source === sc.name);
+  health[sc.name] = {
+    ok: !failed,
+    count: sc.count,
+    lastOkIso: failed ? (prevHealth[sc.name]?.lastOkIso ?? null) : nowIso,
+    consecutiveFailures: failed ? (prevHealth[sc.name]?.consecutiveFailures ?? 0) + 1 : 0,
+  };
 }
 
-if (existing?.meta?.fingerprint === fp) {
+const fp = fingerprint(deduped);
+
+if (prevPayload?.meta?.fingerprint === fp) {
   console.log(`[daily] signals unchanged (${deduped.length}) — skipping write, no commit needed`);
 } else {
   const payload = {
-    generatedAt: new Date().toISOString(),
+    generatedAt: nowIso,
     count: deduped.length,
     signals: deduped,
-    meta: { errors, sources: sourceCounts, fingerprint: fp },
+    meta: { errors, sources: sourceCounts, health, fingerprint: fp },
   };
   await mkdir(path.dirname(outFile), { recursive: true });
   await writeFile(outFile, JSON.stringify(payload, null, 2) + '\n');
   console.log(`[daily] wrote ${deduped.length} signals -> ${outFile}`);
 }
-if (errors.length) console.log(`[daily] ${errors.length} source(s) failed (see meta.errors)`);
+if (errors.length) console.log(`[daily] ${errors.length} source(s) failed (see meta.errors / meta.health)`);

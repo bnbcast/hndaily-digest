@@ -259,6 +259,11 @@
   .animate-rise {
     animation: rise 0.3s cubic-bezier(0.32, 0.72, 0, 1) both;
   }
+  /* Off-screen posts skip layout/paint until scrolled near (perf) */
+  .post-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 170px;
+  }
   /* Hide scrollbars on horizontally scrolling tab rails */
   .scrollbar-none {
     scrollbar-width: none;

@@ -1,11 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BadgeCheck,
   Bookmark,
   CheckCircle2,
   ExternalLink,
+  Flame,
+  Globe,
+  Hash,
   Heart,
   MessageCircle,
+  Radio,
   Repeat2,
   Search,
   TrendingUp,
@@ -21,7 +25,7 @@ import {
   freshnessBadgeClass,
   getFreshnessInfo,
 } from '../lib/freshness';
-import { classifyText } from '../lib/classify';
+import { classifyText, REGIONS, routeRegion } from '../lib/classify';
 import {
   FEED_STREAMS,
   isEdgeSignal,
@@ -29,7 +33,10 @@ import {
   streamStyle,
   type FeedStream,
 } from '../data/categories';
-import { SocialEmbeds } from './SocialEmbeds';
+// Social oEmbed iframes are heavy — load them lazily, home feed only.
+const SocialEmbeds = lazy(() =>
+  import('./SocialEmbeds').then((m) => ({ default: m.SocialEmbeds }))
+);
 
 interface FeedViewProps {
   signals: SignalItem[];
@@ -125,7 +132,7 @@ function saveIdSet(key: string, ids: Set<string>) {
 }
 
 /**
- * 4096 Router (display side): the catch-all Industry bucket is re-routed by
+ * 8192 Router (display side): the catch-all Industry bucket is re-routed by
  * content classification so every signal surfaces in its true niche feed.
  */
 function effectiveCategory(s: SignalItem): SignalCategory {
@@ -180,6 +187,7 @@ export function FeedView({
   const [verifiedOnly, setVerifiedOnly] = useState(false);
   const [edgeOnly, setEdgeOnly] = useState(false);
   const [freshOnly, setFreshOnly] = useState(false);
+  const [regionFilter, setRegionFilter] = useState<string>('All regions');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
   const [readIds, setReadIds] = useState<Set<string>>(() => loadIdSet(READ_STORAGE_KEY));
@@ -201,7 +209,7 @@ export function FeedView({
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [stream, sortTab, query, verifiedOnly, edgeOnly, freshOnly]);
+  }, [stream, sortTab, query, verifiedOnly, edgeOnly, freshOnly, regionFilter]);
 
   // Jump back to top when switching niche feeds
   useEffect(() => {
@@ -230,12 +238,30 @@ export function FeedView({
     [nodes]
   );
 
-  // Routed category per signal (4096 Router), computed once per snapshot
+  // Routed category per signal (8192 Router), computed once per snapshot
   const effMap = useMemo(() => {
     const map = new Map<string, SignalCategory>();
     for (const s of signals) map.set(s.id, effectiveCategory(s));
     return map;
   }, [signals]);
+
+  // Routed region per signal (8192) — Indonesia/SEA/Asia/…/Worldwide
+  const regionMap = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const s of signals) {
+      map.set(s.id, routeRegion(`${s.title} ${s.summary}`, s.region));
+    }
+    return map;
+  }, [signals]);
+
+  const regionCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const s of signals) {
+      const r = regionMap.get(s.id) ?? 'Worldwide';
+      counts.set(r, (counts.get(r) ?? 0) + 1);
+    }
+    return counts;
+  }, [signals, regionMap]);
 
   // Per-stream totals + unread (Edge overlaps niches; totals are per-stream)
   const streamStats = useMemo(() => {
@@ -286,6 +312,11 @@ export function FeedView({
     const list = signals.filter((s) => {
       const eff = effMap.get(s.id) ?? effectiveCategory(s);
       if (!matchesStream(s, stream, eff)) return false;
+      if (
+        regionFilter !== 'All regions' &&
+        (regionMap.get(s.id) ?? 'Worldwide') !== regionFilter
+      )
+        return false;
       if (verifiedOnly && s.status !== 'Verified') return false;
       if (edgeOnly && !isEdgeSignal(s)) return false;
       if (freshOnly && Date.now() - new Date(s.createdAtIso).getTime() > 24 * 60 * 60 * 1000)
@@ -306,7 +337,7 @@ export function FeedView({
       (a, b) =>
         new Date(b.createdAtIso).getTime() - new Date(a.createdAtIso).getTime()
     );
-  }, [signals, stream, sortTab, query, nodeMap, freshOnly, verifiedOnly, edgeOnly, effMap]);
+  }, [signals, stream, sortTab, query, nodeMap, freshOnly, verifiedOnly, edgeOnly, effMap, regionFilter, regionMap]);
 
   const visible = feedSignals.slice(0, visibleCount);
 
@@ -326,6 +357,64 @@ export function FeedView({
     );
     return { total: inStream.length, fresh24, sources, newest };
   }, [signals, stream, effMap]);
+
+  // Right-rail insight widgets (fill the wide-screen side space)
+  const freshNow = useMemo(() => {
+    const hourAgo = Date.now() - 3_600_000;
+    const fresh = signals.filter(
+      (s) => new Date(s.createdAtIso).getTime() >= hourAgo
+    );
+    const pool =
+      fresh.length >= 3
+        ? fresh
+        : [...signals].sort(
+            (a, b) =>
+              new Date(b.createdAtIso).getTime() -
+              new Date(a.createdAtIso).getTime()
+          );
+    return pool.slice(0, 5);
+  }, [signals]);
+
+  const topSources = useMemo(() => {
+    const counts = new Map<string, number>();
+    const dayAgo = Date.now() - 24 * 3_600_000;
+    for (const s of signals) {
+      if (new Date(s.createdAtIso).getTime() >= dayAgo) {
+        counts.set(s.sourceNodeId, (counts.get(s.sourceNodeId) ?? 0) + 1);
+      }
+    }
+    return Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6)
+      .map(([id, count]) => ({ node: nodeMap.get(id), count }));
+  }, [signals, nodeMap]);
+
+  const trendingTags = useMemo(() => {
+    const counts = new Map<string, number>();
+    const weekAgo = Date.now() - 7 * 86_400_000;
+    for (const s of signals) {
+      if (new Date(s.createdAtIso).getTime() < weekAgo) continue;
+      for (const t of s.tags ?? []) counts.set(t, (counts.get(t) ?? 0) + 1);
+    }
+    return Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 8);
+  }, [signals]);
+
+  const edgeNow = useMemo(
+    () => signals.filter((s) => isEdgeSignal(s)).slice(0, 3),
+    [signals]
+  );
+
+  const routedToday = useMemo(
+    () =>
+      signals.filter(
+        (s) =>
+          effMap.get(s.id) !== s.category &&
+          Date.now() - new Date(s.createdAtIso).getTime() <= 86_400_000
+      ).length,
+    [signals, effMap]
+  );
 
   // Seamless scroll: load the next page as the sentinel enters the viewport
   useEffect(() => {
@@ -408,12 +497,101 @@ export function FeedView({
     'inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors cursor-pointer';
 
   return (
-    <div className="mx-auto w-full max-w-[640px] border-x border-separator bg-surface">
+    <div className="mx-auto w-full max-w-[1400px] items-start xl:grid xl:grid-cols-[minmax(0,1fr)_320px] xl:gap-6 2xl:grid-cols-[220px_minmax(0,1fr)_320px]">
+      {/* Left rail — niche index (fills the left void on wide screens) */}
+      <aside
+        className="sticky top-[68px] hidden space-y-4 2xl:block"
+        aria-label="Niche index"
+      >
+        <nav
+          className="rounded-[16px] border border-separator bg-surface p-2"
+          aria-label="Niche feeds"
+        >
+          <div className="px-2 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-wide text-tertiary">
+            Niches
+          </div>
+          <div className="space-y-0.5">
+            {FEED_STREAMS.map((id) => {
+              const style = streamStyle(id);
+              const Icon = style.icon;
+              const active = stream === id;
+              const unread = streamStats.unread.get(id) ?? 0;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => selectStream(id)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[13px] transition-colors ${
+                    active
+                      ? 'bg-selected font-semibold text-label'
+                      : 'text-secondary hover:bg-fill hover:text-label'
+                  }`}
+                >
+                  <Icon
+                    className={`h-[18px] w-[18px] shrink-0 ${active ? 'text-accent' : ''}`}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                  <span className="truncate">{style.short}</span>
+                  <span className="ml-auto text-[11px] tabular-nums text-tertiary">
+                    {streamStats.counts.get(id) ?? 0}
+                  </span>
+                  {unread > 0 && (
+                    <span
+                      aria-label={`${unread} unread`}
+                      className="rounded-full bg-sysred px-1.5 py-px text-[10px] font-bold tabular-nums leading-4 text-white"
+                    >
+                      {unread > 99 ? '99+' : unread}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+        <div className="rounded-[16px] border border-separator bg-surface p-4">
+          <div className="flex items-center gap-1.5 text-[13px] font-bold text-label">
+            <Zap className="h-4 w-4 text-sysorange" aria-hidden="true" />
+            8192 Router
+          </div>
+          <p className="mt-1.5 text-[12px] leading-relaxed text-secondary">
+            Every signal is auto-filed into its niche by content — nothing
+            is sorted manually.
+          </p>
+          <p className="mt-2 text-[12px] tabular-nums text-tertiary">
+            {routedToday} re-routed in the last 24h · {signals.length} total
+            signals
+          </p>
+        </div>
+        <div className="rounded-[16px] border border-separator bg-surface p-4">
+          <div className="flex items-center gap-1.5 text-[13px] font-bold text-label">
+            <span
+              aria-hidden="true"
+              className={`h-2 w-2 rounded-full ${isPolling ? 'bg-sysorange animate-pulse' : 'bg-sysgreen'}`}
+            />
+            Live polling
+          </div>
+          <p className="mt-1.5 text-[12px] leading-relaxed text-secondary">
+            {isPolling
+              ? 'Polling live feeds now…'
+              : lastCycleIso
+                ? `Last check ${formatRelative(lastCycleIso)} ago`
+                : 'Waiting for first check…'}
+          </p>
+          <p className="mt-1 text-[12px] tabular-nums text-tertiary">
+            {nodes.length} sources · browser-direct + 30m cron
+          </p>
+        </div>
+      </aside>
+
+      {/* Center feed column */}
+      <div className="mx-auto min-w-0 w-full max-w-[720px] border-x border-separator bg-surface xl:mx-0 xl:justify-self-center 2xl:max-w-none">
       {/* Sticky niche tabs — each tab is its own feed */}
       <div className="material-toolbar sticky top-[52px] z-20 border-b border-separator">
         <div
           role="tablist"
-          aria-label="Niche feeds (4096 Router)"
+          aria-label="Niche feeds (8192 Router)"
           className="scrollbar-none flex overflow-x-auto px-2"
         >
           {FEED_STREAMS.map((id) => {
@@ -459,7 +637,7 @@ export function FeedView({
         </div>
       </div>
 
-      {/* New posts pill (appears when the 4096 Router drops fresh intel here) */}
+      {/* New posts pill (appears when the 8192 Router drops fresh intel here) */}
       {newIds.size > 0 && (
         <div className="flex justify-center border-b border-separator px-4 py-2 animate-rise">
           <button
@@ -523,7 +701,7 @@ export function FeedView({
               title="Every signal is auto-sorted into its niche — nothing is filed manually"
             >
               <Zap className="h-3 w-3" aria-hidden="true" />
-              4096 Router
+              8192 Router
             </span>
           </div>
           <p className="mt-1 text-[14px] leading-relaxed text-secondary">
@@ -626,12 +804,41 @@ export function FeedView({
             Fresh only · 24h
           </button>
         </div>
+        <div
+          className="flex items-center gap-1.5 overflow-x-auto pb-0.5"
+          aria-label="Filter by region"
+        >
+          <Globe className="h-3.5 w-3.5 shrink-0 text-tertiary" aria-hidden="true" />
+          {(['All regions', ...REGIONS] as string[]).map((r) => {
+            const count =
+              r === 'All regions' ? signals.length : (regionCounts.get(r) ?? 0);
+            if (r !== 'All regions' && count === 0) return null;
+            const active = regionFilter === r;
+            return (
+              <button
+                key={r}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setRegionFilter(r)}
+                className={`${chipToggle} ${
+                  active
+                    ? 'bg-accent text-white'
+                    : 'bg-fill text-secondary hover:text-label'
+                }`}
+              >
+                {r} · {count}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Live embeds (X / Threads / IG / FB) — home feed only */}
       {stream === 'All' && (
         <div className="border-b border-separator px-4 py-3">
-          <SocialEmbeds />
+          <Suspense fallback={null}>
+            <SocialEmbeds />
+          </Suspense>
         </div>
       )}
 
@@ -644,7 +851,7 @@ export function FeedView({
           <p className="mx-auto mt-1.5 max-w-sm text-[14px] leading-relaxed text-secondary">
             {signals.length === 0
               ? 'Live feeds are polling — the first signals will stream in here automatically.'
-              : 'The 4096 Router files new intel here the moment it matches this niche. Try another tab or clear filters.'}
+              : 'The 8192 Router files new intel here the moment it matches this niche. Try another tab or clear filters.'}
           </p>
         </div>
       ) : (
@@ -671,7 +878,7 @@ export function FeedView({
                 if ((e.target as HTMLElement).closest('button, a, input, textarea, select')) return;
                 toggleExpanded(sig.id);
               }}
-              className={`cursor-pointer border-b border-separator px-4 py-3 transition-colors hover:bg-fill/40 ${
+              className={`post-card cursor-pointer border-b border-separator px-4 py-3 transition-colors hover:bg-fill/40 ${
                 fresh.isStale ? 'opacity-75' : ''
               } ${isNew ? 'animate-rise bg-accent/5' : ''}`}
             >
@@ -739,11 +946,14 @@ export function FeedView({
                     )}
                   </div>
                   <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 truncate text-[13px] text-tertiary">
-                    <span className={`shrink-0 rounded-full px-1.5 py-px text-[10px] font-semibold ${effStyle.chipClass}`}>
+                    <span
+                      title={`8192 Router → ${effStyle.short}${sig.routeConfidence ? ` · ${Math.round(sig.routeConfidence * 100)}% confidence` : ''}`}
+                      className={`shrink-0 rounded-full px-1.5 py-px text-[10px] font-semibold ${effStyle.chipClass}`}
+                    >
                       {effStyle.short}
                     </span>
                     <span>
-                      {sig.region} · {totalSources}{' '}
+                      {regionMap.get(sig.id) ?? sig.region} · {totalSources}{' '}
                       {totalSources === 1 ? 'source' : 'sources'}
                     </span>
                     {source && <span>· Grade {source.reliability}{sig.credibility}</span>}
@@ -758,7 +968,7 @@ export function FeedView({
                     )}
                     {eff !== sig.category && (
                       <span className="font-medium text-sysorange" title="Auto-routed out of the Industry catch-all by content">
-                        4096 routed
+                        8192 routed
                       </span>
                     )}
                     {isEdgeSignal(sig) && (
@@ -965,12 +1175,136 @@ export function FeedView({
           <button
             type="button"
             onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-            className="rounded-full border border-separator bg-surface px-5 py-2.5 text-[14px] font-bold text-accent transition-colors hover:bg-accent/10 cursor-pointer"
+            className="rounded-full border border-separator bg-surface px-5 py-2.5 text-[14px] font-bold text-accent transition-colors hover:bg-accent-hover cursor-pointer"
           >
             Show more · {feedSignals.length - visibleCount} remaining
           </button>
         </div>
       )}
+      </div>
+
+      {/* Right rail — live insights (fills the right void on wide screens) */}
+      <aside
+        className="sticky top-[68px] hidden space-y-4 xl:block"
+        aria-label="Feed insights"
+      >
+        <section className="rounded-[16px] border border-separator bg-surface p-4">
+          <h2 className="flex items-center gap-1.5 text-[13px] font-bold text-label">
+            <Flame className="h-4 w-4 text-sysorange" aria-hidden="true" />
+            Fresh right now
+          </h2>
+          <div className="mt-2 space-y-1">
+            {freshNow.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => onJumpToSignal(s.id)}
+                className="block w-full cursor-pointer rounded-[10px] px-2 py-1.5 text-left transition-colors hover:bg-fill"
+              >
+                <span className="block truncate text-[13px] font-medium text-label">
+                  {s.title}
+                </span>
+                <span className="block truncate text-[11px] text-tertiary">
+                  {nodeMap.get(s.sourceNodeId)?.codename ?? 'Source'} ·{' '}
+                  {formatRelative(s.createdAtIso)} ·{' '}
+                  {streamStyle(effMap.get(s.id) ?? effectiveCategory(s)).short}
+                </span>
+              </button>
+            ))}
+            {freshNow.length === 0 && (
+              <p className="text-[12px] text-tertiary">
+                Polling for fresh signals…
+              </p>
+            )}
+          </div>
+        </section>
+
+        {topSources.length > 0 && (
+          <section className="rounded-[16px] border border-separator bg-surface p-4">
+            <h2 className="flex items-center gap-1.5 text-[13px] font-bold text-label">
+              <Radio className="h-4 w-4 text-accent" aria-hidden="true" />
+              Top sources · 24h
+            </h2>
+            <div className="mt-2 space-y-0.5">
+              {topSources.map(({ node, count }) =>
+                node ? (
+                  <button
+                    key={node.id}
+                    type="button"
+                    onClick={() => setQuery(node.codename)}
+                    className="flex w-full cursor-pointer items-center gap-2 rounded-[10px] px-2 py-1.5 text-left text-[13px] transition-colors hover:bg-fill"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${avatarStyle(node.codename)}`}
+                    >
+                      {initialsOf(node.codename)}
+                    </span>
+                    <span className="min-w-0 flex-1 truncate font-medium text-label">
+                      {node.codename}
+                    </span>
+                    <span className="text-[11px] tabular-nums text-tertiary">
+                      Grade {node.reliability}
+                    </span>
+                    <span className="rounded-full bg-fill px-2 py-px text-[11px] font-semibold tabular-nums text-secondary">
+                      {count}
+                    </span>
+                  </button>
+                ) : null
+              )}
+            </div>
+          </section>
+        )}
+
+        {trendingTags.length > 0 && (
+          <section className="rounded-[16px] border border-separator bg-surface p-4">
+            <h2 className="flex items-center gap-1.5 text-[13px] font-bold text-label">
+              <Hash className="h-4 w-4 text-accent" aria-hidden="true" />
+              Trending tags
+            </h2>
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {trendingTags.map(([tag, count]) => (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => setQuery(tag)}
+                  className="cursor-pointer rounded-full bg-fill px-2.5 py-1 text-[12px] font-medium text-secondary transition-colors hover:text-accent"
+                >
+                  #{tag}{' '}
+                  <span className="tabular-nums text-tertiary">{count}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {edgeNow.length > 0 && (
+          <section className="rounded-[16px] border border-separator bg-surface p-4">
+            <h2 className="flex items-center gap-1.5 text-[13px] font-bold text-label">
+              <Zap className="h-4 w-4 text-sysorange" aria-hidden="true" />
+              Latest edge hits
+            </h2>
+            <div className="mt-2 space-y-1">
+              {edgeNow.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => onJumpToSignal(s.id)}
+                  className="block w-full cursor-pointer rounded-[10px] px-2 py-1.5 text-left transition-colors hover:bg-fill"
+                >
+                  <span className="block truncate text-[13px] font-medium text-label">
+                    {s.title}
+                  </span>
+                  <span className="block truncate text-[11px] font-medium text-sysorange">
+                    ★ {s.edgeMatch ?? (s.autoMatchedKeywords ?? [])[0] ?? 'Edge'} ·{' '}
+                    {formatRelative(s.createdAtIso)}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+      </aside>
     </div>
   );
 }

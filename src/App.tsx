@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   ChevronRight,
   Layers,
@@ -13,7 +21,7 @@ import {
   SlidersHorizontal,
   Sun,
 } from 'lucide-react';
-import { classifyText, matchedKeywords } from './lib/classify';
+import { classifyText, matchedKeywords, routeRegion } from './lib/classify';
 import {
   fetchArbeitnowJobs,
   fetchBlueskySearch,
@@ -28,7 +36,6 @@ import {
   fetchOpenRouterNewModels,
   fetchPypiRecentReleases,
   fetchRemoteOkJobs,
-  fetchTldrFeed,
   fetchUsgsEarthquakes,
   type LiveItem,
 } from './lib/freeLiveFeeds';
@@ -39,11 +46,23 @@ import {
 } from './data/categories';
 import { CommandPalette } from './components/CommandPalette';
 import { FeedView } from './components/FeedView';
-import { DigestView } from './components/DigestView';
 import { LogSignalModal } from './components/LogSignalModal';
 import { useSheet } from './components/ui/useSheet';
-import { SignalDeskView } from './components/SignalDeskView';
-import { StackPlannerView } from './components/StackPlannerView';
+
+// Heavy secondary views load on demand — the default Feed paint stays lean.
+const DigestView = lazy(() =>
+  import('./components/DigestView').then((m) => ({ default: m.DigestView }))
+);
+const SignalDeskView = lazy(() =>
+  import('./components/SignalDeskView').then((m) => ({
+    default: m.SignalDeskView,
+  }))
+);
+const StackPlannerView = lazy(() =>
+  import('./components/StackPlannerView').then((m) => ({
+    default: m.StackPlannerView,
+  }))
+);
 import { buildBlueprintMarkdown } from './data/haoBlueprintData';
 import {
   AlertFormat,
@@ -107,6 +126,8 @@ interface DailyJsonSignal {
   points?: number;
   comments?: number;
   tags?: string[];
+  region?: string;
+  confidence?: number;
   publishedAt?: string;
 }
 
@@ -196,10 +217,11 @@ async function buildStaticSnapshot(
       const hash = await sha256Hex(`${s.url ?? ''}|${s.id}|${s.title}`);
       const text = `${s.title} ${s.summary ?? ''}`;
       const cls = classifyText(text);
+      const region = routeRegion(text, s.region);
       const declared = STATIC_CATEGORIES.has(s.category ?? '')
         ? (s.category as SignalItem['category'])
         : undefined;
-      // 4096 Router: source-declared niche wins unless it's the catch-all,
+      // 8192 Router: source-declared niche wins unless it's the catch-all,
       // in which case the classifier auto-routes by content.
       const category =
         declared && declared !== 'Industry' ? declared : cls.category;
@@ -224,10 +246,11 @@ async function buildStaticSnapshot(
         reliability: 'B',
         credibility: 3,
         linkedDossierId: null,
-        region: 'Global',
+        region,
         createdAtIso: s.publishedAt ?? data.generatedAt ?? new Date().toISOString(),
         autoMatchedKeywords: autoMatched.length ? autoMatched : undefined,
         edgeMatch: autoMatched[0],
+        routeConfidence: cls.confidence > 0 ? cls.confidence : undefined,
         tags,
         points: points || undefined,
         comments: s.comments,
@@ -273,7 +296,7 @@ function isActionableBluesky(title: string, fullText: string): boolean {
 
 /**
  * Merge browser-polled live items into a snapshot (static/Pages mode).
- * The 4096 Router auto-assigns each item's niche: a source-declared
+ * The 8192 Router auto-assigns each item's niche: a source-declared
  * category wins unless it's the Industry catch-all, in which case the
  * content classifier decides. Users never sort anything manually.
  */
@@ -298,7 +321,7 @@ async function mergeLiveItems(
       codename: sourceName.slice(0, 64),
       kind: 'Open Registry',
       region: 'Always-On Bot',
-      channel: 'Browser live poll (4096 Router)',
+      channel: 'Browser live poll (8192 Router)',
       defaultCategory: 'Industry',
       reliability: 'B',
       verifiedCount: 0,
@@ -342,6 +365,7 @@ async function mergeLiveItems(
     dedupeKeys.forEach((k) => batchKeys.add(k));
 
     const cls = classifyText(text);
+    const region = routeRegion(text, item.region);
     const declared =
       item.category && STATIC_CATEGORIES.has(item.category)
         ? (item.category as SignalItem['category'])
@@ -375,10 +399,11 @@ async function mergeLiveItems(
       reliability: 'B',
       credibility: 3,
       linkedDossierId: null,
-      region: 'Global',
+      region,
       createdAtIso: publishedAt,
       autoMatchedKeywords: autoMatched.length ? autoMatched : undefined,
       edgeMatch: autoMatched[0],
+        routeConfidence: cls.confidence > 0 ? cls.confidence : undefined,
       tags,
       points: points || undefined,
       comments: item.comments,
@@ -441,6 +466,10 @@ export default function App() {
   const staticInflightRef = useRef(false);
   const lastHeavyRef = useRef(0);
   const lastOrRef = useRef(0);
+  // Per-source circuit breaker state for the browser poller: sources that
+  // fail back off exponentially instead of hammering rate limits.
+  const sourceCooldownRef = useRef(new Map<string, number>());
+  const sourceFailStreakRef = useRef(new Map<string, number>());
 
   // Theme (system / light / dark), persisted; index.html boot script applies
   // the stored choice before first paint to avoid a flash.
@@ -485,7 +514,7 @@ export default function App() {
 
   /**
    * Static-mode (GitHub Pages) live poll: refetch daily.json (kept fresh by
-   * the 30-min cron) + browser-direct CORS feeds, merge with 4096 routing.
+   * the 30-min cron) + browser-direct CORS feeds, merge with 8192 routing.
    * Light sources every ~90s; heavy (GitHub/HF/npm/jobs) >= 15 min;
    * OpenRouter's large catalog >= 45 min (invite-friendly cadences).
    */
@@ -519,6 +548,22 @@ export default function App() {
       if (!base) {
         if (!prev) return { added: 0, failures: 1 };
         base = prev;
+      } else if (prev && prev.signals.length > 0) {
+        // Union with the previous snapshot: a source hiccup this cycle never
+        // blanks items fetched successfully last cycle (near-zero-error goal).
+        const byHash = new Map<string, SignalItem>();
+        for (const s of [...base.signals, ...prev.signals]) {
+          if (!byHash.has(s.contentHash)) byHash.set(s.contentHash, s);
+        }
+        const nodeById = new Map<string, IntelligenceNode>();
+        for (const n of [...base.nodes, ...prev.nodes]) {
+          if (!nodeById.has(n.id)) nodeById.set(n.id, n);
+        }
+        base = {
+          ...base,
+          signals: [...byHash.values()],
+          nodes: [...nodeById.values()],
+        };
       }
       const now = Date.now();
       const heavyDue = now - lastHeavyRef.current >= 15 * 60_000;
@@ -526,51 +571,73 @@ export default function App() {
       const orDue = now - lastOrRef.current >= 45 * 60_000;
       if (orDue) lastOrRef.current = now;
 
-      const tasks: Array<Promise<LiveItem[]>> = [
-        fetchHnFrontPage(10),
-        fetchHnTopStories(15),
-        fetchUsgsEarthquakes('2.5'),
-        fetchDevToLatest(15),
-        ...keywords.slice(0, 5).map((k) =>
-          fetchBlueskySearch(k, 5).then(
-            (posts): LiveItem[] =>
-              posts.map((p) => ({
-                source: `Bluesky @${p.author}`,
-                externalId: p.externalId,
-                title: p.text.split('\n')[0].slice(0, 180),
-                summary: p.text.slice(0, 340),
-                link: p.link,
-                publishedAtIso: p.publishedAtIso,
-                points: p.likes,
-                category: 'Deal',
-              }))
-          )
-        ),
+      const bskySearch = (q: string, cat: string): Promise<LiveItem[]> =>
+        fetchBlueskySearch(q, 5).then(
+          (posts): LiveItem[] =>
+            posts.map((p) => ({
+              source: `Bluesky @${p.author}`,
+              externalId: p.externalId,
+              title: p.text.split('\n')[0].slice(0, 180),
+              summary: p.text.slice(0, 340),
+              link: p.link,
+              publishedAtIso: p.publishedAtIso,
+              points: p.likes,
+              category: cat,
+            }))
+        );
+
+      type PollTask = { name: string; run: () => Promise<LiveItem[]> };
+      const tasks: PollTask[] = [
+        { name: 'hn-front', run: () => fetchHnFrontPage(10) },
+        { name: 'hn-top', run: () => fetchHnTopStories(15) },
+        { name: 'usgs', run: () => fetchUsgsEarthquakes('2.5') },
+        { name: 'devto', run: () => fetchDevToLatest(15) },
+        ...keywords
+          .slice(0, 5)
+          .map((k) => ({ name: `bsky:${k}`, run: () => bskySearch(k, 'Deal') })),
+        { name: 'bsky:beasiswa', run: () => bskySearch('beasiswa', 'Education') },
+        { name: 'bsky:lowongan', run: () => bskySearch('lowongan kerja', 'Job') },
+        { name: 'bsky:diskon', run: () => bskySearch('diskon', 'Deal') },
       ];
       if (heavyDue) {
         tasks.push(
-          fetchGithubTrendingRepos(15),
-          fetchGithubAdvisories(12),
-          fetchHuggingFaceTrending('models', 12),
-          fetchHuggingFaceTrending('papers', 10),
-          fetchNpmRecentPackages(12),
-          fetchPypiRecentReleases(10),
-          fetchRemoteOkJobs(12),
-          fetchArbeitnowJobs(12),
-          fetchCryptoMovers(),
-          fetchTldrFeed('ai', 8),
-          fetchTldrFeed('tech', 8)
+          { name: 'github-repos', run: () => fetchGithubTrendingRepos(15) },
+          { name: 'github-advisories', run: () => fetchGithubAdvisories(12) },
+          { name: 'hf-models', run: () => fetchHuggingFaceTrending('models', 12) },
+          { name: 'hf-papers', run: () => fetchHuggingFaceTrending('papers', 10) },
+          { name: 'npm', run: () => fetchNpmRecentPackages(12) },
+          { name: 'pypi', run: () => fetchPypiRecentReleases(10) },
+          { name: 'remoteok', run: () => fetchRemoteOkJobs(12) },
+          { name: 'arbeitnow', run: () => fetchArbeitnowJobs(12) },
+          { name: 'binance', run: () => fetchCryptoMovers() }
         );
       }
-      if (orDue) tasks.push(fetchOpenRouterNewModels(10));
+      if (orDue) {
+        tasks.push({ name: 'openrouter', run: () => fetchOpenRouterNewModels(10) });
+      }
 
-      const settled = await Promise.allSettled(tasks);
+      // Circuit breaker: sources in cooldown are skipped; failures back off
+      // exponentially (90s → 15m cap) so a dying source costs ~0 requests.
+      const runnable = tasks.filter(
+        (t) => (sourceCooldownRef.current.get(t.name) ?? 0) <= now
+      );
+      const settled = await Promise.allSettled(runnable.map((t) => t.run()));
       const live: LiveItem[] = [];
       let failures = 0;
-      for (const r of settled) {
-        if (r.status === 'fulfilled') live.push(...r.value);
-        else failures += 1;
-      }
+      settled.forEach((r, i) => {
+        const name = runnable[i].name;
+        if (r.status === 'fulfilled') {
+          live.push(...r.value);
+          sourceCooldownRef.current.delete(name);
+          sourceFailStreakRef.current.delete(name);
+        } else {
+          failures += 1;
+          const streak = (sourceFailStreakRef.current.get(name) ?? 0) + 1;
+          sourceFailStreakRef.current.set(name, streak);
+          const cooldown = Math.min(90_000 * 2 ** (streak - 1), 15 * 60_000);
+          sourceCooldownRef.current.set(name, now + cooldown);
+        }
+      });
       const { state, added } = await mergeLiveItems(base, live, keywords);
       staticCycleRef.current = (prev?.poller.totalCycles ?? 0) + 1;
       setSnapshot({
@@ -620,10 +687,13 @@ export default function App() {
       if (!document.hidden) void runStaticPoll();
     };
     document.addEventListener('visibilitychange', onVis);
+    const onOnline = () => void runStaticPoll();
+    window.addEventListener('online', onOnline);
     return () => {
       alive = false;
       if (timer) window.clearTimeout(timer);
       document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('online', onOnline);
     };
   }, [staticMode, runStaticPoll]);
 
@@ -655,6 +725,12 @@ export default function App() {
 
     apiJson<WorkspaceSnapshot>('/api/state')
       .then((data) => {
+        // SPA-fallback hosts (vite preview, some static hosts) answer
+        // /api/state with 200 index.html — treat shapeless payloads as
+        // "no live server" and fall through to the static snapshot.
+        if (!data || !Array.isArray(data.signals) || !data.poller) {
+          throw new Error('Invalid /api/state payload — static fallback');
+        }
         if (active) {
           setSnapshot(data);
           setLoadError(null);
@@ -711,7 +787,7 @@ export default function App() {
     [snapshot]
   );
 
-  // Per-niche counts using routed (4096) categories — Industry catch-all
+  // Per-niche counts using routed (8192) categories — Industry catch-all
   // items are re-routed by content classifier for display.
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -730,7 +806,7 @@ export default function App() {
       const r = await runStaticPoll();
       showToast(
         r.added > 0
-          ? `Live poll · ${r.added} new signal${r.added === 1 ? '' : 's'} routed by 4096.`
+          ? `Live poll · ${r.added} new signal${r.added === 1 ? '' : 's'} routed by 8192.`
           : r.failures >= 8
             ? 'Live poll finished with source errors.'
             : 'Live feeds checked — no new signals.'
@@ -1039,7 +1115,7 @@ export default function App() {
           codename: 'Field-Desk',
           category: 'Deal',
           priority: 'High',
-          region: 'Global',
+          region: 'Worldwide',
         }),
       });
       const body = await res.json();
@@ -1381,10 +1457,10 @@ export default function App() {
             </div>
           ))}
 
-          {/* Niche feeds — each is its own stream, auto-filled by the 4096 Router */}
+          {/* Niche feeds — each is its own stream, auto-filled by the 8192 Router */}
           <div>
             <div className="px-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-tertiary">
-              Niche feeds · 4096 Router
+              Niche feeds · 8192 Router
             </div>
             <div className="space-y-0.5">
               {(['All', ...CATEGORY_ORDER] as const).map((cat) => {
@@ -1534,7 +1610,7 @@ export default function App() {
           </div>
         </header>
 
-        <main className="w-full min-w-0 max-w-[1240px] flex-1 px-4 pt-5 pb-28 sm:px-6 lg:pb-10 mx-auto">
+        <main className="w-full min-w-0 max-w-[1440px] flex-1 px-4 pt-5 pb-28 sm:px-6 lg:pb-10 mx-auto">
           {loadError ? (
             <div className="rounded-[10px] border border-sysred/40 bg-sysred/10 p-4 text-[13px] leading-5">
               <div className="font-semibold text-sysred">
@@ -1556,7 +1632,7 @@ export default function App() {
                   className="mb-4 rounded-full border border-separator bg-surface px-3.5 py-2 text-[12px] font-medium text-secondary"
                 >
                   Static mode (GitHub Pages) — this tab polls live feeds every
-                  ~90s and the 4096 Router auto-sorts everything into its
+                  ~90s and the 8192 Router auto-sorts everything into its
                   niche. Last check:{' '}
                   {snapshot.poller.lastCycleIso
                     ? new Date(snapshot.poller.lastCycleIso).toLocaleTimeString()
@@ -1580,6 +1656,14 @@ export default function App() {
                 />
               )}
 
+              <Suspense
+                fallback={
+                  <div className="space-y-4" aria-label="Loading view">
+                    <div className="h-8 w-64 animate-pulse rounded-md bg-fill" />
+                    <div className="h-80 w-full animate-pulse rounded-[10px] bg-fill" />
+                  </div>
+                }
+              >
               {activeView === 'signals' && (
                 <SignalDeskView
                   signals={snapshot.signals}
@@ -1631,6 +1715,7 @@ export default function App() {
                   onTestWebhookIngest={handleTestWebhookIngest}
                 />
               )}
+              </Suspense>
 
             </>
           )}

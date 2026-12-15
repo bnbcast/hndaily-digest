@@ -1,0 +1,15 @@
+{
+  "name": "Hao Grid — Daily Digest & 24/7 Intelligence Network",
+  "short_name": "Hao Grid",
+  "description": "8192 Router auto-sorts every signal into niche feeds (AI, Security, Money, Deals, Jobs, Education, Industry, Edge) and regions (Indonesia, Southeast Asia, Asia, Europe, Americas, Africa, Oceania, Middle East, Worldwide) — polled 24/7.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f2f2f7",
+  "theme_color": "#0091ff",
+  "icons": [
+    { "src": "favicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "favicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

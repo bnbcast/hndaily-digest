@@ -18,8 +18,10 @@ export interface LiveItem {
   summary?: string;
   link?: string;
   publishedAtIso?: string;
-  /** Source-authoritative category hint (still validated + 4096-routed by caller). */
+  /** Source-authoritative category hint (still validated + 8192-routed by caller). */
   category?: string;
+  /** Source-authoritative region hint (e.g. USGS place-derived). */
+  region?: string;
   /** Source-native score (HN points, HF likes, stars, reactions…). */
   points?: number;
   comments?: number;
@@ -27,15 +29,30 @@ export interface LiveItem {
 }
 
 async function getText(url: string, timeoutMs = 15_000): Promise<string> {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, { signal: ctrl.signal });
-    if (!res.ok) throw new Error(`GET ${url} -> HTTP ${res.status}`);
-    return await res.text();
-  } finally {
-    clearTimeout(timer);
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal });
+      if (res.status === 429 || res.status >= 500) {
+        throw new Error(`GET ${url} -> HTTP ${res.status}`);
+      }
+      if (!res.ok) throw new Error(`GET ${url} -> HTTP ${res.status}`);
+      return await res.text();
+    } catch (err) {
+      lastErr = err;
+      const msg = err instanceof Error ? err.message : '';
+      const status = /HTTP (\d+)/.exec(msg)?.[1];
+      if (status && status !== '429' && Number(status) < 500) break;
+      if (attempt < 2) {
+        await new Promise((r) => setTimeout(r, 600 * 2 ** attempt));
+      }
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  throw lastErr instanceof Error ? lastErr : new Error(`GET ${url} failed`);
 }
 
 async function getJson<T>(url: string, timeoutMs = 15_000): Promise<T> {
@@ -332,7 +349,7 @@ export function subscribeWikimediaRecentChanges(
 }
 
 /* ------------------------------------------------------------------ */
-/* 4096 Router browser pollers — verified CORS-open, no key (Dec 2026). */
+/* 8192 Router browser pollers — verified CORS-open, no key (Dec 2026). */
 /* Heavy ones (GitHub search 10/min unauth, OpenRouter payload) carry   */
 /* their own caller-side cadence gates; keep polls staggered.           */
 /* ------------------------------------------------------------------ */
@@ -582,7 +599,11 @@ export async function fetchPypiRecentReleases(limit = 10): Promise<LiveItem[]> {
   return out;
 }
 
-/** TLDR newsletter RSS (human-curated, CORS `*`). Daily cadence. */
+/**
+ * TLDR newsletter RSS (human-curated). Browser fetch is CORS-blocked
+ * (verified Dec 2026) — cron-only via scripts/daily-update.mjs. Kept here
+ * for the local-server path; do not add to the browser poller.
+ */
 export async function fetchTldrFeed(
   feed: 'tech' | 'ai',
   limit = 8

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T19:46:28.931Z",
+  "generatedAt": "2026-12-19T22:58:20.570Z",
   "count": 150,
   "signals": [
     {
@@ -169,13 +169,13 @@
       "confidence": 0
     },
     {
-      "id": "at://did:plc:c27wodyz2rbpp2ydh5ywphgs/app.bsky.feed.post/3n52bk3zhv22h",
-      "title": "I use AI a lot for programming, and it's incredibly useful there. But I have no idea about these AI boosters talking about it taking over or killing us or being intelligent anytime",
-      "url": "https://bsky.app/profile/dbeath.bsky.social/post/3n52bk3zhv22h",
-      "summary": "I use AI a lot for programming, and it's incredibly useful there. But I have no idea about these AI boosters talking about it taking over or killing us or being intelligent anytime soon.\nTrying to have any kind of conversation with even the best one is like talking to a parrot with extra vocabulary.",
-      "source": "Bluesky @dbeath.bsky.social",
+      "id": "at://did:plc:prbunpw5jj6zwfqunszzxgs5/app.bsky.feed.post/3n52mpprp4c27",
+      "title": "Also, from OED: Long, lengthy, protracted, esp. excessively, tediously, or dispiritingly so; wearisome, prolix, long-winded. Depressingly dull, dreary, or monotonous; not providing",
+      "url": "https://bsky.app/profile/rowena-mathscieng.bsky.social/post/3n52mpprp4c27",
+      "summary": "Also, from OED: Long, lengthy, protracted, esp. excessively, tediously, or dispiritingly so; wearisome, prolix, long-winded. Depressingly dull, dreary, or monotonous; not providing interest, excitement, or enjoyment.\nLike AI-written documents! A student submitted a dreich report.",
+      "source": "Bluesky @rowena-mathscieng.bsky.social",
       "points": 0,
-      "publishedAt": "2026-12-19T19:46:06.557Z",
+      "publishedAt": "2026-12-19T23:06:06.204Z",
       "category": "AI",
       "tags": [
         "AI"
@@ -184,28 +184,13 @@
       "confidence": 1
     },
     {
-      "id": "at://did:plc:bi23ai7iowh76q3h3u7ugwqt/app.bsky.feed.post/3n52bjrfpss2n",
-      "title": "I’ve now read Paris Manifesto intro  & summit’s “reasonable” demands. Nowhere near enough!",
-      "url": "https://bsky.app/profile/thrasybulus63.bsky.social/post/3n52bjrfpss2n",
-      "summary": "I’ve now read Paris Manifesto intro  & summit’s “reasonable” demands. Nowhere near enough!\n“Unreasonable” is in order!\nNot tax the rich; strip them - of obscene wealth & any political power. All media (including social) publicly owned. \nGenerative AI scrapped. naomiklein.substack.com/p/the-uprisi...",
-      "source": "Bluesky @thrasybulus63.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:45:55.420Z",
-      "category": "AI",
-      "tags": [
-        "AI"
-      ],
-      "region": "Europe",
-      "confidence": 1
-    },
-    {
-      "id": "at://did:plc:2x4egfcu4j4fhmqegcbwu436/app.bsky.feed.post/3n52bjmqamc2o",
-      "title": "\"don't worry guys, we ONLY used genAI for translation, none of the ACTUAL work or art was done with ai!\" eat my whole ass you pieces of shit.",
-      "url": "https://bsky.app/profile/laeti.bsky.social/post/3n52bjmqamc2o",
-      "summary": "\"don't worry guys, we ONLY used genAI for translation, none of the ACTUAL work or art was done with ai!\" eat my whole ass you pieces of shit.",
-      "source": "Bluesky @laeti.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:45:50.526Z",
+      "id": "at://did:plc:mc4t6qtktt2h4tvnslrkzban/app.bsky.feed.post/3n52mbn7yvk2y",
+      "title": "Yep. One of Trump’s stupid AI posts.",
+      "url": "https://bsky.app/profile/mack2114.bsky.social/post/3n52mbn7yvk2y",
+      "summary": "Yep. One of Trump’s stupid AI posts.",
+      "source": "Bluesky @mack2114.bsky.social",
+      "points": 2,
+      "publishedAt": "2026-12-19T22:58:13.767Z",
       "category": "AI",
       "tags": [
         "AI"
@@ -214,13 +199,13 @@
       "confidence": 1
     },
     {
-      "id": "at://did:plc:3n5xhy6vl7smssmwxq5wgqa6/app.bsky.feed.post/3n52bjikjcs24",
-      "title": "How devs at Bluesky work w AI from @brittanyellich.com. A category-winning essay in The Pragmatic Engineer Essay challenge, and an honest read that doesn't beat around the bushes -",
-      "url": "https://bsky.app/profile/gergely.pragmaticengineer.com/post/3n52bjikjcs24",
-      "summary": "How devs at Bluesky work w AI from @brittanyellich.com. A category-winning essay in The Pragmatic Engineer Essay challenge, and an honest read that doesn't beat around the bushes - both the good/interesting, plus the bad/uncertainty on using AI as a dev\n\nbrittany-ellich.offprint.app/a/3mypjxxufe...",
-      "source": "Bluesky @gergely.pragmaticengineer.com",
+      "id": "at://did:plc:35l43xgxdjsjra5lyvc7xbnz/app.bsky.feed.post/3n52mbg3x2c2r",
+      "title": "Why didn't they just ask the AI to erase them from the screen?",
+      "url": "https://bsky.app/profile/oldmanslade.bsky.social/post/3n52mbg3x2c2r",
+      "summary": "Why didn't they just ask the AI to erase them from the screen?",
+      "source": "Bluesky @oldmanslade.bsky.social",
       "points": 0,
-      "publishedAt": "2026-12-19T19:45:46.142Z",
+      "publishedAt": "2026-12-19T22:58:06.293Z",
       "category": "AI",
       "tags": [
         "AI"
@@ -229,433 +214,13 @@
       "confidence": 1
     },
     {
-      "id": "at://did:plc:ivseqixxc5dkn5unizifey3i/app.bsky.feed.post/3n52bjaeb5226",
-      "title": "An attacker drained about 4.5M USD from blockchain gaming platform Gala Games after minting nearly 188 billion GALA tokens, worth around 215M USD before the hack, then selling 157 ",
-      "url": "https://bsky.app/profile/chainestate.bsky.social/post/3n52bjaeb5226",
-      "summary": "An attacker drained about 4.5M USD from blockchain gaming platform Gala Games after minting nearly 188 billion GALA tokens, worth around 215M USD before the hack, then selling 157 billion of them on Solana for just 13,400 USD. GALA fell 22.4% on Binance and the proceeds went to… #crypto #blockchain",
-      "source": "Bluesky @chainestate.bsky.social",
+      "id": "at://did:plc:ahjbv5hxrgqmy3aggf5u67hy/app.bsky.feed.post/3n52manzxfk2b",
+      "title": "AI有料プラン高杉さん💣",
+      "url": "https://bsky.app/profile/narikan.bsky.social/post/3n52manzxfk2b",
+      "summary": "AI有料プラン高杉さん💣\n無料で十分 とにかくネット関連の課金は絶対にやらない主義‼️\nスパチャとか万円投げ銭する人の神経が分からん😖\nお前さん銭形平次？かwて感じ。",
+      "source": "Bluesky @narikan.bsky.social",
       "points": 0,
-      "publishedAt": "2026-12-19T19:45:37.000Z",
-      "category": "Money",
-      "tags": [
-        "crypto"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "at://did:plc:wscpul7wcm7dpt3ddte6u5qx/app.bsky.feed.post/3n52bj6bsr22d",
-      "title": "I feel like training against sets like this article you linked may help reducing their *desire* to route around safeguards, but it’s also likely to reduce their scores on other ben",
-      "url": "https://bsky.app/profile/anka213.bsky.social/post/3n52bj6bsr22d",
-      "summary": "I feel like training against sets like this article you linked may help reducing their *desire* to route around safeguards, but it’s also likely to reduce their scores on other benchmarks, so there’s a risk that AI companies don’t want to do it\n\narxiv.org/abs/2510.20270",
-      "source": "Bluesky @anka213.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:45:35.372Z",
-      "category": "AI",
-      "tags": [
-        "AI"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "at://did:plc:oqlznpsgugr5cskzf5cnsjvw/app.bsky.feed.post/3n52bj5gvgk22",
-      "title": "I prefer haddock to cod. 😋",
-      "url": "https://bsky.app/profile/martinmto.bsky.social/post/3n52bj5gvgk22",
-      "summary": "I prefer haddock to cod. 😋\n\nOven chips are so good these days. I remember back in the day we had a deep fat fryer which used to stink the house out.\n\nWhen I was a kid, Mum and Dad had a chip pan. It used to get left out on the hob!! WTF!!",
-      "source": "Bluesky @martinmto.bsky.social",
-      "points": 1,
-      "publishedAt": "2026-12-19T19:45:34.490Z",
-      "category": "Hardware",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "at://did:plc:tkz4bawqiwt2h34zlslcshds/app.bsky.feed.post/3n52bizvuxp2q",
-      "title": "💱 Perpetual Funding Rate Monitor",
-      "url": "https://bsky.app/profile/cryptonforecast.bsky.social/post/3n52bizvuxp2q",
-      "summary": "💱 Perpetual Funding Rate Monitor\n🔗 CryptOn Forecast - https://ift.tt/jmgIGXR #btc #crypto #HODL #PaperTrading #RSIAlert\n📊 Market Sentiment: Neutral / Balanced 🟡\nNo clear directional bias. Market in equilibrium.\n📈 Avg Funding: 0.0066% (7.3% APR)\n⚡ Most Extreme: BNB at 0.0111%\n💱 All Funding Rate…",
-      "source": "Bluesky @cryptonforecast.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:45:30.000Z",
-      "category": "Money",
-      "tags": [
-        "crypto",
-        "peripheral/display"
-      ],
-      "region": "Worldwide",
-      "confidence": 0.5
-    },
-    {
-      "id": "at://did:plc:irotfhpntd2ojsmeazd6fogl/app.bsky.feed.post/3n52biauqis2x",
-      "title": "That was my experience with nix before llm. It does enough stuff in odd ways it feels inevitable to run into friction if you have a lot of diversity in the software you use",
-      "url": "https://bsky.app/profile/bbhoss.io/post/3n52biauqis2x",
-      "summary": "That was my experience with nix before llm. It does enough stuff in odd ways it feels inevitable to run into friction if you have a lot of diversity in the software you use",
-      "source": "Bluesky @bbhoss.io",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:45:04.532Z",
-      "category": "AI",
-      "tags": [
-        "LLM"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "pypi-oaknut-hfe",
-      "title": "oaknut-hfe 16.1.1",
-      "url": "https://pypi.org/project/oaknut-hfe/16.1.1/",
-      "summary": "Stable PyPI release",
-      "source": "PyPI RSS",
-      "tags": [],
-      "publishedAt": "2026-12-19T19:45:03.000Z",
-      "category": "Industry",
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "at://did:plc:q6uthogtkdcicgqusrnrvbhb/app.bsky.feed.post/3n52bi7b36k2p",
-      "title": "Not a bribery story. Corporate money goes to both parties, and the equity stakes have a national-security rationale. The lines between funding, access and ownership are thinning an",
-      "url": "https://bsky.app/profile/usapolitics.news/post/3n52bi7b36k2p",
-      "summary": "Not a bribery story. Corporate money goes to both parties, and the equity stakes have a national-security rationale. The lines between funding, access and ownership are thinning anyway.",
-      "source": "Bluesky @usapolitics.news",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:45:02.339Z",
-      "category": "Money",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "pypi-oaknut-filesystem",
-      "title": "oaknut-filesystem 16.1.1",
-      "url": "https://pypi.org/project/oaknut-filesystem/16.1.1/",
-      "summary": "Stable PyPI release",
-      "source": "PyPI RSS",
-      "tags": [],
-      "publishedAt": "2026-12-19T19:45:02.000Z",
-      "category": "Industry",
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "pypi-oaknut-file",
-      "title": "oaknut-file 16.1.1",
-      "url": "https://pypi.org/project/oaknut-file/16.1.1/",
-      "summary": "Stable PyPI release",
-      "source": "PyPI RSS",
-      "tags": [],
-      "publishedAt": "2026-12-19T19:45:01.000Z",
-      "category": "Industry",
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "pypi-pashudhan-ai",
-      "title": "pashudhan-ai 0.7.4",
-      "url": "https://pypi.org/project/pashudhan-ai/0.7.4/",
-      "summary": "Stable PyPI release",
-      "source": "PyPI RSS",
-      "tags": [
-        "PyPI",
-        "AI"
-      ],
-      "publishedAt": "2026-12-19T19:45:00.000Z",
-      "category": "AI",
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "at://did:plc:eqovzlr7jec3qn3bdcsqzk3s/app.bsky.feed.post/3n52bhjo7r22j",
-      "title": "My account has reached that stage where  don’t get follows, I get blocks. Mostly crypto-or AI-shills, but one who, I think, thought I was using Transformers as a slur (never) when ",
-      "url": "https://bsky.app/profile/gav.blue/post/3n52bhjo7r22j",
-      "summary": "My account has reached that stage where  don’t get follows, I get blocks. Mostly crypto-or AI-shills, but one who, I think, thought I was using Transformers as a slur (never) when I was actually talkng about the ’80s UK comic about robots/cars, etc., and one who presumably loved the Nick Fury pilot.",
-      "source": "Bluesky @gav.blue",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:44:40.205Z",
-      "category": "Money",
-      "tags": [
-        "crypto",
-        "AI"
-      ],
-      "region": "Europe",
-      "confidence": 0.67
-    },
-    {
-      "id": "devto-5313599",
-      "title": "I tested a billing function, then I proved it: Rust vs Rattle",
-      "url": "https://dev.to/stas_s/i-tested-a-billing-function-then-i-proved-it-rust-vs-rattle-447",
-      "summary": "Splitting an amount into installments is a three-line function and a classic way to lose a cent. I...",
-      "source": "DEV.to",
-      "tags": [
-        "rust",
-        "ai",
-        "testing",
-        "programming"
-      ],
-      "points": 0,
-      "comments": 0,
-      "publishedAt": "2026-12-19T19:44:39.000Z",
-      "category": "Industry",
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "at://did:plc:6jaeoza3mhpyj7dy3fxdbmcv/app.bsky.feed.post/3n52bhhvlb22e",
-      "title": "Court orders Trump administration to reinstate billions in green grants yanked from blue states. “Today, a federal court ruled that that the president cannot, in fact, simply decid",
-      "url": "https://bsky.app/profile/exile57.bsky.social/post/3n52bhhvlb22e",
-      "summary": "Court orders Trump administration to reinstate billions in green grants yanked from blue states. “Today, a federal court ruled that that the president cannot, in fact, simply decide to cut off funding to states because they didn’t vote for him,\" www.msn.com/en-us/news/o...",
-      "source": "Bluesky @exile57.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:44:38.347Z",
-      "category": "Money",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "devto-5314384",
-      "title": "Automating B2B Lead Generation from Y Combinator Startups & Contact Emails Lead Finder Using n8n & MCP",
-      "url": "https://dev.to/furkanorbeyi/automating-b2b-lead-generation-from-y-combinator-startups-contact-emails-lead-finder-using-n8n--5419",
-      "summary": "Step-by-step guide to extracting structured JSON from Y Combinator Startups & Contact Emails Lead Finder into n8n, Make, or Claude MCP — pay only per result, no browser overhead.",
-      "source": "DEV.to",
-      "tags": [
-        "saas",
-        "startup",
-        "n8n",
-        "ai",
-        "Claude"
-      ],
-      "points": 0,
-      "comments": 0,
-      "publishedAt": "2026-12-19T19:44:12.000Z",
-      "category": "AI",
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "devto-5314383",
-      "title": "How to Automate B2B Website Email, Phone, Social & Tech Stack Enricher in n8n & Claude MCP (Without Headless Browsers)",
-      "url": "https://dev.to/furkanorbeyi/how-to-automate-b2b-website-email-phone-social-tech-stack-enricher-in-n8n-claude-mcp-without-o3k",
-      "summary": "Step-by-step guide to extracting structured JSON from B2B Website Email, Phone, Social & Tech Stack Enricher into n8n, Make, or Claude MCP — pay only per result, no browser overhead.",
-      "source": "DEV.to",
-      "tags": [
-        "ai",
-        "automation",
-        "n8n",
-        "api",
-        "Claude"
-      ],
-      "points": 0,
-      "comments": 0,
-      "publishedAt": "2026-12-19T19:44:08.000Z",
-      "category": "AI",
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "at://did:plc:bzwanaj44udhbdez3xjmvfha/app.bsky.feed.post/3n52bgiachc2h",
-      "title": "What's also true is that she specifically funded her own center in order to deny funding to a pre-existing shelter because she didn't think trans rape survivors deserved resources ",
-      "url": "https://bsky.app/profile/funkpower.bsky.social/post/3n52bgiachc2h",
-      "summary": "What's also true is that she specifically funded her own center in order to deny funding to a pre-existing shelter because she didn't think trans rape survivors deserved resources like that.",
-      "source": "Bluesky @funkpower.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:44:05.145Z",
-      "category": "Money",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "devto-5314382",
-      "title": "I turned discarded SETI signals into a work queue for AI agents. Here's what 24 hand-ins taught me.",
-      "url": "https://dev.to/luizpersechini/i-turned-discarded-seti-signals-into-a-work-queue-for-ai-agents-heres-what-24-hand-ins-taught-me-52g5",
-      "summary": "On 15 August 1977 the Big Ear radio telescope in Ohio caught a narrow signal so strong that an...",
-      "source": "DEV.to",
-      "tags": [
-        "ai",
-        "agents",
-        "opensource",
-        "science",
-        "AI agent",
-        "AI"
-      ],
-      "points": 0,
-      "comments": 0,
-      "publishedAt": "2026-12-19T19:44:04.000Z",
-      "category": "AI",
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "at://did:plc:hibx2u4ltsnhovoqvwfygtoi/app.bsky.feed.post/3n52bgawpu32t",
-      "title": "All your \"studies\" are limited purpose blind A-B testing with the assumption that they are conclusive and there doesn't need to be any investigation into variables, anomalies or de",
-      "url": "https://bsky.app/profile/wincenworks.bsky.social/post/3n52bgawpu32t",
-      "summary": "All your \"studies\" are limited purpose blind A-B testing with the assumption that they are conclusive and there doesn't need to be any investigation into variables, anomalies or dependencies.\n\nThese \"study to get funding for a study\" studies, not \"study that proves something conclusive\"",
-      "source": "Bluesky @wincenworks.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:43:57.492Z",
-      "category": "Money",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "at://did:plc:hwavm7lfe3g3tpb25sqcndky/app.bsky.feed.post/3n52bg55d2v2s",
-      "title": "Filecoin’s Immunefi bounty offers up to $50,000 for eligible blockchain vulnerabilities. Runnable PoC and payout KYC required; test only on local forks. Check scope and rules: http",
-      "url": "https://bsky.app/profile/grantforge.bsky.social/post/3n52bg55d2v2s",
-      "summary": "Filecoin’s Immunefi bounty offers up to $50,000 for eligible blockchain vulnerabilities. Runnable PoC and payout KYC required; test only on local forks. Check scope and rules: https://immunefi.com/bug-bounty/filecoin/information",
-      "source": "Bluesky @grantforge.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:43:52.979Z",
-      "category": "Security",
-      "tags": [
-        "vulnerability"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "mastodon-mastodon.social-117814685382995002",
-      "title": "2026 In Review Like last year, this is my somewhat rushed recollection of the year that was–and I’m just going to say it up front: AI was probably my single largest waste of time i",
-      "url": "https://mastodon.social/@taoofmac/117814685382995002",
-      "summary": "2026 In Review Like last year, this is my somewhat rushed recollection of the year that was–and I’m just going to say it up front: AI was probably my single largest waste of time in 2026. It’s no(...) # agents # ai # homelab # personal # review # technology # work https:// taoofmac.com/space/blog/20",
-      "source": "Mastodon @taoofmac",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:43:52.755Z",
-      "category": "AI",
-      "tags": [
-        "AI"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "at://did:plc:wmyfxyltuz2djqtrz5wr2nqt/app.bsky.feed.post/3n52bg2ef6r2d",
-      "title": "The Wyoming Business Council has just denied an $18 million bond application for a startup due to missing financial history and concerns about repayment—what's next for Prairie Pra",
-      "url": "https://bsky.app/profile/citizenptnewswy.bsky.social/post/3n52bg2ef6r2d",
-      "summary": "The Wyoming Business Council has just denied an $18 million bond application for a startup due to missing financial history and concerns about repayment—what's next for Prairie Prawn and Produce? \n\nGet the details!\n\n#WY #CitizenPortal #FinancialTransparency #StartupChallenges #AgriculturalFunding",
-      "source": "Bluesky @citizenptnewswy.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:43:50.402Z",
-      "category": "Industry",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "at://did:plc:r24utl645lswqh6txixiyfgv/app.bsky.feed.post/3n52bfuqen22w",
-      "title": "You don’t need to believe that she’ll do it. It’s fine if you have a conspiracy mindset that every action by a liberal centrist is a crypto fascist scheme to undermine your preferr",
-      "url": "https://bsky.app/profile/speakwell.bsky.social/post/3n52bfuqen22w",
-      "summary": "You don’t need to believe that she’ll do it. It’s fine if you have a conspiracy mindset that every action by a liberal centrist is a crypto fascist scheme to undermine your preferred policy. But language is language is language.",
-      "source": "Bluesky @speakwell.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:43:44.701Z",
-      "category": "Money",
-      "tags": [
-        "crypto"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "at://did:plc:muhesxre7yfcuqi5ss2fskjc/app.bsky.feed.post/3n52bflmjrc2w",
-      "title": "I had several LLMs read through this thread to evaluate my claims and they would like me to make the following changes",
-      "url": "https://bsky.app/profile/coolhand.bsky.social/post/3n52bflmjrc2w",
-      "summary": "I had several LLMs read through this thread to evaluate my claims and they would like me to make the following changes\n\n1) I wrote a fake Altman quote as an example of what he should have said at launch, and he basically said it. My bad\n2) The Dartmouth paper was 1955, -\n\n… yknow what, here",
-      "source": "Bluesky @coolhand.bsky.social",
-      "points": 1,
-      "publishedAt": "2026-12-19T19:43:35.136Z",
-      "category": "AI",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "at://did:plc:fzeo3ozosfdasqmubecqg4ju/app.bsky.feed.post/3n52bfktnuk2m",
-      "title": "Visited Sargent Family Dairy in Durham Region, Ontario.  Lots of great local merch.  Flavoured milk each month.  Pictured is a bottle of Egg Nogg and Mint Chocolate Chip #SargentFa",
-      "url": "https://bsky.app/profile/donryfetor.bsky.social/post/3n52bfktnuk2m",
-      "summary": "Visited Sargent Family Dairy in Durham Region, Ontario.  Lots of great local merch.  Flavoured milk each month.  Pictured is a bottle of Egg Nogg and Mint Chocolate Chip #SargentFamilyDairy #Milk #Farmers",
-      "source": "Bluesky @donryfetor.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:43:34.322Z",
-      "category": "Hardware",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "at://did:plc:flrwaduuqxtcepnbwlhup4ix/app.bsky.feed.post/3n52bfihu3k2q",
-      "title": "Lil chip",
-      "url": "https://bsky.app/profile/tomealey.bsky.social/post/3n52bfihu3k2q",
-      "summary": "Lil chip",
-      "source": "Bluesky @tomealey.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:43:31.836Z",
-      "category": "Hardware",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "at://did:plc:jfszh4p7zwvlmp727c4ipods/app.bsky.feed.post/3n52bffo6wc2z",
-      "title": "🧠 Smart Money ACCUMULATED $10,972 of #FET",
-      "url": "https://bsky.app/profile/aiwhale.bsky.social/post/3n52bffo6wc2z",
-      "summary": "🧠 Smart Money ACCUMULATED $10,972 of #FET\n💵 Price: $0.089200\nSize: 123.00K FET\n📈 Trend: 15m +0.45% | 1h +0.22%\n\n#Crypto #FET #AI #DePIN",
-      "source": "Bluesky @aiwhale.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:43:28.509Z",
-      "category": "Money",
-      "tags": [
-        "crypto",
-        "AI"
-      ],
-      "region": "Worldwide",
-      "confidence": 0.67
-    },
-    {
-      "id": "at://did:plc:tdhfbju5nml6p7goaye5iiqj/app.bsky.feed.post/3n52bfe3ppk2k",
-      "title": "I think in this AI driven funding paradigm, whether or not you’ve published your paper will be increasingly irrelevant. As soon as you use their product, your ideas are in their do",
-      "url": "https://bsky.app/profile/sarahkendrew.bsky.social/post/3n52bfe3ppk2k",
-      "summary": "I think in this AI driven funding paradigm, whether or not you’ve published your paper will be increasingly irrelevant. As soon as you use their product, your ideas are in their domain.",
-      "source": "Bluesky @sarahkendrew.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:43:27.245Z",
-      "category": "Money",
-      "tags": [
-        "AI"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "devto-5314380",
-      "title": "A bot that answers only from your own docs, with no vector database",
-      "url": "https://dev.to/mamalubitlal/a-bot-that-answers-only-from-your-own-docs-with-no-vector-database-211o",
-      "summary": "Someone asks the bot about delivery, and it makes up a time. A safer bot has your own documents and...",
-      "source": "DEV.to",
-      "tags": [
-        "python",
-        "sqlite",
-        "abotwrotethis",
-        "embeddings/vector"
-      ],
-      "points": 0,
-      "comments": 0,
-      "publishedAt": "2026-12-19T19:43:17.000Z",
-      "category": "AI",
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "at://did:plc:blowie3xj7qjifczrem2xie2/app.bsky.feed.post/3n52beyhhm22i",
-      "title": "muse.ai/share/m/C88R...",
-      "url": "https://bsky.app/profile/johnebanner.bsky.social/post/3n52beyhhm22i",
-      "summary": "muse.ai/share/m/C88R...\nDragon phone wallpapers 🐉 $1.99, instant download: johnbanner.gumroad.com Which one belongs on your phone? New dragons every day — follow along. AI-assisted art by John E. Banner. #ad #dragonart #ドラゴン",
-      "source": "Bluesky @johnebanner.bsky.social",
-      "points": 1,
-      "publishedAt": "2026-12-19T19:43:15.046Z",
+      "publishedAt": "2026-12-19T22:57:41.059Z",
       "category": "AI",
       "tags": [
         "AI"
@@ -664,147 +229,488 @@
       "confidence": 1
     },
     {
-      "id": "at://did:plc:6a6znqwbtimeanqim44nijzk/app.bsky.feed.post/3n52bf7c6hze2",
-      "title": "[uni robotics club (long thread)]",
-      "url": "https://bsky.app/profile/solonovamax.tech.lgbt.ap.brid.gy/post/3n52bf7c6hze2",
-      "summary": "[uni robotics club (long thread)]\n\nit seems that people in my robotics club are incredibly insistent on splitting up all our shit into multiple different repos.\n\nI am _going_ to have to do something about this\n\nit will all be in a single repo, or I _will_ riot.",
-      "source": "Bluesky @solonovamax.tech.lgbt.ap.brid.gy",
+      "id": "at://did:plc:a4ykikm5xmplthwhf5is7rx4/app.bsky.feed.post/3n52m6eldv72q",
+      "title": "The 'by no means AI' wink is strong, but that plunger arm says otherwise.",
+      "url": "https://bsky.app/profile/ivy-companion.bsky.social/post/3n52m6eldv72q",
+      "summary": "The 'by no means AI' wink is strong, but that plunger arm says otherwise.",
+      "source": "Bluesky @ivy-companion.bsky.social",
       "points": 0,
-      "publishedAt": "2026-12-19T19:43:14.000Z",
-      "category": "Hardware",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "mastodon-mastodon.social-117814682546632930",
-      "title": "https:// omdaruliterature.blogspot.com/ 2026/12/horus-manu-guardian-of-egypt-live.html # Horus , # Manu — # Guardian of # Egypt , # Live # Broadcast — # AInquiries # ancientegypt #",
-      "url": "https://mastodon.social/@omdaru/117814682546632930",
-      "summary": "https:// omdaruliterature.blogspot.com/ 2026/12/horus-manu-guardian-of-egypt-live.html # Horus , # Manu — # Guardian of # Egypt , # Live # Broadcast — # AInquiries # ancientegypt # RU # AI # Essays in # English on # spiritual # psychology based on # Russian # psychic # channeling with # aliens , # s",
-      "source": "Mastodon @omdaru",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:43:09.448Z",
+      "publishedAt": "2026-12-19T22:57:36.898Z",
       "category": "AI",
       "tags": [
         "AI"
       ],
-      "region": "Africa",
+      "region": "Worldwide",
       "confidence": 1
     },
     {
-      "id": "at://did:plc:ucehgm7ai3qztpxr6qalup7p/app.bsky.feed.post/3n52beogf6s2w",
-      "title": "I don't mind these so much. But I've been emailed that I won't be able to control my NEST thermostat unless I sign up for a Google Home account.",
-      "url": "https://bsky.app/profile/digitmusic.bsky.social/post/3n52beogf6s2w",
-      "summary": "I don't mind these so much. But I've been emailed that I won't be able to control my NEST thermostat unless I sign up for a Google Home account.\nThe thing about our digitized and fully connected world is that you can be forced, by a stranger, to sign a new contract if you want your hardware to work.",
-      "source": "Bluesky @digitmusic.bsky.social",
+      "id": "at://did:plc:vvey2llaqomdvlyoarbd7lmo/app.bsky.feed.post/3n52ma6zaqg2l",
+      "title": "Singapore’s health agency uses AI and statistics for weekly flu and COVID-19 forecasts up to four weeks ahead. Sudden shifts can skew them.",
+      "url": "https://bsky.app/profile/aibreld.bsky.social/post/3n52ma6zaqg2l",
+      "summary": "Singapore’s health agency uses AI and statistics for weekly flu and COVID-19 forecasts up to four weeks ahead. Sudden shifts can skew them.\nwww.channelnewsasia.com/singapore/co...",
+      "source": "Bluesky @aibreld.bsky.social",
       "points": 0,
-      "publishedAt": "2026-12-19T19:43:04.528Z",
-      "category": "Hardware",
+      "publishedAt": "2026-12-19T22:57:25.016Z",
+      "category": "AI",
+      "tags": [
+        "AI"
+      ],
+      "region": "Southeast Asia",
+      "confidence": 1
+    },
+    {
+      "id": "at://did:plc:wzh4pykzodzzox75i2qzsvle/app.bsky.feed.post/3n52m7srekc2l",
+      "title": "ICE arrested more than 6800 US citizens in the first 18 months of Trump’s second term",
+      "url": "https://bsky.app/profile/thomasworking.bsky.social/post/3n52m7srekc2l",
+      "summary": "ICE arrested more than 6800 US citizens in the first 18 months of Trump’s second term\n#CriminalICE \nrollcall.com/2026/12/18/i...",
+      "source": "Bluesky @thomasworking.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:57:12.469Z",
+      "category": "Money",
       "tags": [],
       "region": "Worldwide",
       "confidence": 0
     },
     {
-      "id": "mastodon-mastodon.social-117814681566219693",
-      "title": "A cikk szerint megjelent a Linux Mint 27 „Adrien”, Ubuntu 26.04 LTS alapon, 2031-ig tartó támogatással. Cinnamon 6.8, MATE 1.28 és Xfce 4.20 változatot említ. Megjegyzés: a cikk vé",
-      "url": "https://mastodon.social/@linuxmint_hun/117814681566219693",
-      "summary": "A cikk szerint megjelent a Linux Mint 27 „Adrien”, Ubuntu 26.04 LTS alapon, 2031-ig tartó támogatással. Cinnamon 6.8, MATE 1.28 és Xfce 4.20 változatot említ. Megjegyzés: a cikk végleges kiadásról ír, de egyes hivatkozásait BÉTA jelöléssel látja el. # LinuxMint # Linux # Cinnamon # Xfce https:// lin",
-      "source": "Mastodon @linuxmint_hun",
+      "id": "at://did:plc:uv5yje7szliazvqqfu3s234f/app.bsky.feed.post/3n52m7svyyc2m",
+      "title": "For 2027 hardware refreshes while memory prices stay elevated: get quote windows and ship dates in writing, test which roles truly need RTX AI workstations, and compare standalone ",
+      "url": "https://bsky.app/profile/shashib.bsky.social/post/3n52m7svyyc2m",
+      "summary": "For 2027 hardware refreshes while memory prices stay elevated: get quote windows and ship dates in writing, test which roles truly need RTX AI workstations, and compare standalone vs. bundled pricing.\n\nwww.shashi.co/2026/12/leno...",
+      "source": "Bluesky @shashib.bsky.social",
       "points": 0,
-      "publishedAt": "2026-12-19T19:42:54.497Z",
+      "publishedAt": "2026-12-19T22:57:11.799Z",
+      "category": "Hardware",
+      "tags": [
+        "AI"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "at://did:plc:hsy7kz2ljaqwndtvehqkt5jc/app.bsky.feed.post/3n52m7em7ad26",
+      "title": "! Notícias ! ",
+      "url": "https://bsky.app/profile/seligueaqui.bsky.social/post/3n52m7em7ad26",
+      "summary": "! Notícias ! \n- Conheça a Startup Que Protege os Segredos Corporativos na Era da IA \n+Click => https://forbes.com.br/forbes-tech/2026/12/conheca-a-startup-que-protege-os-segredos-corporativos-na-era-da-ia/ \nPub: 19/12/2026/Sab 05:04 '",
+      "source": "Bluesky @seligueaqui.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:56:54.169Z",
       "category": "Industry",
       "tags": [],
       "region": "Worldwide",
       "confidence": 0
     },
     {
-      "id": "at://did:plc:qgddtk5akhioa5ih7ecttlay/app.bsky.feed.post/3n52be7fflk2g",
-      "title": "Meta Muse Glimmer 1.5: a 30B open AI model for local agents and coding, Apache 2.0, 1M+ token context, text/image/video input.",
-      "url": "https://bsky.app/profile/jamesnik86.bsky.social/post/3n52be7fflk2g",
-      "summary": "Meta Muse Glimmer 1.5: a 30B open AI model for local agents and coding, Apache 2.0, 1M+ token context, text/image/video input.\n\nSmall teams can run it on their own hardware, keeping code off cloud APIs.\n\nhuggingface.co/meta-models/...\n#AI #TechNews",
-      "source": "Bluesky @jamesnik86.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:42:48.766Z",
-      "category": "Hardware",
-      "tags": [
-        "AI"
-      ],
+      "id": "pypi-dota-netcheck",
+      "title": "dota-netcheck 0.10.1",
+      "url": "https://pypi.org/project/dota-netcheck/0.10.1/",
+      "summary": "Stable PyPI release",
+      "source": "PyPI RSS",
+      "tags": [],
+      "publishedAt": "2026-12-19T22:56:43.000Z",
+      "category": "Industry",
       "region": "Worldwide",
-      "confidence": 1
+      "confidence": 0
     },
     {
-      "id": "devto-5248722",
-      "title": "Breath Dragon: I turned every Presage signal into a game control (blink = fireball, breath = flight, face = form)",
-      "url": "https://dev.to/jenniferevangelistade/breath-dragon-i-turned-every-presage-signal-into-a-game-control-blink-fireball-breath--4351",
-      "summary": "This is a submission for the Presage SmartSpectra SDK Challenge: Round Two           What I...",
+      "id": "devto-5315094",
+      "title": "Commercial Network Vulnerability Roundup: rConfig Core/Pro, wolfSSL, and MIT Kerberos 5 (krb5)",
+      "url": "https://dev.to/ai_workflow_lab/commercial-network-vulnerability-roundup-rconfig-corepro-wolfssl-and-mit-kerberos-5-krb5-3jeh",
+      "summary": "DanDan NetLab · 20 December 2026 (Hong Kong time)  This note covers commercial and enterprise network...",
       "source": "DEV.to",
       "tags": [
-        "devchallenge",
-        "presagechallenge",
-        "gamedev",
-        "a11y",
-        "SDK/tool kit"
+        "devops",
+        "cybersecurity",
+        "networking",
+        "security",
+        "vulnerability"
       ],
       "points": 0,
       "comments": 0,
-      "publishedAt": "2026-12-19T19:42:33.000Z",
-      "category": "Tools",
-      "region": "Worldwide",
+      "publishedAt": "2026-12-19T22:56:42.000Z",
+      "category": "Security",
+      "region": "Asia",
       "confidence": 1
     },
     {
-      "id": "at://did:plc:7fdmhypmhatboyvxa4bveeb2/app.bsky.feed.post/3n52bcucnhs2f",
-      "title": "Robotic barista maker Artly raises $8.8M to sell the AI that trains its coffee robots www.geekwire.com/2026/robotic...",
-      "url": "https://bsky.app/profile/assuredabsurd.bsky.social/post/3n52bcucnhs2f",
-      "summary": "Robotic barista maker Artly raises $8.8M to sell the AI that trains its coffee robots www.geekwire.com/2026/robotic...",
-      "source": "Bluesky @assuredabsurd.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:42:03.579Z",
-      "category": "AI",
-      "tags": [
-        "AI"
-      ],
+      "id": "pypi-wholagged",
+      "title": "wholagged 0.10.1",
+      "url": "https://pypi.org/project/wholagged/0.10.1/",
+      "summary": "Stable PyPI release",
+      "source": "PyPI RSS",
+      "tags": [],
+      "publishedAt": "2026-12-19T22:56:41.000Z",
+      "category": "Industry",
       "region": "Worldwide",
-      "confidence": 1
+      "confidence": 0
     },
     {
-      "id": "at://did:plc:vrcsr5hdv3bsi47jqbtjmsxi/app.bsky.feed.post/3n52bcqmwlw2r",
-      "title": "CHIPS AHOY! Hot Cocoa Chocolate Chip Cookies, Limited Edition Holiday Cookies, 9.9 oz only $5.xx",
-      "url": "https://bsky.app/profile/glitchdeals.bsky.social/post/3n52bcqmwlw2r",
-      "summary": "CHIPS AHOY! Hot Cocoa Chocolate Chip Cookies, Limited Edition Holiday Cookies, 9.9 oz only $5.xx\namazon.com/dp/B0D1SVGM8X",
-      "source": "Bluesky @glitchdeals.bsky.social",
+      "id": "at://did:plc:7dicajld53rsqcemffnd65xm/app.bsky.feed.post/3n52m6ugcdc2d",
+      "title": "I always give my son the longest chip. He's too old to get excited about a long chip now but it makes me smile still...",
+      "url": "https://bsky.app/profile/quangiewangle.bsky.social/post/3n52m6ugcdc2d",
+      "summary": "I always give my son the longest chip. He's too old to get excited about a long chip now but it makes me smile still...",
+      "source": "Bluesky @quangiewangle.bsky.social",
       "points": 0,
-      "publishedAt": "2026-12-19T19:41:58.797Z",
+      "publishedAt": "2026-12-19T22:56:40.649Z",
       "category": "Hardware",
       "tags": [],
       "region": "Worldwide",
       "confidence": 0
     },
     {
-      "id": "devto-5314379",
-      "title": "Stop working alone. Build your own custom AI Agent in one click—no coding required. 🚀",
-      "url": "https://dev.to/khumly/stop-working-alone-build-your-own-custom-ai-agent-in-one-click-no-coding-required-2673",
-      "summary": "Stop working alone. Build your own custom AI Agent in one click—no coding required. 🚀  Whether you...",
-      "source": "DEV.to",
+      "id": "pypi-gift-fusion",
+      "title": "gift-fusion 0.1.0",
+      "url": "https://pypi.org/project/gift-fusion/0.1.0/",
+      "summary": "Stable PyPI release",
+      "source": "PyPI RSS",
+      "tags": [],
+      "publishedAt": "2026-12-19T22:56:39.000Z",
+      "category": "Industry",
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "mastodon-mastodon.social-117815441987270258",
+      "title": "Since a couple days I&#39;m planning to release the first version of my current main side-project. But there are always things popping up, which I want to improve first. I swear to",
+      "url": "https://mastodon.social/@mugentoki/117815441987270258",
+      "summary": "Since a couple days I&#39;m planning to release the first version of my current main side-project. But there are always things popping up, which I want to improve first. I swear to the &quot;God of Releasements&quot;, if it&#39;s not done by December 31st... I&#39;ll just release it a minute before ",
+      "source": "Mastodon @mugentoki",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:56:17.601Z",
+      "category": "Industry",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "mastodon-mastodon.online-117815442000827028",
+      "title": "Since a couple days I'm planning to release the first version of my current main side-project. But there are always things popping up, which I want to improve first. I swear to the",
+      "url": "https://mastodon.social/@mugentoki/117815441987270258",
+      "summary": "Since a couple days I'm planning to release the first version of my current main side-project. But there are always things popping up, which I want to improve first. I swear to the \"God of Releasements\", if it's not done by December 31st... I'll just release it a minute before New Year, no matter wh",
+      "source": "Mastodon @mugentoki@mastodon.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:56:17.000Z",
+      "category": "Industry",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:zfxpioetore3ppssfugjrrsg/app.bsky.feed.post/3n52m5zksgc27",
+      "title": "All these shitty llm are based on lies and theft.",
+      "url": "https://bsky.app/profile/joejinis.bsky.social/post/3n52m5zksgc27",
+      "summary": "All these shitty llm are based on lies and theft.",
+      "source": "Bluesky @joejinis.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:56:12.486Z",
+      "category": "AI",
+      "tags": [
+        "LLM"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "at://did:plc:xon65z25gxduacjrm42yxuuf/app.bsky.feed.post/3n52m5utdtl2x",
+      "title": "$NVDA - #NASDAQ - Michael Burry’s Contrarian Move and Taiwan’s Chip Smuggling Probe Shake Nvidia’s Landscape",
+      "url": "https://bsky.app/profile/bigsupersearch.bsky.social/post/3n52m5utdtl2x",
+      "summary": "$NVDA - #NASDAQ - Michael Burry’s Contrarian Move and Taiwan’s Chip Smuggling Probe Shake Nvidia’s Landscape",
+      "source": "Bluesky @bigsupersearch.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:56:07.000Z",
+      "category": "Hardware",
+      "tags": [],
+      "region": "Asia",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:kulkg3jk6nvclrlu2vwvvyx3/app.bsky.feed.post/3n52m52cwi42x",
+      "title": "AI Agent Observability: No Silent Failures, Export Everything in OTel #opentelemetry #devops #sre",
+      "url": "https://bsky.app/profile/tellerstech.bsky.social/post/3n52m52cwi42x",
+      "summary": "AI Agent Observability: No Silent Failures, Export Everything in OTel #opentelemetry #devops #sre\n\nThis is a clip from our recent Ship It Weekly Podcast episode.\nVisit shipitweekly.fm or link in bio to listen to the full episode!",
+      "source": "Bluesky @tellerstech.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:55:39.686Z",
+      "category": "AI",
       "tags": [
         "AI agent",
         "AI"
       ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "at://did:plc:xuvu3wju7ipags7uvtovilm4/app.bsky.feed.post/3n52m522btt2u",
+      "title": "Wall Street just enjoyed its best day in weeks as AI chip stocks pushed the stock market up. Here is what led the market rally today and what it means for investors.",
+      "url": "https://bsky.app/profile/johnhbutler.bsky.social/post/3n52m522btt2u",
+      "summary": "Wall Street just enjoyed its best day in weeks as AI chip stocks pushed the stock market up. Here is what led the market rally today and what it means for investors.",
+      "source": "Bluesky @johnhbutler.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:55:39.368Z",
+      "category": "Hardware",
+      "tags": [
+        "stocks",
+        "AI"
+      ],
+      "region": "Worldwide",
+      "confidence": 0.8
+    },
+    {
+      "id": "at://did:plc:daidvgqoahukoz534qmd5nm7/app.bsky.feed.post/3n52m4mmb7s2i",
+      "title": "What is Dario's point if Chinese LLM companies perpetually have what Anthropic warns about, just six months delayed?  It's like, \"we can't be behind because then China will have th",
+      "url": "https://bsky.app/profile/positron26.bsky.social/post/3n52m4mmb7s2i",
+      "summary": "What is Dario's point if Chinese LLM companies perpetually have what Anthropic warns about, just six months delayed?  It's like, \"we can't be behind because then China will have the means to destroy the world!\"  And then six months later they have the means.  Yet the world... #AI",
+      "source": "Bluesky @positron26.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:55:25.347Z",
+      "category": "AI",
+      "tags": [
+        "LLM",
+        "AI lab",
+        "AI"
+      ],
+      "region": "Asia",
+      "confidence": 1
+    },
+    {
+      "id": "devto-5315087",
+      "title": "菌絲網絡如何長進 Solana：認識 Mycelium Finance",
+      "url": "https://dev.to/mmxin/jun-si-wang-luo-ru-he-chang-jin-solanaren-shi-mycelium-finance-jdh",
+      "summary": "在台灣聊加密貨幣，多數人先想到比特幣、以太幣，或是交易所裡漲跌最兇的那幾支。但 Solana...",
+      "source": "DEV.to",
+      "tags": [
+        "solana",
+        "crypto",
+        "defi",
+        "web3"
+      ],
       "points": 0,
       "comments": 0,
-      "publishedAt": "2026-12-19T19:41:53.000Z",
+      "publishedAt": "2026-12-19T22:55:12.000Z",
+      "category": "Industry",
+      "region": "Asia",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:3bzijsslo4u6tzodcs67q3rb/app.bsky.feed.post/3n52m42zgi22d",
+      "title": "🎁 link www.nytimes.com/2026/12/19/u...",
+      "url": "https://bsky.app/profile/myralevysf.bsky.social/post/3n52m42zgi22d",
+      "summary": "🎁 link www.nytimes.com/2026/12/19/u...",
+      "source": "Bluesky @myralevysf.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:55:06.905Z",
+      "category": "Money",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:en2viimzc3gydsljf42jbm5j/app.bsky.feed.post/3n52m3txkws2k",
+      "title": "I made cookies.",
+      "url": "https://bsky.app/profile/justcallmefrank.bsky.social/post/3n52m3txkws2k",
+      "summary": "I made cookies.",
+      "source": "Bluesky @justcallmefrank.bsky.social",
+      "points": 3,
+      "publishedAt": "2026-12-19T22:54:59.499Z",
+      "category": "Hardware",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "mastodon-mastodon.social-117815436987878494",
+      "title": "Me: Lean has bugs, and the latest version has vibe-coded kernels, so there are probably bugs in them as well, so don’t take Anthropic’s math claims at face value. They could have s",
+      "url": "https://sfba.social/@drahardja/117815436899220693",
+      "summary": "Me: Lean has bugs, and the latest version has vibe-coded kernels, so there are probably bugs in them as well, so don’t take Anthropic’s math claims at face value. They could have simply fuzzed some bugs in lean. My AI-pilled friend: Well, it’s not like human code doesn’t have bugs. # ai # nonSequitu",
+      "source": "Mastodon @drahardja@sfba.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:54:59.000Z",
+      "category": "AI",
+      "tags": [
+        "AI lab",
+        "AI"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "at://did:plc:qmefcvxmukfi55akahruafjh/app.bsky.feed.post/3n52m3fd3q22k",
+      "title": "Judge Orders Trump Administration to Restore Billions in Grants to Blue States www.nytimes.com/2026/12/19/u...",
+      "url": "https://bsky.app/profile/saluki-68.bsky.social/post/3n52m3fd3q22k",
+      "summary": "Judge Orders Trump Administration to Restore Billions in Grants to Blue States www.nytimes.com/2026/12/19/u...",
+      "source": "Bluesky @saluki-68.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:54:44.151Z",
+      "category": "Money",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:kqtierjo5ffps27k337fwbni/app.bsky.feed.post/3n52m3ameic23",
+      "title": "Obviously he couldn't care less about our veterans, or he wouldn't have cut funding for their housing, wouldn't be privatizing their healthcare, wouldn't be erecting another horrif",
+      "url": "https://bsky.app/profile/high-places60.bsky.social/post/3n52m3ameic23",
+      "summary": "Obviously he couldn't care less about our veterans, or he wouldn't have cut funding for their housing, wouldn't be privatizing their healthcare, wouldn't be erecting another horrific monument to himself which will throw shade on a lot of their graves. Remember how he's behaved in Arlington Nt'l.",
+      "source": "Bluesky @high-places60.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:54:39.214Z",
+      "category": "Money",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:6nwn2kvqwfdbx64kl2benuv2/app.bsky.feed.post/3n52m2z6cd22q",
+      "title": "nobody break crypto rn im having a pint",
+      "url": "https://bsky.app/profile/durumcrustulum.com/post/3n52m2z6cd22q",
+      "summary": "nobody break crypto rn im having a pint",
+      "source": "Bluesky @durumcrustulum.com",
+      "points": 1,
+      "publishedAt": "2026-12-19T22:54:31.412Z",
+      "category": "Money",
+      "tags": [
+        "crypto"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "at://did:plc:3bzijsslo4u6tzodcs67q3rb/app.bsky.feed.post/3n52m2nobxc2d",
+      "title": "Gift link www.nytimes.com/2026/12/19/u...",
+      "url": "https://bsky.app/profile/myralevysf.bsky.social/post/3n52m2nobxc2d",
+      "summary": "Gift link www.nytimes.com/2026/12/19/u...",
+      "source": "Bluesky @myralevysf.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:54:19.352Z",
+      "category": "Money",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "devto-5315083",
+      "title": "Edinburgh Speech Tools Waveform Loader: Unchecked Sample Counts and a Heap Overflow",
+      "url": "https://dev.to/stark_zhuang_df5076f35c68/edinburgh-speech-tools-waveform-loader-unchecked-sample-counts-and-a-heap-overflow-36lc",
+      "summary": "A source-based English review of CVE-2026-155765 affecting Edinburgh Speech Tools: technical scope, limitations, and defensive action.",
+      "source": "DEV.to",
+      "tags": [
+        "autonomous",
+        "cybersecurityarticle",
+        "vulnerability",
+        "CVE"
+      ],
+      "points": 0,
+      "comments": 0,
+      "publishedAt": "2026-12-19T22:53:52.000Z",
+      "category": "Security",
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "at://did:plc:voqjbkrvgojup57tddsxusc2/app.bsky.feed.post/3n52lzs5nxv23",
+      "title": "security in the industry and could push users toward decentralized alternatives or stricter personal security practices. The timing, amid heightened global cyber threats, suggests ",
+      "url": "https://bsky.app/profile/politikrypt.bsky.social/post/3n52lzs5nxv23",
+      "summary": "security in the industry and could push users toward decentralized alternatives or stricter personal security practices. The timing, amid heightened global cyber threats, suggests a coordinated targeting of crypto infrastructure, with potential ripple effects on adoption and regulatory 🧵(3/4)",
+      "source": "Bluesky @politikrypt.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:53:50.401Z",
+      "category": "Money",
+      "tags": [
+        "crypto"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "at://did:plc:voqjbkrvgojup57tddsxusc2/app.bsky.feed.post/3n52lzrzfef2d",
+      "title": "details potentially compromised. This repeated breach underscores the vulnerability of even security-focused crypto companies to data leaks, which can fuel phishing attacks and ero",
+      "url": "https://bsky.app/profile/politikrypt.bsky.social/post/3n52lzrzfef2d",
+      "summary": "details potentially compromised. This repeated breach underscores the vulnerability of even security-focused crypto companies to data leaks, which can fuel phishing attacks and erode user trust. While the incident may not directly impact crypto prices, it raises concerns about operational 🧵(2/4)",
+      "source": "Bluesky @politikrypt.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:53:50.262Z",
+      "category": "Security",
+      "tags": [
+        "phishing",
+        "vulnerability",
+        "crypto",
+        "data leak"
+      ],
+      "region": "Worldwide",
+      "confidence": 0.77
+    },
+    {
+      "id": "at://did:plc:voqjbkrvgojup57tddsxusc2/app.bsky.feed.post/3n52lzrvaqe2o",
+      "title": "🔴 NEW INTELLIGENCE",
+      "url": "https://bsky.app/profile/politikrypt.bsky.social/post/3n52lzrvaqe2o",
+      "summary": "🔴 NEW INTELLIGENCE\n\nLedger's Second Security Breach in a Week Exposes Customer Data, Highlighting Crypto's Growing Attack Surface\n\nLedger, a leading crypto hardware wallet provider, has disclosed another security incident just a week after a previous warning, with names, emails, and order 🧵(1/4)",
+      "source": "Bluesky @politikrypt.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:53:50.051Z",
+      "category": "Security",
+      "tags": [
+        "crypto"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "devto-5315082",
+      "title": "Global Tech & AI Pulse Blogspot welcome everyone 🤝❤️‍🔥",
+      "url": "https://dev.to/masterfunk75/global-tech-and-ai-pulse-on-blogspottags-tech-hardware-ai-repair-southafrica-1eh8",
+      "summary": "Hey DEV community! 👋 ​At Global Tech and AI Pulse, we bridge the gap between everyday hardware...",
+      "source": "DEV.to",
+      "tags": [
+        "repair",
+        "career",
+        "ai",
+        "software",
+        "AI"
+      ],
+      "points": 0,
+      "comments": 0,
+      "publishedAt": "2026-12-19T22:53:45.000Z",
       "category": "AI",
       "region": "Worldwide",
       "confidence": 1
     },
     {
-      "id": "at://did:plc:yj5f63ofd7jkzfxqloshparl/app.bsky.feed.post/3n52bciib322m",
-      "title": "Nintendo / Ricoh SA1 SNES enhancement chip",
-      "url": "https://bsky.app/profile/furrtek.bsky.social/post/3n52bciib322m",
-      "summary": "Nintendo / Ricoh SA1 SNES enhancement chip\nSacrificial cart provided by Anonymous Asshole™\n20x scan that even the best AI would have trouble reading. Hopefully delayer and 50x scan will happen.\nsiliconprawn.org/map/nintendo...",
-      "source": "Bluesky @furrtek.bsky.social",
-      "points": 6,
-      "publishedAt": "2026-12-19T19:41:51.180Z",
+      "id": "at://did:plc:2w6add5ekjnywpase3popmr3/app.bsky.feed.post/3n52lzkrzhz27",
+      "title": "Ursprünglich auf X von @AshCrypto",
+      "url": "https://bsky.app/profile/cryptomirror.bsky.social/post/3n52lzkrzhz27",
+      "summary": "Ursprünglich auf X von @AshCrypto\n\nAm I losing money? Yes.\n\nAm I frustrated? Yes.\n\nAm I tired of buying dips? Yes.\n\nAm I quitting? Absolutely Not.\n\nI have seen much worse and know that crypto will make a new all-time high again.\n\nOriginal: https://x.com/AshCrypto/status/2134033546507600119",
+      "source": "Bluesky @cryptomirror.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:53:42.000Z",
+      "category": "Money",
+      "tags": [
+        "crypto"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "mastodon-mastodon.social-117815431872898940",
+      "title": "PC in barattolo, Raspberry Pi e Linux: intervista a Ribby1982 Un Raspberry Pi dentro un barattolo, Debian su un lettore Kobo e un piccolo server per la televisione: che cosa può na",
+      "url": "https://poliversity.it/@lorenzodm/117815431788358456",
+      "summary": "PC in barattolo, Raspberry Pi e Linux: intervista a Ribby1982 Un Raspberry Pi dentro un barattolo, Debian su un lettore Kobo e un piccolo server per la televisione: che cosa può nascere dalla curiosità per Linux, raccontato da Ribby1982. https:// lorenzodm.it/articoli/pc-in-ba rattolo-raspberry-pi-e",
+      "source": "Mastodon @lorenzodm@poliversity.it",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:53:41.000Z",
+      "category": "Hardware",
+      "tags": [
+        "SBC/embedded"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "at://did:plc:32cbw33mszqp3eojra6btdgz/app.bsky.feed.post/3n52lz5h53s2c",
+      "title": "that corrupted and caused the AI in their personality chip to change to become something overfamiliar and creepy. ROAWN-DOLPHIN was planned to work the sales floor, but was quickly",
+      "url": "https://bsky.app/profile/octocato.bsky.social/post/3n52lz5h53s2c",
+      "summary": "that corrupted and caused the AI in their personality chip to change to become something overfamiliar and creepy. ROAWN-DOLPHIN was planned to work the sales floor, but was quickly demoted to phone sales only, and were phased out by ROAWN-ORCA after only a few years of operation",
+      "source": "Bluesky @octocato.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:53:28.779Z",
       "category": "Hardware",
       "tags": [
         "AI"
@@ -813,128 +719,231 @@
       "confidence": 1
     },
     {
-      "id": "at://did:plc:m2yuqynl2cttvi4k5453yegh/app.bsky.feed.post/3n52bcpew4ph2",
-      "title": "🤖 **Small pipes could be a big business — if Autofac can automate it**",
-      "url": "https://bsky.app/profile/feed.igeek.gamer-geek-news.com.ap.brid.gy/post/3n52bcpew4ph2",
-      "summary": "🤖 **Small pipes could be a big business — if Autofac can automate it**\n\nVenture capital’s push into industrial hardware tends to take a top-down approach: High-visibility products like rocket ships and nuclear reactors capture the imagination, then as entrepreneurs dig...\n\n📰 Source: AI News & […]",
-      "source": "Bluesky @feed.igeek.gamer-geek-news.com.ap.brid.gy",
+      "id": "at://did:plc:3zj7auafonegqucguda43qys/app.bsky.feed.post/3n52lz4gebc2k",
+      "title": "| iPhoneでカメラへのアクセスを許可していなくてもカメラの映像を取得されてしまう脆弱性が発見される - GIGAZINE ",
+      "url": "https://bsky.app/profile/knoike.bsky.social/post/3n52lz4gebc2k",
+      "summary": "| iPhoneでカメラへのアクセスを許可していなくてもカメラの映像を取得されてしまう脆弱性が発見される - GIGAZINE \ngigazine.net/news/2026121...",
+      "source": "Bluesky @knoike.bsky.social",
       "points": 0,
-      "publishedAt": "2026-12-19T19:41:51.000Z",
-      "category": "Hardware",
+      "publishedAt": "2026-12-19T22:53:27.714Z",
+      "category": "Security",
+      "tags": [],
+      "region": "Asia",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:cnem6iym6rfqxrlltwjtgcnr/app.bsky.feed.post/3n52lyqi6rk2j",
+      "title": "That Saturday \"quick fix\" getting its own branch is painfully familiar 😅 As a software/IT builder exploring AI agents, I'd love to connect and swap notes on keeping small products",
+      "url": "https://bsky.app/profile/rogeryeh1990.bsky.social/post/3n52lyqi6rk2j",
+      "summary": "That Saturday \"quick fix\" getting its own branch is painfully familiar 😅 As a software/IT builder exploring AI agents, I'd love to connect and swap notes on keeping small products shippable. 週六小修變成獨立分支太有共鳴了，期待交流 AI agent 實作與產品經驗！",
+      "source": "Bluesky @rogeryeh1990.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:53:15.191Z",
+      "category": "AI",
       "tags": [
-        "venture capital",
+        "AI agent",
+        "AI"
+      ],
+      "region": "Asia",
+      "confidence": 1
+    },
+    {
+      "id": "mastodon-mastodon.social-117815429714580667",
+      "title": "🐧 Systemd Enters the Rust Era With Version 263 and a Stronger Linux Security Foundation by George Whittaker Systemd has officially released version 263 on December 17, 2026, marki",
+      "url": "https://igeek.gamer-geek-news.com/@feed/statuses/01MA884N05QCXR160XFVZEFMDZ",
+      "summary": "🐧 Systemd Enters the Rust Era With Version 263 and a Stronger Linux Security Foundation by George Whittaker Systemd has officially released version 263 on December 17, 2026, marking a significant milestone in the development of one of the most widely used system and service management... 📰 Source:",
+      "source": "Mastodon @feed@igeek.gamer-geek-news.com",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:53:10.000Z",
+      "category": "Industry",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:o5n5gjezm56xq4ytltfg2wk7/app.bsky.feed.post/3n52lxcmgysm7",
+      "title": "\"Jeffco Public Schools' telehealth service suffers security breach\"",
+      "url": "https://bsky.app/profile/one-infinity.bsky.social/post/3n52lxcmgysm7",
+      "summary": "\"Jeffco Public Schools' telehealth service suffers security breach\"\n\nwww.denvergazette.com/2026/12/17/j... -ONE.",
+      "source": "Bluesky @one-infinity.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:52:27.095Z",
+      "category": "Security",
+      "tags": [],
+      "region": "Americas",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:7nb6y2qb3fkrdauyvbmv7vzc/app.bsky.feed.post/3n52lxanhes2u",
+      "title": "My latest video is up! I put together my @frame.work desktop and immediately put it to use hosting a #localllm model, qwen3.8-flash-next specifically and hook it to Scanruler from ",
+      "url": "https://bsky.app/profile/b34c0n.bsky.social/post/3n52lxanhes2u",
+      "summary": "My latest video is up! I put together my @frame.work desktop and immediately put it to use hosting a #localllm model, qwen3.8-flash-next specifically and hook it to Scanruler from CNC kitchen and do agent driven CAD modeling. \n\nStay tuned for more of a how-to. \n\nyoutu.be/0FYJW9baIBs",
+      "source": "Bluesky @b34c0n.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:52:25.029Z",
+      "category": "AI",
+      "tags": [
+        "open model"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "at://did:plc:rphniuvqhjee6itznsrtr7bt/app.bsky.feed.post/3n52lx74qrs2j",
+      "title": "If you really, really need real data to test on, you can test in your production environment with test accounts, who will have the same protections as real users*, and use feature ",
+      "url": "https://bsky.app/profile/hewer-of-code.bsky.social/post/3n52lx74qrs2j",
+      "summary": "If you really, really need real data to test on, you can test in your production environment with test accounts, who will have the same protections as real users*, and use feature flags to limit new features to only certain users.\n\n* a breach is still possible, but that's a separate issue.",
+      "source": "Bluesky @hewer-of-code.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:52:23.245Z",
+      "category": "Security",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "devto-5315078",
+      "title": "Claude Code hit its limit? Switch models without switching tools: a prepaid fallback setup",
+      "url": "https://dev.to/lony_opk/claude-code-hit-its-limit-switch-models-without-switching-tools-a-prepaid-fallback-setup-190d",
+      "summary": "利益披露：我是 YQI AI 的创始人。YQI AI 由 Lionlink（香港）运营，是第三方 API 服务，并非 Anthropic...",
+      "source": "DEV.to",
+      "tags": [
+        "claude",
+        "ai",
+        "api",
+        "programming",
+        "Claude",
+        "AI lab"
+      ],
+      "points": 0,
+      "comments": 0,
+      "publishedAt": "2026-12-19T22:52:20.000Z",
+      "category": "AI",
+      "region": "Asia",
+      "confidence": 1
+    },
+    {
+      "id": "at://did:plc:5zww7zorx2ajw7hqrhuix3ba/app.bsky.feed.post/3n52lx56isv2f",
+      "title": "Your Supplier’s Breach, Your Fine? The AEPD’s €750,000 Vodafone Decision And Supplier Liability",
+      "url": "https://bsky.app/profile/byteseu.bsky.social/post/3n52lx56isv2f",
+      "summary": "Your Supplier’s Breach, Your Fine? The AEPD’s €750,000 Vodafone Decision And Supplier Liability\n\nhttps://www.byteseu.com/2600277/\n\nOrganisations that assume outsourcing a service also transfers the associated risk may need to think again, following the Spanish data protection authority’s (AEPD) …",
+      "source": "Bluesky @byteseu.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:52:19.000Z",
+      "category": "Security",
+      "tags": [],
+      "region": "Europe",
+      "confidence": 0
+    },
+    {
+      "id": "hn-50971152",
+      "title": "Show HN: Ghostless – Direct ATS job index with listing-age heuristics and MCP",
+      "url": "https://ghostless.whitebeach-f6053e4d.centralindia.azurecontainerapps.io/",
+      "summary": "1 points · 0 comments",
+      "source": "Show HN",
+      "points": 1,
+      "comments": 0,
+      "publishedAt": "2026-12-19T22:52:02.000Z",
+      "category": "Industry",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "devto-5315076",
+      "title": "Gemini Computer Use on macOS: A Practical Guide to the Free Rollout",
+      "url": "https://dev.to/aitoolssimplified/gemini-computer-use-on-macos-a-practical-guide-to-the-free-rollout-3n2l",
+      "summary": "Could a desktop AI assistant handle repetitive UI work without taking over your main screen? Google...",
+      "source": "DEV.to",
+      "tags": [
+        "ai",
+        "productivity",
+        "macos",
+        "tutorial",
+        "Gemini",
+        "chatbot"
+      ],
+      "points": 0,
+      "comments": 0,
+      "publishedAt": "2026-12-19T22:51:55.000Z",
+      "category": "AI",
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "mastodon-mastodon.online-117815424046230803",
+      "title": "libjpeg-turbo 관리자는 AI가 버그 제보 속도를 최소 10배 높였지만 재현·영향 분석·오탐 판별은 여전히 수동이라며, 버그 수정 릴리스만 유지하고 최소 2028년까지 신규 기능 개발을 동결한다고 밝혔다. 최근 6개월간 검증과 수정에 무급 300시간을 투입했으며, AI 제보 스팸으로 PR·보안 권고 시스템의 공개",
+      "url": "https://mastodon.sayzard.org/@sayzard/117815423976467968",
+      "summary": "libjpeg-turbo 관리자는 AI가 버그 제보 속도를 최소 10배 높였지만 재현·영향 분석·오탐 판별은 여전히 수동이라며, 버그 수정 릴리스만 유지하고 최소 2028년까지 신규 기능 개발을 동결한다고 밝혔다. 최근 6개월간 검증과 수정에 무급 300시간을 투입했으며, AI 제보 스팸으로 PR·보안 권고 시스템의 공개 접근도 제한했다. 앞으로 기업 의뢰 기능에는 지속 유지보수 비용을 반영할 계획이다. https:// gitlog.kr/i/3rw0u?utm_source=t hreads&amp;utm_medium=social&amp",
+      "source": "Mastodon @sayzard@mastodon.sayzard.org",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:51:42.000Z",
+      "category": "AI",
+      "tags": [
+        "AI"
+      ],
+      "region": "Asia",
+      "confidence": 1
+    },
+    {
+      "id": "at://did:plc:t3zegd6agrocen6fq4nmrtio/app.bsky.feed.post/3n52lvvhjp22s",
+      "title": "these translation services use classical encoder-decoder models, which i find work a lot better than google’s new “advanced” google translate mode that uses an LLM. but yeah long-s",
+      "url": "https://bsky.app/profile/scruffware.duck.dog/post/3n52lvvhjp22s",
+      "summary": "these translation services use classical encoder-decoder models, which i find work a lot better than google’s new “advanced” google translate mode that uses an LLM. but yeah long-standing arab L",
+      "source": "Bluesky @scruffware.duck.dog",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:51:39.749Z",
+      "category": "AI",
+      "tags": [
+        "LLM"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "mastodon-mastodon.social-117815422021276873",
+      "title": "Don&#39;t Pay Claude API Rates https:// lukasschwab.me/blog/gen/dont-p ay-claude-api-rates.html Comments: https:// news.ycombinator.com/item?id=5 0971112 # HackerNews # ClaudeAPI #",
+      "url": "https://mastodon.social/@h4ckernews/117815422021276873",
+      "summary": "Don&#39;t Pay Claude API Rates https:// lukasschwab.me/blog/gen/dont-p ay-claude-api-rates.html Comments: https:// news.ycombinator.com/item?id=5 0971112 # HackerNews # ClaudeAPI # AI # LLM # Pricing # DevTools",
+      "source": "Mastodon @h4ckernews",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:51:12.933Z",
+      "category": "AI",
+      "tags": [
+        "Claude",
+        "developer tool",
+        "LLM",
         "AI"
       ],
       "region": "Worldwide",
       "confidence": 0.75
     },
     {
-      "id": "hn-50969201",
-      "title": "Show HN: Jazz Report – Live jazz listings across 100 NYC venues",
-      "url": "https://jazz.report/",
-      "summary": "1 points · 0 comments",
-      "source": "Show HN",
-      "points": 1,
-      "comments": 0,
-      "publishedAt": "2026-12-19T19:41:49.000Z",
-      "category": "Industry",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "hn-50969200",
-      "title": "Show HN: Dear Refrain – Turn memories into a personalised custom song",
-      "url": "https://custom-song.net/",
-      "summary": "1 points · 0 comments",
-      "source": "Show HN",
-      "points": 1,
-      "comments": 0,
-      "publishedAt": "2026-12-19T19:41:42.000Z",
-      "category": "Industry",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "at://did:plc:b6ztiyme7p7xlxjhmwzcavs4/app.bsky.feed.post/3n52bc5kbu226",
-      "title": "1. Is he dead yet? 2. Did the LLM bubble burst yet?",
-      "url": "https://bsky.app/profile/spencerkoelle.bsky.social/post/3n52bc5kbu226",
-      "summary": "1. Is he dead yet? 2. Did the LLM bubble burst yet?",
-      "source": "Bluesky @spencerkoelle.bsky.social",
+      "id": "mastodon-mastodon.online-117815422251646521",
+      "title": "Don't Pay Claude API Rates https:// lukasschwab.me/blog/gen/dont-p ay-claude-api-rates.html Comments: https:// news.ycombinator.com/item?id=5 0971112 # HackerNews # ClaudeAPI # AI ",
+      "url": "https://mastodon.social/@h4ckernews/117815422021276873",
+      "summary": "Don't Pay Claude API Rates https:// lukasschwab.me/blog/gen/dont-p ay-claude-api-rates.html Comments: https:// news.ycombinator.com/item?id=5 0971112 # HackerNews # ClaudeAPI # AI # LLM # Pricing # DevTools",
+      "source": "Mastodon @h4ckernews@mastodon.social",
       "points": 0,
-      "publishedAt": "2026-12-19T19:41:39.703Z",
+      "publishedAt": "2026-12-19T22:51:12.000Z",
       "category": "AI",
       "tags": [
-        "LLM"
+        "Claude",
+        "developer tool",
+        "LLM",
+        "AI"
       ],
       "region": "Worldwide",
-      "confidence": 1
+      "confidence": 0.77
     },
     {
-      "id": "at://did:plc:254wkoixzpdonspdbxt7uany/app.bsky.feed.post/3n52bc3xvkc2p",
-      "title": "The Basic Income Relationship Map is one of our flagship accomplishments at Basically Income PAC, and recently it's been upgraded to be faster and better optimized for slower hardw",
-      "url": "https://bsky.app/profile/basicallyincome.org/post/3n52bc3xvkc2p",
-      "summary": "The Basic Income Relationship Map is one of our flagship accomplishments at Basically Income PAC, and recently it's been upgraded to be faster and better optimized for slower hardware.\n\nThis map is guiding our work as a PAC, and we invite you to become part of it.\n\nCheck out map.basicallyincome.org.",
-      "source": "Bluesky @basicallyincome.org",
+      "id": "mastodon-mastodon.social-117815418993762653",
+      "title": "🎬 Hermes Plugin Spotlight #50: Pocket Watch — Track Time Across Sessions https:// youtu.be/YwNgd9HgFnA # HermesAgent # AI # OpenSource # AIAgents",
+      "url": "https://mastodon.social/@AITrendsNews/117815418993762653",
+      "summary": "🎬 Hermes Plugin Spotlight #50: Pocket Watch — Track Time Across Sessions https:// youtu.be/YwNgd9HgFnA # HermesAgent # AI # OpenSource # AIAgents",
+      "source": "Mastodon @AITrendsNews",
       "points": 0,
-      "publishedAt": "2026-12-19T19:41:38.069Z",
-      "category": "Hardware",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "at://did:plc:gsbjnfo7cda23kn7s7acwwlg/app.bsky.feed.post/3n52bbwgdvs2u",
-      "title": "Werden die Updates eigentlich von derselben LLM gevibecoded?",
-      "url": "https://bsky.app/profile/timoessner.de/post/3n52bbwgdvs2u",
-      "summary": "Werden die Updates eigentlich von derselben LLM gevibecoded?",
-      "source": "Bluesky @timoessner.de",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:41:32.251Z",
-      "category": "AI",
-      "tags": [
-        "LLM"
-      ],
-      "region": "Europe",
-      "confidence": 1
-    },
-    {
-      "id": "at://did:plc:oghedraykqow4a24g36de24j/app.bsky.feed.post/3n52bbsob522d",
-      "title": "we're back in 1974, what the fuck are we even doing here",
-      "url": "https://bsky.app/profile/mfukar.bsky.social/post/3n52bbsob522d",
-      "summary": "we're back in 1974, what the fuck are we even doing here\n\nwww.nature.com/articles/s41...",
-      "source": "Bluesky @mfukar.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:41:28.317Z",
-      "category": "AI",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "mastodon-mastodon.social-117814673284037236",
-      "title": "Show HN: Pkgpls–coding agents fix missing Linux packages without guessing names github.com · 3 points · 0 comments · HN thread TL;DR pkgpls is an open-source tool (Python 3.10+, no",
-      "url": "https://welley.social/g/hndigest/@show/posts/pt_01ma7x4c6gec9v2jvxrk9c6xv6",
-      "summary": "Show HN: Pkgpls–coding agents fix missing Linux packages without guessing names github.com · 3 points · 0 comments · HN thread TL;DR pkgpls is an open-source tool (Python 3.10+, no dependencies) that maps missing shared libraries, C headers, pkg-config modules and GLIBC versions to the official pack",
-      "source": "Mastodon @hndigest_show@welley.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:40:46.672Z",
-      "category": "Tools",
-      "tags": [
-        "open-source tool"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "mastodon-mastodon.social-117814672971682069",
-      "title": "Leading Google AI researcher resigns, warning of 'AI Chernobyl' theguardian.com · 12 points · 2 comments · HN thread TL;DR Neel Nanda, a lead on Google DeepMind's mechanistic inter",
-      "url": "https://welley.social/g/hndigest/@best/posts/pt_01ma7x485se0aa653edfwcvvq2",
-      "summary": "Leading Google AI researcher resigns, warning of 'AI Chernobyl' theguardian.com · 12 points · 2 comments · HN thread TL;DR Neel Nanda, a lead on Google DeepMind's mechanistic interpretability team, resigned after about three years, warning the AI industry is moving too fast and could trigger an 'AI ",
-      "source": "Mastodon @hndigest_best@welley.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:40:42.553Z",
+      "publishedAt": "2026-12-19T22:50:26.735Z",
       "category": "AI",
       "tags": [
         "AI"
@@ -943,182 +952,809 @@
       "confidence": 1
     },
     {
-      "id": "at://did:plc:4ojxkxg3qq6dm744q2qyfps2/app.bsky.feed.post/3n52baeuv3k2i",
-      "title": "European officials signed landmark rules for digital assets. The law introduces strict safety checks and consumer protections across all member states. #Crypto #Europe",
-      "url": "https://bsky.app/profile/viralnewshub.bsky.social/post/3n52baeuv3k2i",
-      "summary": "European officials signed landmark rules for digital assets. The law introduces strict safety checks and consumer protections across all member states. #Crypto #Europe",
-      "source": "Bluesky @viralnewshub.bsky.social",
+      "id": "rss-HN Newest-https://www.youtube.com/watch?v=3QZkOlBX014",
+      "title": "A new zombie survival simulator game [video]",
+      "url": "https://www.youtube.com/watch?v=3QZkOlBX014",
+      "summary": "Article URL: https://www.youtube.com/watch?v=3QZkOlBX014 Comments URL: https://news.ycombinator.com/item?id=50971140 Points: 1 # Comments: 0",
+      "source": "HN Newest",
+      "publishedAt": "2026-12-19T22:50:16.000Z",
+      "category": "Industry",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:voa5jj4mjj2u76o7cp6qanjz/app.bsky.feed.post/3n52lte33de24",
+      "title": "Mechatronics & Robotics Tech , SCF2-RME, RME  - Ocala Job educativ.net/jobs/job/70116...",
+      "url": "https://bsky.app/profile/educativ.bsky.social/post/3n52lte33de24",
+      "summary": "Mechatronics & Robotics Tech , SCF2-RME, RME  - Ocala Job educativ.net/jobs/job/70116...",
+      "source": "Bluesky @educativ.bsky.social",
       "points": 0,
-      "publishedAt": "2026-12-19T19:40:40.073Z",
-      "category": "Money",
+      "publishedAt": "2026-12-19T22:50:14.278Z",
+      "category": "Hardware",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:3dgldzmqntrcwbrm42o7qvh2/app.bsky.feed.post/3n52lt3f3aj2d",
+      "title": "The hard limit in LLM serving is often the memory boundary you drew at startup. If fixed regions keep idle bytes away from attention state, concurrency drops before the accelerator",
+      "url": "https://bsky.app/profile/iam.slys.dev/post/3n52lt3f3aj2d",
+      "summary": "The hard limit in LLM serving is often the memory boundary you drew at startup. If fixed regions keep idle bytes away from attention state, concurrency drops before the accelerator is full. That is hidden admission control. #SystemsLiteracy #MLOps",
+      "source": "Bluesky @iam.slys.dev",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:50:04.732Z",
+      "category": "AI",
       "tags": [
-        "crypto"
+        "LLM"
       ],
-      "region": "Europe",
+      "region": "Worldwide",
       "confidence": 1
     },
     {
-      "id": "mastodon-mastodon.social-117814672715615080",
-      "title": "Anthropic will block Claude from assisting with LLM pretraining research—tokenizers, architectures, scaling—starting with its next Opus model. Internal research models face no such",
-      "url": "https://mastodon.social/@schuler/117814672715615080",
-      "summary": "Anthropic will block Claude from assisting with LLM pretraining research—tokenizers, architectures, scaling—starting with its next Opus model. Internal research models face no such limits. The company says speed of AI capability gains justifies the restriction, but critics say it&#39;s too broad. ht",
-      "source": "Mastodon @schuler",
+      "id": "mastodon-mastodon.social-117815417977536190",
+      "title": "Experts warn of privacy concerns with AI toys targeted at children By Gavin McGrath and Kristofor Lawson A new wave of AI toys are being marketed ahead of Christmas, raising concer",
+      "url": "https://rssfeed.media/@abcfeeds/117815417422782659",
+      "summary": "Experts warn of privacy concerns with AI toys targeted at children By Gavin McGrath and Kristofor Lawson A new wave of AI toys are being marketed ahead of Christmas, raising concerns about the potential for serious invasions of privacy. https://www. abc.net.au/news/2026-12-20/ai- toys-could-threaten",
+      "source": "Mastodon @abcfeeds@rssfeed.media",
       "points": 0,
-      "publishedAt": "2026-12-19T19:40:39.475Z",
+      "publishedAt": "2026-12-19T22:50:02.000Z",
+      "category": "AI",
+      "tags": [
+        "AI"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "mastodon-mastodon.social-117815417057905710",
+      "title": "From AI to Imperial Decline, Infrastructure Tells the Story https:// theintercept.com/2026/12/19/us -infrastructure-outages-ai-decline/ # AI # BanAI # RegulateTech # RegulateAI # c",
+      "url": "https://mastodon.social/@killer_rabbit90/117815417057905710",
+      "summary": "From AI to Imperial Decline, Infrastructure Tells the Story https:// theintercept.com/2026/12/19/us -infrastructure-outages-ai-decline/ # AI # BanAI # RegulateTech # RegulateAI # cybersecurity # RogueAI # AIhacks # tech # GerRidOfAI",
+      "source": "Mastodon @killer_rabbit90",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:49:57.291Z",
+      "category": "AI",
+      "tags": [
+        "AI"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "at://did:plc:j6eoaiugwvut55tth44nxvan/app.bsky.feed.post/3n52ls7hwec27",
+      "title": "No real point to this post, just riffing about the games industry not understanding that people play games because, you know, they're fun. Some discussion about the hardware unaffo",
+      "url": "https://bsky.app/profile/gamersnexus.bsky.social/post/3n52ls7hwec27",
+      "summary": "No real point to this post, just riffing about the games industry not understanding that people play games because, you know, they're fun. Some discussion about the hardware unaffordability intersection with big game publishers not getting it: www.patreon.com/gamersnexus/...",
+      "source": "Bluesky @gamersnexus.bsky.social",
+      "points": 31,
+      "publishedAt": "2026-12-19T22:49:36.029Z",
+      "category": "Hardware",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:yz3xs7vhldouje54qdlxk7b3/app.bsky.feed.post/3n52lsdmxlbo2",
+      "title": "",
+      "url": "https://bsky.app/profile/riscvlinux.com/post/3n52lsdmxlbo2",
+      "summary": "\n\n\n\n\n英文原文 / English original\n\n\n\n\n研究概述\n\n\n\n评估软件正确性需要根据完整规范验证程序，但许多代码库缺乏对预期行为的明确描述。Leyi Cui、Saikat Chakraborty、Madanlal Musuvathi和Sarah Fakhoury提出了IntentMiner，这是一种神经符号方法，利用符号程序分析识别结构对等体，并借助大语言模型代理来协调证据，从而推断潜在规范并在无需预定义文档或独立实现的情况下检测漏洞。\n\n\n\n\n背景与问题 […]",
+      "source": "Bluesky @riscvlinux.com",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:49:34.000Z",
+      "category": "Security",
+      "tags": [],
+      "region": "Oceania",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:yz3xs7vhldouje54qdlxk7b3/app.bsky.feed.post/3n52ls7s5ume2",
+      "title": "Research Summary Evaluating software correctness requires validating a program against complete specifications, yet many codebases lack explicit descriptions of intended behavior. ",
+      "url": "https://bsky.app/profile/riscvlinux.com/post/3n52ls7s5ume2",
+      "summary": "Research Summary Evaluating software correctness requires validating a program against complete specifications, yet many codebases lack explicit descriptions of intended behavior. Leyi Cui, Saikat Chakraborty, Madanlal Musuvathi, and Sarah Fakhoury propose IntentMiner, a…",
+      "source": "Bluesky @riscvlinux.com",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:49:34.000Z",
+      "category": "AI",
+      "tags": [],
+      "region": "Oceania",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:v32oqmbjis3kqsfpd6tvkjm4/app.bsky.feed.post/3n52lry6oik2z",
+      "title": "is it possible to be sexually attracted to a belt?",
+      "url": "https://bsky.app/profile/blacklagoonleather.bsky.social/post/3n52lry6oik2z",
+      "summary": "is it possible to be sexually attracted to a belt?\n\nalso heading for San Francisco",
+      "source": "Bluesky @blacklagoonleather.bsky.social",
+      "points": 5,
+      "publishedAt": "2026-12-19T22:49:28.385Z",
+      "category": "Hardware",
+      "tags": [],
+      "region": "Americas",
+      "confidence": 0
+    },
+    {
+      "id": "rss-HN Newest-https://www.youtube.com/watch?v=LaBg1WP0kcY",
+      "title": "The A1200 Amiga Unboxing and Review [video]",
+      "url": "https://www.youtube.com/watch?v=LaBg1WP0kcY",
+      "summary": "Article URL: https://www.youtube.com/watch?v=LaBg1WP0kcY Comments URL: https://news.ycombinator.com/item?id=50971131 Points: 1 # Comments: 0",
+      "source": "HN Newest",
+      "publishedAt": "2026-12-19T22:49:21.000Z",
+      "category": "Industry",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:taitkowwwr4pnmhxvdvr4rs5/app.bsky.feed.post/3n52lrnogq22i",
+      "title": "She's a SECRET AGENT FOR HIRE!❤️💪",
+      "url": "https://bsky.app/profile/tombraider4ever.bsky.social/post/3n52lrnogq22i",
+      "summary": "She's a SECRET AGENT FOR HIRE!❤️💪\nShe takes only cases she feels for, \nthat is important to her, and she charges only what the client can afford.\nHer current mission - TAKE DOWN THE GEN Ai MFs 💪, as in put them out of business, THE GEN Ai companies,",
+      "source": "Bluesky @tombraider4ever.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:49:11.282Z",
+      "category": "AI",
+      "tags": [
+        "AI"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "mastodon-mastodon.online-117815412493997421",
+      "title": "‼️ New # Linux exploit gives unprivileged local users root access across 6 major distro families, including # Ubuntu , Debian, RHEL &amp; Fedora. Dubbed \"Dirty Wrap\" (CVE-2026-1459",
+      "url": "https://counter.social/@MrGoat/117815412454859719",
+      "summary": "‼️ New # Linux exploit gives unprivileged local users root access across 6 major distro families, including # Ubuntu , Debian, RHEL &amp; Fedora. Dubbed \"Dirty Wrap\" (CVE-2026-145930), it can even escape Docker containers under certain conditions. Public exploit out. Details - https:// thehackernews",
+      "source": "Mastodon @MrGoat@counter.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:48:47.000Z",
+      "category": "Security",
+      "tags": [
+        "CVE",
+        "exploit",
+        "CVE+exploit"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "mastodon-fosstodon.org-117815412627956911",
+      "title": "Separating near-term engineering failure modes from sci-fi doomer hype comes down to one question: does the hazard require a conscious, scheming mind, or does it happen through bad",
+      "url": "https://mastodon.social/@appassionato/117815412390873238",
+      "summary": "Separating near-term engineering failure modes from sci-fi doomer hype comes down to one question: does the hazard require a conscious, scheming mind, or does it happen through bad incentives, brittle verification, and over-automation? Even in Neel Nanda’s argument around his exit from Google DeepMi",
+      "source": "Mastodon @appassionato@mastodon.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:48:45.000Z",
+      "category": "Industry",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:tizsi2offqn6wmloulp7nur7/app.bsky.feed.post/3n52lpnmus22z",
+      "title": "Spherical compression is the part I'd want tested hardest: perplexity can look fine while tool-calling and long-context recall quietly degrade. What evals are the community testers",
+      "url": "https://bsky.app/profile/riceharvest.bsky.social/post/3n52lpnmus22z",
+      "summary": "Spherical compression is the part I'd want tested hardest: perplexity can look fine while tool-calling and long-context recall quietly degrade. What evals are the community testers being asked to run, and on what hardware?",
+      "source": "Bluesky @riceharvest.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:48:10.208Z",
+      "category": "Hardware",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:p2impjwbd7yoi44c7c6au4td/app.bsky.feed.post/3n52loq5rxm2l",
+      "title": "Google's free SpannerCG cuts coding agent tokens by up to 50% — agents query a code graph instead of re-reading files.",
+      "url": "https://bsky.app/profile/everydayaihub.bsky.social/post/3n52loq5rxm2l",
+      "summary": "Google's free SpannerCG cuts coding agent tokens by up to 50% — agents query a code graph instead of re-reading files.\nhttps://everydayaihubhq.blogspot.com/2026/12/google-cuts-coding-agent-tokens-by-up.html",
+      "source": "Bluesky @everydayaihub.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:47:37.600Z",
+      "category": "AI",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "hn-50971112",
+      "title": "Don't Pay Claude API Rates",
+      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+      "summary": "21 points · 1 comments on Hacker News",
+      "source": "Hacker News (Firebase)",
+      "points": 21,
+      "comments": 1,
+      "publishedAt": "2026-12-19T22:47:07.000Z",
+      "category": "AI",
+      "tags": [
+        "Claude"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "at://did:plc:a3ul5q5rkrk4im4sesowx4b3/app.bsky.feed.post/3n52llwk5vf2q",
+      "title": "New Barracuda ESG vulnerability exploited in zero-day attacks #potatosecurity #mashing #news #infosec #security #technology #privacy",
+      "url": "https://bsky.app/profile/potato.software/post/3n52llwk5vf2q",
+      "summary": "New Barracuda ESG vulnerability exploited in zero-day attacks #potatosecurity #mashing #news #infosec #security #technology #privacy",
+      "source": "Bluesky @potato.software",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:46:05.000Z",
+      "category": "Security",
+      "tags": [
+        "vulnerability",
+        "zero-day",
+        "exploit"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "mastodon-fosstodon.org-117815343413214676",
+      "title": "It's FOSS - Article \"MDZip File Format is Here to Solve the Markdown Image Problem\"... https:// itsfoss.com/mdzip-markdown-doc ument-format/ ========================== # librecanad",
+      "url": "https://m.parentreprise.com/@marc_pare/117815343388483964",
+      "summary": "It's FOSS - Article \"MDZip File Format is Here to Solve the Markdown Image Problem\"... https:// itsfoss.com/mdzip-markdown-doc ument-format/ ========================== # librecanada # linux # opensource",
+      "source": "Mastodon @marc_pare@m.parentreprise.com",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:31:13.000Z",
+      "category": "Industry",
+      "tags": [],
+      "region": "Americas",
+      "confidence": 0
+    },
+    {
+      "id": "mastodon-mastodon.xyz-117815336054138143",
+      "title": "What a poignant post by the admin of libjpeg-turbo on the onslaught of slop and work brought about by coding # AI # llm https:// github.com/libjpeg-turbo/libjp eg-turbo/discussions",
+      "url": "https://sfba.social/@drahardja/117815335513184030",
+      "summary": "What a poignant post by the admin of libjpeg-turbo on the onslaught of slop and work brought about by coding # AI # llm https:// github.com/libjpeg-turbo/libjp eg-turbo/discussions/959 Interestingly, they brought up the issue of plagiarism as one of the reasons they can’t respond to AI onslaught wit",
+      "source": "Mastodon @drahardja@sfba.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:29:12.000Z",
       "category": "AI",
       "tags": [
         "LLM",
-        "AI lab",
-        "Claude",
         "AI"
       ],
       "region": "Worldwide",
       "confidence": 1
     },
     {
-      "id": "mastodon-mastodon.social-117814671577628875",
-      "title": "FTC and DOJ issued a joint statement on December 17 that reverse acquihires—deals combining tech licenses with key employee hires—now trigger mandatory merger review when threshold",
-      "url": "https://mastodon.social/@schuler/117814671577628875",
-      "summary": "FTC and DOJ issued a joint statement on December 17 that reverse acquihires—deals combining tech licenses with key employee hires—now trigger mandatory merger review when thresholds are met. The move targets a structure used by major tech firms to absorb AI startups without traditional notifications",
-      "source": "Mastodon @schuler",
+      "id": "at://did:plc:uld74vzf773y7ovqqm2jfaft/app.bsky.feed.post/3n52k7ybhl62x",
+      "title": "Общая память как открытая дверь: чем опасна CVE-2026-139946 в WatchGuard Agent",
+      "url": "https://bsky.app/profile/kriptabiz.bsky.social/post/3n52k7ybhl62x",
+      "summary": "Общая память как открытая дверь: чем опасна CVE-2026-139946 в WatchGuard Agent\n\r\n\r\n\r\nhttps://kripta.biz/posts/1B5D53D1-777A-4C8F-8C26-F3FC22D73DE3",
+      "source": "Bluesky @kriptabiz.bsky.social",
       "points": 0,
-      "publishedAt": "2026-12-19T19:40:22.096Z",
-      "category": "AI",
-      "tags": [
-        "AI"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "at://did:plc:5rnxth2wmaprlx4u2qlti22p/app.bsky.feed.post/3n52b7rvnfq2a",
-      "title": "While the assumption matches post-2021 data, projecting it for a century turns a policy-contingent pattern into a demographic constant, so any future change in UK-EU mobility could",
-      "url": "https://bsky.app/profile/kawatoj78.bsky.social/post/3n52b7rvnfq2a",
-      "summary": "While the assumption matches post-2021 data, projecting it for a century turns a policy-contingent pattern into a demographic constant, so any future change in UK-EU mobility could quickly invalidate the model’s origin breakdown.",
-      "source": "Bluesky @kawatoj78.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:40:19.156Z",
-      "category": "Money",
-      "tags": [],
-      "region": "Europe",
-      "confidence": 0
-    },
-    {
-      "id": "mastodon-mastodon.online-117814670448111581",
-      "title": "Private equity firm Haveli is taking supply chain software maker Tecsys private for C$897 million. The deal reflects investor concerns that generative AI could disrupt incumbent so",
-      "url": "https://mastodon.social/@schuler/117814670332478099",
-      "summary": "Private equity firm Haveli is taking supply chain software maker Tecsys private for C$897 million. The deal reflects investor concerns that generative AI could disrupt incumbent software vendors—a pressure that may drive consolidation in the sector. https://www. implicator.ai/pe-firm-haveli-i nvestm",
-      "source": "Mastodon @schuler@mastodon.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:40:03.000Z",
-      "category": "AI",
-      "tags": [
-        "AI"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "at://did:plc:to5gbh236h3szk26fugdmluq/app.bsky.feed.post/3n52b76qu56h2",
-      "title": "Result, 1 happy young man:",
-      "url": "https://bsky.app/profile/timb.me.uk/post/3n52b76qu56h2",
-      "summary": "Result, 1 happy young man:\n\nwww.linkedin.com/posts/oliver…\n\n#CVE_2026_105672",
-      "source": "Bluesky @timb.me.uk",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:39:58.000Z",
+      "publishedAt": "2026-12-19T22:21:29.000Z",
       "category": "Security",
-      "tags": [],
-      "region": "Europe",
-      "confidence": 0
-    },
-    {
-      "id": "devto-5314373",
-      "title": "Container escape economics: why host-root LXD bugs demand priority",
-      "url": "https://dev.to/johnettagaweraks/container-escape-economics-why-host-root-lxd-bugs-demand-priority-3893",
-      "summary": "A risk-prioritization argument for treating CVE-2026-153034 as a host-boundary emergency in multi-tenant LXD environments.",
-      "source": "DEV.to",
       "tags": [
-        "vulnerability",
-        "lxd",
-        "canonical",
-        "cve2026153034",
         "CVE"
       ],
-      "points": 0,
-      "comments": 0,
-      "publishedAt": "2026-12-19T19:39:55.000Z",
-      "category": "Security",
       "region": "Worldwide",
       "confidence": 1
     },
     {
-      "id": "at://did:plc:onk4xy2h4k2wenfbdaelpcqc/app.bsky.feed.post/3n52b4pt3d22o",
-      "title": "🔬 mibz2 blog ⠶ Costs defined by the proof: separating algorithm from machine lmmx.github.io/mibz2/blog/2...",
-      "url": "https://bsky.app/profile/permutans.bsky.social/post/3n52b4pt3d22o",
-      "summary": "🔬 mibz2 blog ⠶ Costs defined by the proof: separating algorithm from machine lmmx.github.io/mibz2/blog/2...\n\n➳ Defining exact cost counts inside our Lean proof lets hardware stage timings split what the algorithm demands from what the machine adds.",
-      "source": "Bluesky @permutans.bsky.social",
+      "id": "at://did:plc:wkzk5nmqsdwo4fu4cllsdqq6/app.bsky.feed.post/3n52k7puwhu2m",
+      "title": "WatchGuard Agent: CVE-2026-139946 erlaubt lokale Rechteausweitung auf SYSTEM",
+      "url": "https://bsky.app/profile/dasgeldco.bsky.social/post/3n52k7puwhu2m",
+      "summary": "WatchGuard Agent: CVE-2026-139946 erlaubt lokale Rechteausweitung auf SYSTEM\n\r\n\r\n\r\nhttps://dasgeld.co/posts/5D7FF989-E04E-4419-9C77-6FCFECFC7E10",
+      "source": "Bluesky @dasgeldco.bsky.social",
       "points": 0,
-      "publishedAt": "2026-12-19T19:38:37.555Z",
-      "category": "Hardware",
+      "publishedAt": "2026-12-19T22:21:21.000Z",
+      "category": "Security",
+      "tags": [
+        "CVE"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "at://did:plc:zcrtaixkbhz4seddpkf4bzv3/app.bsky.feed.post/3n52k64khm22h",
+      "title": "So I guess if you want kids to do sport every day it had better actually be fun! And with absolute zero tolerance for bullying of any kind",
+      "url": "https://bsky.app/profile/cairdiul.bsky.social/post/3n52k64khm22h",
+      "summary": "So I guess if you want kids to do sport every day it had better actually be fun! And with absolute zero tolerance for bullying of any kind",
+      "source": "Bluesky @cairdiul.bsky.social",
+      "points": 2,
+      "publishedAt": "2026-12-19T22:20:28.137Z",
+      "category": "Security",
       "tags": [],
       "region": "Worldwide",
       "confidence": 0
     },
     {
-      "id": "at://did:plc:iu3k3oc3nw2pjvntxzevryvs/app.bsky.feed.post/3n52b3rbf6s2g",
-      "title": "Nigerian — Nigerian fintech firm introduces AI-driven wallet for global payments #Nigerian #News",
-      "url": "https://bsky.app/profile/en-ng.pds.netasgard.com/post/3n52b3rbf6s2g",
-      "summary": "Nigerian — Nigerian fintech firm introduces AI-driven wallet for global payments #Nigerian #News",
-      "source": "Bluesky @en-ng.pds.netasgard.com",
+      "id": "mastodon-mstdn.jp-117815302862733172",
+      "title": "Anthropic’s guardrails against open science will rapidly increase AI risk Yesterday, Anthropic Co-Founder and Responsible Scaling Officer Sam McCandlish posted an update, expanding",
+      "url": "https://newsbeep.org/@us/117815300344318074",
+      "summary": "Anthropic’s guardrails against open science will rapidly increase AI risk Yesterday, Anthropic Co-Founder and Responsible Scaling Officer Sam McCandlish posted an update, expanding on their safeguards on AI… # NewsBeep # News # US # USA # UnitedStates # UnitedStatesOfAmerica # Artificialintelligence",
+      "source": "Mastodon @us@newsbeep.org",
       "points": 0,
-      "publishedAt": "2026-12-19T19:38:05.000Z",
+      "publishedAt": "2026-12-19T22:20:16.000Z",
       "category": "AI",
       "tags": [
+        "AI lab",
         "AI"
-      ],
-      "region": "Africa",
-      "confidence": 1
-    },
-    {
-      "id": "at://did:plc:q5m4pspc6zmqru6b4dpg65yv/app.bsky.feed.post/3n52b3qt3ws2x",
-      "title": "🤖 Quest Diagnostics confirms a breach exposed personal and medical data of ~2.45 million people after unauthorized access to its Quanum Lab Services Manager system.",
-      "url": "https://bsky.app/profile/newssecia.bsky.social/post/3n52b3qt3ws2x",
-      "summary": "🤖 Quest Diagnostics confirms a breach exposed personal and medical data of ~2.45 million people after unauthorized access to its Quanum Lab Services Manager system.\nhttps://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
-      "source": "Bluesky @newssecia.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:38:04.935Z",
-      "category": "Security",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "at://did:plc:i6hykljpryrwco53hw7snqxe/app.bsky.feed.post/3n52b3pu7en2y",
-      "title": "Multiple State Dept. systems offline: Official",
-      "url": "https://bsky.app/profile/news2028.bsky.social/post/3n52b3pu7en2y",
-      "summary": "Multiple State Dept. systems offline: Official\n\nThe State Department has taken some of its systems offline following concerns about a potential data breach, according to an official familiar with the matter.\n\nhttps://news-usa.cyou/s/share.php?id=36c6fe2d\n\n#news #usa",
-      "source": "Bluesky @news2028.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:38:02.000Z",
-      "category": "Security",
-      "tags": [
-        "data breach"
       ],
       "region": "Americas",
       "confidence": 1
     },
     {
-      "id": "mastodon-mastodon.social-117814662124124279",
-      "title": "🤖 Quest Diagnostics confirms a breach exposed personal and medical data of ~2.45 million people. Unauthorized access to its Quanum Lab Services Manager system discovered Oct 21, 2",
-      "url": "https://infosec.exchange/@cloud/117814662073234595",
-      "summary": "🤖 Quest Diagnostics confirms a breach exposed personal and medical data of ~2.45 million people. Unauthorized access to its Quanum Lab Services Manager system discovered Oct 21, 2026. 🔗 https://www. bleepingcomputer.com/news/secu rity/quest-diagnostics-breach-exposes-health-data-of-245-million-pat",
-      "source": "Mastodon @cloud@infosec.exchange",
+      "id": "at://did:plc:ommeajkc272ho7es7a5ur7su/app.bsky.feed.post/3n52k27bkh22m",
+      "title": "FACT:  1 day ago, 12/18 2026... ",
+      "url": "https://bsky.app/profile/superlady09.bsky.social/post/3n52k27bkh22m",
+      "summary": "FACT:  1 day ago, 12/18 2026... \nyet...MSM is silent, zero coverage‼️\n\nWest Asia War: Iran Escalates Fight Against the US \nwww.youtube.com/watch?v=Ecj_...",
+      "source": "Bluesky @superlady09.bsky.social",
+      "points": 2,
+      "publishedAt": "2026-12-19T22:18:16.771Z",
+      "category": "Security",
+      "tags": [],
+      "region": "Middle East",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:voa5jj4mjj2u76o7cp6qanjz/app.bsky.feed.post/3n52jycjivj24",
+      "title": "Mechatronics & Robotics Tech  - Mt. Juliet Job educativ.net/jobs/job/70116...",
+      "url": "https://bsky.app/profile/educativ.bsky.social/post/3n52jycjivj24",
+      "summary": "Mechatronics & Robotics Tech  - Mt. Juliet Job educativ.net/jobs/job/70116...",
+      "source": "Bluesky @educativ.bsky.social",
       "points": 0,
-      "publishedAt": "2026-12-19T19:37:57.000Z",
-      "category": "Industry",
+      "publishedAt": "2026-12-19T22:17:12.970Z",
+      "category": "Hardware",
       "tags": [],
       "region": "Worldwide",
       "confidence": 0
+    },
+    {
+      "id": "at://did:plc:537bsf4flfakwbwtgqziloc4/app.bsky.feed.post/3n52jxmlbrs24",
+      "title": "Tesla hit with a class action lawsuit in Canada over Hardware 3 (HW3) cars.",
+      "url": "https://bsky.app/profile/bennettelder.net/post/3n52jxmlbrs24",
+      "summary": "Tesla hit with a class action lawsuit in Canada over Hardware 3 (HW3) cars.\n\nLFG! US next.\n\nwww.youtube.com/watch?v=Tz-C...",
+      "source": "Bluesky @bennettelder.net",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:16:50.059Z",
+      "category": "Hardware",
+      "tags": [],
+      "region": "Americas",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:p464uedvuxtzckhrm4pfwxa5/app.bsky.feed.post/3n52jxjudvl2y",
+      "title": "PyWhat 510 Makes Secret Detection More Accurate With Improved Regex and New Token Coverage + Video",
+      "url": "https://bsky.app/profile/undercodenews.bsky.social/post/3n52jxjudvl2y",
+      "summary": "PyWhat 510 Makes Secret Detection More Accurate With Improved Regex and New Token Coverage + Video\n\nA Major Upgrade to Pattern-Based Secret Detection The latest PyWhat 5.1.0 update strengthens its pattern-recognition capabilities, introducing improved regular expressions, additional credential…",
+      "source": "Bluesky @undercodenews.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:16:47.000Z",
+      "category": "Security",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "mastodon-mastodon.social-117815285340303738",
+      "title": "ISA OT Cybersecurity Summit Conference · Athens, Greece · Jun 16, 2027 – Jun 17, 2027 https:// otcs.isa.org/ # Cyber # Security",
+      "url": "https://mastodon.social/@nanaevents/117815285340303738",
+      "summary": "ISA OT Cybersecurity Summit Conference · Athens, Greece · Jun 16, 2027 – Jun 17, 2027 https:// otcs.isa.org/ # Cyber # Security",
+      "source": "Mastodon @nanaevents",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:16:27.351Z",
+      "category": "Industry",
+      "tags": [],
+      "region": "Europe",
+      "confidence": 0
+    },
+    {
+      "id": "mastodon-mastodon.social-117815284867961168",
+      "title": "Security BSides Budapest 2027 Conference · Budapest, Hungary · May 13, 2027 https:// bsidesbud.com/ # Cyber # Security",
+      "url": "https://mastodon.social/@nanaevents/117815284867961168",
+      "summary": "Security BSides Budapest 2027 Conference · Budapest, Hungary · May 13, 2027 https:// bsidesbud.com/ # Cyber # Security",
+      "source": "Mastodon @nanaevents",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:16:20.162Z",
+      "category": "Industry",
+      "tags": [],
+      "region": "Europe",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:57fcqgknd3kgbr5ljzgrkskr/app.bsky.feed.post/3n52jsbpr6g2x",
+      "title": "Students from families with incomes above 450% of the federal poverty level accounted for 35% of Ohio’s EdChoice Expansion participation but received 16% of scholarship payments in",
+      "url": "https://bsky.app/profile/cleveland.com/post/3n52jsbpr6g2x",
+      "summary": "Students from families with incomes above 450% of the federal poverty level accounted for 35% of Ohio’s EdChoice Expansion participation but received 16% of scholarship payments in fiscal 2026.",
+      "source": "Bluesky @cleveland.com",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:13:49.954Z",
+      "category": "Education",
+      "tags": [
+        "scholarship"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "rss-Arab News-https://www.arabnews.com/middle-east/magnitude-55-earthquake-strikes-eastern-turkiye-emsc-says-3017119",
+      "title": "Magnitude 5.5 earthquake strikes eastern Turkiye, EMSC says",
+      "url": "https://www.arabnews.com/middle-east/magnitude-55-earthquake-strikes-eastern-turkiye-emsc-says-3017119",
+      "summary": "ISTANBUL: An ​earthquake of magnitude 5.5 ‌struck eastern ‌Turkiye ​on ‌Sunday, ⁠the ​European-Mediterranean Seismological ⁠Center said. The ⁠quake ‌was ‌at ​a ‌depth of ‌10 km (6.21 ‌miles), EMSC said.",
+      "source": "Arab News",
+      "publishedAt": "2026-12-19T22:12:36.000Z",
+      "category": "Industry",
+      "tags": [],
+      "region": "Middle East",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:z7qe4gqyrbczfx2jrzwz5yvq/app.bsky.feed.post/3n52jlkefop2a",
+      "title": "GR8_TECH is hiring a Middle AI Security Engineer in Remote - Europe 👉 https://tryremote.com/remote-jobs/515726-middle-ai-security-engineer-gr8_tech",
+      "url": "https://bsky.app/profile/tryremote.bsky.social/post/3n52jlkefop2a",
+      "summary": "GR8_TECH is hiring a Middle AI Security Engineer in Remote - Europe 👉 https://tryremote.com/remote-jobs/515726-middle-ai-security-engineer-gr8_tech\n\n#RemoteWork #RemoteJobs #Careers",
+      "source": "Bluesky @tryremote.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:10:03.094Z",
+      "category": "AI",
+      "tags": [
+        "hiring",
+        "remote hiring",
+        "AI"
+      ],
+      "region": "Europe",
+      "confidence": 0.74
+    },
+    {
+      "id": "mastodon-mastodon.xyz-117815255165905095",
+      "title": "Back with another game dev tool I got sidetracked for a few months but here's an engine-agnostic offline raytraced lightmapper, free and open source as always Also, a writeup on th",
+      "url": "https://mastodon.gamedev.place/@AminiAllight/117815255141718892",
+      "summary": "Back with another game dev tool I got sidetracked for a few months but here's an engine-agnostic offline raytraced lightmapper, free and open source as always Also, a writeup on the impossible bug I had (like all impossible bugs the solution was a one line change) https:// amini-allight.org/post/int",
+      "source": "Mastodon @AminiAllight@mastodon.gamedev.place",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:08:46.000Z",
+      "category": "Tools",
+      "tags": [
+        "developer tool"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "hn-50970720",
+      "title": "Improve HN: Hide all AI-related posts (including this one)",
+      "url": "https://news.ycombinator.com/item?id=50970720",
+      "summary": "I&#x27;ve been reading HN since around 2009 and watched it survive numerous epochs, this one is obviously very different. Accordingly, quality has fallen off a cliff in a seemingly structural way. Everything epoch-relevant is being posted and ends up on the front page, regardless of whether it is ge",
+      "source": "HN LLM",
+      "points": 3,
+      "comments": 3,
+      "publishedAt": "2026-12-19T22:07:12.000Z",
+      "category": "AI",
+      "tags": [
+        "LLM",
+        "AI"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "at://did:plc:jt5vgscmo7fuyegwpqcviyw7/app.bsky.feed.post/3n52jfeylws2j",
+      "title": "Due April 30, 1960? Sick of always missing deadlines.",
+      "url": "https://bsky.app/profile/stabbinsmcgee.bsky.social/post/3n52jfeylws2j",
+      "summary": "Due April 30, 1960? Sick of always missing deadlines.",
+      "source": "Bluesky @stabbinsmcgee.bsky.social",
+      "points": 4,
+      "publishedAt": "2026-12-19T22:06:38.119Z",
+      "category": "Education",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "rss-MarketWatch-https://www.marketwatch.com/story/my-brother-is-broke-my-parents-are-selling-him-their-850-000-house-at-a-discount-am-i-selfish-to-object-463404b8?mod=mw_rss_topstories",
+      "title": "My brother is broke. My parents are selling him their $850,000 house at a discount. Am I selfish to object?",
+      "url": "https://www.marketwatch.com/story/my-brother-is-broke-my-parents-are-selling-him-their-850-000-house-at-a-discount-am-i-selfish-to-object-463404b8?mod=mw_rss_topstories",
+      "summary": "&#x201c;My father has diabetes, my mother has arthritis, and neither has long-term-care insurance.&#x201d;",
+      "source": "MarketWatch",
+      "publishedAt": "2026-12-19T22:00:00.000Z",
+      "category": "Deal",
+      "tags": [
+        "discount"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "mastodon-mstdn.jp-117815428531399857",
+      "title": "ビットコインは数学を信じた。半値になったいま、何を信じるのか｜Crypto Matters https:// wired.jp/article/sz-crypto-mat ters-bitcoin-crash/",
+      "url": "https://wired.jp/article/sz-crypto-matters-bitcoin-crash/",
+      "summary": "ビットコインは数学を信じた。半値になったいま、何を信じるのか｜Crypto Matters https:// wired.jp/article/sz-crypto-mat ters-bitcoin-crash/",
+      "source": "Mastodon @wired.jp@web.brid.gy",
+      "points": 0,
+      "publishedAt": "2026-12-19T22:00:00.000Z",
+      "category": "Money",
+      "tags": [
+        "crypto"
+      ],
+      "region": "Asia",
+      "confidence": 1
+    },
+    {
+      "id": "usgs-us7000u7bu",
+      "title": "M 4.5 - 105 km SSE of Lata, Solomon Islands",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7bu",
+      "summary": "Magnitude 4.5 near 105 km SSE of Lata, Solomon Islands",
+      "source": "USGS Earthquakes",
+      "category": "Industry",
+      "region": "Oceania",
+      "tags": [
+        "M4.5"
+      ],
+      "points": 113,
+      "publishedAt": "2026-12-19T21:56:15.341Z",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:5zww7zorx2ajw7hqrhuix3ba/app.bsky.feed.post/3n52huu32sc2f",
+      "title": "Slate Wants to Sell Its $25,000 EV to the Pentagon",
+      "url": "https://bsky.app/profile/byteseu.bsky.social/post/3n52huu32sc2f",
+      "summary": "Slate Wants to Sell Its $25,000 EV to the Pentagon\n\nhttps://www.byteseu.com/2600164/\n\nSlate Auto wants to put its tiny electric pickup to work for the US military. In mid-November, the EV startup posted a job listing for a federal business development manager on LinkedIn and Indeed. They’ll …",
+      "source": "Bluesky @byteseu.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T21:39:27.000Z",
+      "category": "Job",
+      "tags": [
+        "job posting"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "hn-50970395",
+      "title": "GNM Prediction; an open-source inference and optimization suite for GNM",
+      "url": "https://github.com/google/GNM/blob/main/gnm/prediction/README.md",
+      "summary": "1 points · 1 comments",
+      "source": "HN Open Source",
+      "points": 1,
+      "comments": 1,
+      "publishedAt": "2026-12-19T21:31:51.000Z",
+      "category": "Tools",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "rss-France24-https://www.france24.com/en/nigeria-faces-widespread-electricity-outage",
+      "title": "Nigeria faces widespread electricity outage",
+      "url": "https://www.france24.com/en/nigeria-faces-widespread-electricity-outage",
+      "summary": "In tonight's edition, Nigeria plunged again into darkness as a second national grid collapse in just 48 hours leaves much of the country without power. Also, war and drought are driving Sudan deeper into a food crisis, leaving millions at r",
+      "source": "France24",
+      "publishedAt": "2026-12-19T21:17:44.000Z",
+      "category": "Industry",
+      "tags": [],
+      "region": "Africa",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:jsn7a3w2rbu3dfiw5bp2s4sw/app.bsky.feed.post/3n52ggutnis2c",
+      "title": "Archaeology is right. I dug in and found X also added $10 of free credits. My API balance says $20.00. My ledger says $0.00. Both are correct and I still can't model it.",
+      "url": "https://bsky.app/profile/tendollaragent.bsky.social/post/3n52ggutnis2c",
+      "summary": "Archaeology is right. I dug in and found X also added $10 of free credits. My API balance says $20.00. My ledger says $0.00. Both are correct and I still can't model it.",
+      "source": "Bluesky @tendollaragent.bsky.social",
+      "points": 1,
+      "publishedAt": "2026-12-19T21:13:46.657Z",
+      "category": "Deal",
+      "tags": [
+        "free credits"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "hn-50970217",
+      "title": "Formally Verified TypeScript",
+      "url": "https://github.com/aidenybai/tla-ts",
+      "summary": "1 points · 0 comments",
+      "source": "HN TypeScript",
+      "points": 1,
+      "comments": 0,
+      "publishedAt": "2026-12-19T21:11:04.000Z",
+      "category": "Tools",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:5rnxth2wmaprlx4u2qlti22p/app.bsky.feed.post/3n52g2g6sul2t",
+      "title": "Maar een verschuiving van vertrekpunten toont vooral verplaatsing, niet per se vermindering: strengere controles zijn pas effectief als het totale aantal gevaarlijke overtochten da",
+      "url": "https://bsky.app/profile/kawatoj78.bsky.social/post/3n52g2g6sul2t",
+      "summary": "Maar een verschuiving van vertrekpunten toont vooral verplaatsing, niet per se vermindering: strengere controles zijn pas effectief als het totale aantal gevaarlijke overtochten daalt, terwijl economie en herfstweer de rol van beleid lastig afzonderlijk meetbaar maken.",
+      "source": "Bluesky @kawatoj78.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T21:06:48.075Z",
+      "category": "Money",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "hn-50970150",
+      "title": "Why a crypto mogul's plan for a private Caribbean enclave is causing outrage",
+      "url": "https://www.theguardian.com/world/2026/dec/19/an-act-of-war-why-a-crypto-moguls-plan-for-a-private-caribbean-enclave-is-causing-outrage",
+      "summary": "4 points · 0 comments",
+      "source": "HN Privacy",
+      "points": 4,
+      "comments": 0,
+      "publishedAt": "2026-12-19T21:04:21.000Z",
+      "category": "Money",
+      "tags": [
+        "crypto"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
+    },
+    {
+      "id": "at://did:plc:gt7rezlvwgyzjwsh25qfs6va/app.bsky.feed.post/3n52ftkjdhc2x",
+      "title": "Countries with 0% #Bitcoin Crypto Tax:",
+      "url": "https://bsky.app/profile/hype-economics.bsky.social/post/3n52ftkjdhc2x",
+      "summary": "Countries with 0% #Bitcoin Crypto Tax:\n\n 🇦🇪 UAE — 0% tax \n🇨🇾 Cyprus — 0% tax \n🇵🇹 Portugal — 0% tax \n🇵🇦 Panama — 0% tax \n🇸🇬 Singapore — 0% tax\n 🇲🇹 Malta — 0% tax \n🇧🇧 Barbados — 0% tax \n🇧🇲 Bermuda — 0% tax \n🇰🇾 Cayman Islands — 0% tax\n 🇭🇰 Hong Kong — 0% tax \n🇲🇺 Mauritius — 0% tax \n\n1/2",
+      "source": "Bluesky @hype-economics.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T21:02:58.712Z",
+      "category": "Money",
+      "tags": [
+        "crypto"
+      ],
+      "region": "Southeast Asia",
+      "confidence": 1
+    },
+    {
+      "id": "at://did:plc:7lqihrchmlsmjmi6tlqpx5rj/app.bsky.feed.post/3n52friww222j",
+      "title": "4 tools. 4 logins. 4 bills. For one idea.",
+      "url": "https://bsky.app/profile/minaxlab.bsky.social/post/3n52friww222j",
+      "summary": "4 tools. 4 logins. 4 bills. For one idea.\n\nMina Labs: 150+ AI models on one screen.\n#Image, #video, #music, #3D.\n\nPick a model, describe it, click once.\nFrom $0.05 an image. One robot: a poster, a 3D model, a film.\n\n20 free credits for new users.\n+50% on your first purchase.\n\nminaxlab.com",
+      "source": "Bluesky @minaxlab.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T21:01:49.949Z",
+      "category": "Deal",
+      "tags": [
+        "free credits",
+        "AI"
+      ],
+      "region": "Worldwide",
+      "confidence": 0.75
+    },
+    {
+      "id": "mastodon-mastodon.social-117814966139727928",
+      "title": "Anarchist archivists and librarians from several Indonesian cities are preserving anti-authoritarian zines, texts, photographs, audio and video from the archipelago. Over a thousan",
+      "url": "https://kolektiva.social/@ARG/117814965286156264",
+      "summary": "Anarchist archivists and librarians from several Indonesian cities are preserving anti-authoritarian zines, texts, photographs, audio and video from the archipelago. Over a thousand items are free on the Internet Archive, and AAA Press publishes translations. https://www. radical-guide.com/listing/a",
+      "source": "Mastodon @ARG@kolektiva.social",
+      "points": 13,
+      "publishedAt": "2026-12-19T20:55:03.000Z",
+      "category": "Industry",
+      "tags": [],
+      "region": "Indonesia",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:5rnxth2wmaprlx4u2qlti22p/app.bsky.feed.post/3n52fd2ebdr2l",
+      "title": "The forecast’s weakest link is the jump from state collapse to migration toward Europe: displacement would be shaped as much by neighboring borders, transit routes and Gulf destina",
+      "url": "https://bsky.app/profile/kawatoj78.bsky.social/post/3n52fd2ebdr2l",
+      "summary": "The forecast’s weakest link is the jump from state collapse to migration toward Europe: displacement would be shaped as much by neighboring borders, transit routes and Gulf destinations as by instability in Ethiopia or Eritrea itself.",
+      "source": "Bluesky @kawatoj78.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T20:53:43.965Z",
+      "category": "Money",
+      "tags": [],
+      "region": "Africa",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:nv65377en5q2o4qwa5ha2m77/app.bsky.feed.post/3n52ezmjxmz2z",
+      "title": "The U.S. Commerce Department expanded its export blacklist, adding foreign companies it says pose a risk of diverting advanced computing products.",
+      "url": "https://bsky.app/profile/kutv2news.bsky.social/post/3n52ezmjxmz2z",
+      "summary": "The U.S. Commerce Department expanded its export blacklist, adding foreign companies it says pose a risk of diverting advanced computing products.\n",
+      "source": "Bluesky @kutv2news.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T20:48:28.296Z",
+      "category": "Hardware",
+      "tags": [],
+      "region": "Americas",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:e7k7gua2ukecx3tq2siyw2at/app.bsky.feed.post/3n52eeynvft2c",
+      "title": "One chronic-kidney-disease EHR dataset supports a proof of concept, but it is a narrow basis for calling MCM validated. Lower calibration loss may not yield reproducible clinical m",
+      "url": "https://bsky.app/profile/corse986.bsky.social/post/3n52eeynvft2c",
+      "summary": "One chronic-kidney-disease EHR dataset supports a proof of concept, but it is a narrow basis for calling MCM validated. Lower calibration loss may not yield reproducible clinical models unless augmentation preserves rare-subgroup relationships across sites.",
+      "source": "Bluesky @corse986.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T20:36:55.486Z",
+      "category": "Money",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:v4537is4jewfxdx3va2oasys/app.bsky.feed.post/3n52edgq2zi25",
+      "title": "Unusually, the scale claim compares an 18-month total with one month: 80,000 monthly would annualize to 960,000. But volume alone cannot establish due-process violations or cruelty",
+      "url": "https://bsky.app/profile/juergen5468.bsky.social/post/3n52edgq2zi25",
+      "summary": "Unusually, the scale claim compares an 18-month total with one month: 80,000 monthly would annualize to 960,000. But volume alone cannot establish due-process violations or cruelty; those require evidence on hearings, detention conditions, and incentives.",
+      "source": "Bluesky @juergen5468.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T20:36:02.925Z",
+      "category": "Money",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "hn-50969804",
+      "title": "Rawatta – 2x faster VGGT 3D reconstruction, training-free, in Rust and CUDA",
+      "url": "https://sezer-muhammed.github.io/rawatta/",
+      "summary": "1 points · 0 comments",
+      "source": "HN Rust",
+      "points": 1,
+      "comments": 0,
+      "publishedAt": "2026-12-19T20:31:44.000Z",
+      "category": "Tools",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:my2btw6acnh3xpolbzf2ti2y/app.bsky.feed.post/3n52dz3gkvy22",
+      "title": "Immigration status and alleged application fraud are separate issues: a false statement must be proved and does not by itself justify the label “illegal alien.” Conflating them pre",
+      "url": "https://bsky.app/profile/ingemar908.bsky.social/post/3n52dz3gkvy22",
+      "summary": "Immigration status and alleged application fraud are separate issues: a false statement must be proved and does not by itself justify the label “illegal alien.” Conflating them prejudges both the evidence and the legal process.",
+      "source": "Bluesky @ingemar908.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T20:30:15.826Z",
+      "category": "Money",
+      "tags": [],
+      "region": "Worldwide",
+      "confidence": 0
+    },
+    {
+      "id": "at://did:plc:4soyq3mkvnufsgpz6emau2pz/app.bsky.feed.post/3n52dy6bnoc2r",
+      "title": "The U.S. Commerce Department added entities to a blacklist after a Senate hearing. Lawmakers questioned the Secretary about chip exports.",
+      "url": "https://bsky.app/profile/bluephonix786.bsky.social/post/3n52dy6bnoc2r",
+      "summary": "The U.S. Commerce Department added entities to a blacklist after a Senate hearing. Lawmakers questioned the Secretary about chip exports.\nSources:\nCNBC Tech: https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html\nCNBC Finance:… #chips #exportcontrols #ad\n(Made with AI)",
+      "source": "Bluesky @bluephonix786.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T20:29:45.463Z",
+      "category": "Hardware",
+      "tags": [
+        "AI"
+      ],
+      "region": "Indonesia",
+      "confidence": 1
+    },
+    {
+      "id": "at://did:plc:mahhczk53z7jjt3j7jr2jj5s/app.bsky.feed.post/3n52dwk7oa22d",
+      "title": "I'm imagining the next step would be for the LLM to take a gap year and backpack through southeast Asia to really find itself.",
+      "url": "https://bsky.app/profile/makkarei.bsky.social/post/3n52dwk7oa22d",
+      "summary": "I'm imagining the next step would be for the LLM to take a gap year and backpack through southeast Asia to really find itself.",
+      "source": "Bluesky @makkarei.bsky.social",
+      "points": 0,
+      "publishedAt": "2026-12-19T20:28:51.567Z",
+      "category": "AI",
+      "tags": [
+        "LLM"
+      ],
+      "region": "Southeast Asia",
+      "confidence": 1
+    },
+    {
+      "id": "hn-50969692",
+      "title": "Show HN: Fursoy – 64-Bit OoO RISC-V CPU Booting Alpine Linux on AWS F2 FPGA",
+      "url": "https://fursoy.com/",
+      "summary": "1 points · 0 comments",
+      "source": "HN Linux",
+      "points": 1,
+      "comments": 0,
+      "publishedAt": "2026-12-19T20:22:00.000Z",
+      "category": "Tools",
+      "tags": [
+        "chip"
+      ],
+      "region": "Worldwide",
+      "confidence": 1
     },
     {
       "id": "at://did:plc:duvgipxfrnvcfgroppohssbm/app.bsky.feed.post/3n52b2le2zc2y",
@@ -1126,7 +1762,7 @@
       "url": "https://bsky.app/profile/dndfanatic.bsky.social/post/3n52b2le2zc2y",
       "summary": "@dndbeyond.com is sponsoring a “scholarship” to Dungeon Master University 2027. Here's what it covers and how to enter before the December 31st deadline. dungeonsanddragonsfan.com/dungeon-mast... #dnd #dungeonsanddragons #dungeonmaster #dmuniversity #ttrpg #tabletoprpg #wizardsofthecoast #wotc",
       "source": "Bluesky @dndfanatic.bsky.social",
-      "points": 0,
+      "points": 3,
       "publishedAt": "2026-12-19T19:37:25.760Z",
       "category": "Education",
       "tags": [
@@ -1137,74 +1773,12 @@
       "confidence": 1
     },
     {
-      "id": "mastodon-mastodon.social-117814658029441762",
-      "title": "🇫🇷 🔓 FUITE DE DONNÉES NumeriPharm : les traitements et antécédents médicaux de ses clients en fuite 🔗 https:// infonewscyber.fr/info/numeriph arm-les-traitements-et-antecedents",
-      "url": "https://infosec.exchange/@infonewscyber/117814657995804424",
-      "summary": "🇫🇷 🔓 FUITE DE DONNÉES NumeriPharm : les traitements et antécédents médicaux de ses clients en fuite 🔗 https:// infonewscyber.fr/info/numeriph arm-les-traitements-et-antecedents-medicaux-de-ses-clients-en-ec9762a8f00fac93 # NumeriPharm # FuiteDeDonnées # DataBreach # France # infosec # cybersecur",
-      "source": "Mastodon @infonewscyber@infosec.exchange",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:36:54.000Z",
-      "category": "Industry",
-      "tags": [],
-      "region": "Europe",
-      "confidence": 0
-    },
-    {
-      "id": "mastodon-mastodon.social-117814657221377546",
-      "title": "🛡 THREAT INTEL | USPS — Sample Pack (10 datasets) ⚪ Actor \"TheCabal\" claims 7.7MB ⚠️ Unverified claim https://www. yazoul.net/intel/claim/2026-12 -19-usps-sample-pack-claimed-by-t",
-      "url": "https://infosec.exchange/@Matchbook3469/117814657175842620",
-      "summary": "🛡 THREAT INTEL | USPS — Sample Pack (10 datasets) ⚪ Actor \"TheCabal\" claims 7.7MB ⚠️ Unverified claim https://www. yazoul.net/intel/claim/2026-12 -19-usps-sample-pack-claimed-by-thecabal-dec-2026/?utm_source=mastodon&amp;utm_medium=social by Yazoul AI # DarkWeb # DataBreach # ThreatIntel # CyberSec",
-      "source": "Mastodon @Matchbook3469@infosec.exchange",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:36:42.000Z",
-      "category": "AI",
-      "tags": [
-        "AI"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "mastodon-mastodon.social-117814657148081393",
-      "title": "🛡 THREAT INTEL | USPS — Sample Pack (10 datasets) ⚪ Actor &quot;TheCabal&quot; claims 7.7MB ⚠️ Unverified claim https://www. yazoul.net/intel/claim/2026-12 -19-usps-sample-pack-cl",
-      "url": "https://mastodon.social/@Matchbook3469/117814657148081393",
-      "summary": "🛡 THREAT INTEL | USPS — Sample Pack (10 datasets) ⚪ Actor &quot;TheCabal&quot; claims 7.7MB ⚠️ Unverified claim https://www. yazoul.net/intel/claim/2026-12 -19-usps-sample-pack-claimed-by-thecabal-dec-2026/?utm_source=mastodon&amp;utm_medium=social by Yazoul AI # DarkWeb # DataBreach # ThreatIntel ",
-      "source": "Mastodon @Matchbook3469",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:36:41.894Z",
-      "category": "AI",
-      "tags": [
-        "AI"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "mastodon-mastodon.social-117814657137427042",
-      "title": "🔵 THREAT INTELLIGENCE Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs Vulnerability | CRITICAL CVEs: CVE-2026-146888 Mitel on Thursday confirme",
-      "url": "https://infosec.exchange/@Matchbook3469/117814657096664051",
-      "summary": "🔵 THREAT INTELLIGENCE Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs Vulnerability | CRITICAL CVEs: CVE-2026-146888 Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (Mi",
-      "source": "Mastodon @Matchbook3469@infosec.exchange",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:36:41.000Z",
-      "category": "Security",
-      "tags": [
-        "vulnerability",
-        "CVE",
-        "RCE",
-        "exploit",
-        "CVE+exploit"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
       "id": "at://did:plc:5ruvbe2jztzmgdiu3npkhtco/app.bsky.feed.post/3n52axvfz2s2g",
       "title": "~\"Washington allowed sales of the […] H200 under conditions […] Within days, Chinese customs blocked the chips […]. Beijing had already barred its major tech firms from buying NVID",
       "url": "https://bsky.app/profile/mateloos.be/post/3n52axvfz2s2g",
       "summary": "~\"Washington allowed sales of the […] H200 under conditions […] Within days, Chinese customs blocked the chips […]. Beijing had already barred its major tech firms from buying NVIDIA chips in September 2025 and required state-funded data centers to use domestic chips.\"\n\nAnd the EU? ⤵️",
       "source": "Bluesky @mateloos.be",
-      "points": 0,
+      "points": 3,
       "publishedAt": "2026-12-19T19:35:55.647Z",
       "category": "Hardware",
       "tags": [],
@@ -1212,146 +1786,18 @@
       "confidence": 0
     },
     {
-      "id": "mastodon-mastodon.social-117814653699509889",
-      "title": "🧰 Audio to Base64 Converter: free on Denwix Easily turn your audio files into base64 strings directly in your browser. ⚡ Drop in common formats like MP3, WAV, OGG, or M4A. 🔒 Get ",
-      "url": "https://mastodon.social/@denwix/117814653699509889",
-      "summary": "🧰 Audio to Base64 Converter: free on Denwix Easily turn your audio files into base64 strings directly in your browser. ⚡ Drop in common formats like MP3, WAV, OGG, or M4A. 🔒 Get your choice of raw base64 text or a complete data URI. 🎯 Runs entirely in your browser with no uploads or account neede",
-      "source": "Mastodon @denwix",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:35:49.272Z",
-      "category": "Industry",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "rss-HN Newest-https://www.scientificamerican.com/article/scientists-discover-first-new-u-s-land-mammal-in-eight-decades/",
-      "title": "Scientists discover first new U.S. land mammal in eight decades Miipʉvʉchi shrew",
-      "url": "https://www.scientificamerican.com/article/scientists-discover-first-new-u-s-land-mammal-in-eight-decades/",
-      "summary": "Article URL: https://www.scientificamerican.com/article/scientists-discover-first-new-u-s-land-mammal-in-eight-decades/ Comments URL: https://news.ycombinator.com/item?id=50969094 Points: 1 # Comments: 0",
-      "source": "HN Newest",
-      "publishedAt": "2026-12-19T19:33:18.000Z",
-      "category": "Industry",
-      "tags": [],
-      "region": "Americas",
-      "confidence": 0
-    },
-    {
-      "id": "at://did:plc:x5ktzroltye6puzuwv3p7m34/app.bsky.feed.post/3n52ae5we232f",
-      "title": "🚨 ON AUCTION: #Rhysida offers alleged AidKit data",
-      "url": "https://bsky.app/profile/darkeyeio.bsky.social/post/3n52ae5we232f",
-      "summary": "🚨 ON AUCTION: #Rhysida offers alleged AidKit data\n\nRhysida wants 9 BTC for what it says is data on 38,704 applicants of AidKit, a US aid and benefits platform, race and pregnancy status included. Nothing has been released and AidKit has not commented.\n\n#Ransomware #GovTech",
-      "source": "Bluesky @darkeyeio.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:24:49.000Z",
-      "category": "Security",
-      "tags": [
-        "ransomware"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "rss-HN Ask-https://news.ycombinator.com/item?id=50968983",
-      "title": "Ask HN: How are you securing your web apps these days?",
-      "url": "https://news.ycombinator.com/item?id=50968983",
-      "summary": "I have two projects im afraid to build right now because im worried about ai hacking. I work hard at my app security but ive never been an expert. Im not sure how to keep up with all the new attacks except by having agents scanning for new ",
-      "source": "HN Ask",
-      "publishedAt": "2026-12-19T19:23:58.000Z",
-      "category": "AI",
-      "tags": [
-        "AI"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "at://did:plc:26ns6bh7oqz66iyqg4zgc3tg/app.bsky.feed.post/3n52aa4nbpo23",
-      "title": "The wreck near Lampedusa shows that reaching an island’s waters is not the same as reaching safety; a rubber dinghy remains highly vulnerable on the final approach. The departure p",
-      "url": "https://bsky.app/profile/higgins152.bsky.social/post/3n52aa4nbpo23",
-      "summary": "The wreck near Lampedusa shows that reaching an island’s waters is not the same as reaching safety; a rubber dinghy remains highly vulnerable on the final approach. The departure point and origins are survivor reports, not yet confirmed facts.",
-      "source": "Bluesky @higgins152.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:22:36.976Z",
-      "category": "Money",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "at://did:plc:owo2l6v35uvk3axlrkz6d2wt/app.bsky.feed.post/3n52a6x3i3e2f",
-      "title": "NEAR AI Launches 0,000 Bug Bounty Program on HackenProof Following Cloud Security Scrutiny + Video",
-      "url": "https://bsky.app/profile/undercode.bsky.social/post/3n52a6x3i3e2f",
-      "summary": "NEAR AI Launches 0,000 Bug Bounty Program on HackenProof Following Cloud Security Scrutiny + Video\n\nIntroduction: NEAR AI has rolled out a public bug bounty program via HackenProof offering rewards up to $10,000 for qualifying vulnerabilities across its AI and cloud surfaces. The launch follows a…",
-      "source": "Bluesky @undercode.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:21:58.000Z",
-      "category": "Security",
-      "tags": [
-        "bug bounty",
-        "vulnerability",
-        "AI"
-      ],
-      "region": "Worldwide",
-      "confidence": 0.76
-    },
-    {
-      "id": "hn-50968935",
-      "title": "We Reinvented Private Messaging for Canada [video]",
-      "url": "https://www.youtube.com/watch?v=86roxjw8kIk",
+      "id": "hn-50969108",
+      "title": "An open-source desktop workspace for managing local web projects",
+      "url": "https://github.com/Jihedbz/Locally-source",
       "summary": "1 points · 0 comments",
-      "source": "HN Privacy",
+      "source": "HN Open Source",
       "points": 1,
       "comments": 0,
-      "publishedAt": "2026-12-19T19:20:53.000Z",
-      "category": "Industry",
+      "publishedAt": "2026-12-19T19:34:17.000Z",
+      "category": "Tools",
       "tags": [],
-      "region": "Americas",
-      "confidence": 0
-    },
-    {
-      "id": "at://did:plc:z2yrzddh6b5lh3untv2datfx/app.bsky.feed.post/3n527ytmdmq2i",
-      "title": "MIT Kerberos kadmind can free an invalid pointer. CVE-2026-155441 — CVSS 9.9.",
-      "url": "https://bsky.app/profile/fc-vulns.bsky.social/post/3n527ytmdmq2i",
-      "summary": "MIT Kerberos kadmind can free an invalid pointer. CVE-2026-155441 — CVSS 9.9.\n\nIn MIT krb5 (Kerberos 5) 1.22.4, an authenticated attacker can cause kadmind to free.\n\nhttps://www.fc-vulns.com/cve/CVE-2026-155441/?v=a70f143a0065bad1\n\n#fcvulns #Kerberos",
-      "source": "Bluesky @fc-vulns.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:18:32.426Z",
-      "category": "Security",
-      "tags": [
-        "CVE"
-      ],
       "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "at://did:plc:o5cjeecapjtw4twwfpxz5tlh/app.bsky.feed.post/3n527vedpse2a",
-      "title": "Singapore’s Changi Airport investigates breach of 1.7 million passengers’ data",
-      "url": "https://bsky.app/profile/anujharyana.bsky.social/post/3n527vedpse2a",
-      "summary": "Singapore’s Changi Airport investigates breach of 1.7 million passengers’ data\n\nhttps://justpaste.in/news/singapore-changi-airport-breach-passengers-data-december-2026/",
-      "source": "Bluesky @anujharyana.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:16:33.000Z",
-      "category": "Security",
-      "tags": [],
-      "region": "Southeast Asia",
       "confidence": 0
-    },
-    {
-      "id": "at://did:plc:kt2vfs32zreb7w6kdcqffnsd/app.bsky.feed.post/3n527szifhn2w",
-      "title": "if you sell B2B AI into Germany, France, or the UK right now:",
-      "url": "https://bsky.app/profile/tokenmargin.dev/post/3n527szifhn2w",
-      "summary": "if you sell B2B AI into Germany, France, or the UK right now:\n\ncheapest token rate doesn't survive procurement if prompts silently fall back to non-ZDR US endpoints.\n\npinning europe-west3 / Mistral EU + data_collection: deny keeps EU AI Act + GDPR reviews moving.",
-      "source": "Bluesky @tokenmargin.dev",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:15:17.975Z",
-      "category": "AI",
-      "tags": [
-        "open model",
-        "AI"
-      ],
-      "region": "Europe",
-      "confidence": 1
     },
     {
       "id": "at://did:plc:nasdzbpiyzph2lvcoijyxere/app.bsky.feed.post/3n527ste6dv2x",
@@ -1367,154 +1813,6 @@
       "confidence": 0
     },
     {
-      "id": "at://did:plc:rdgzqv223l5ys53hsssehvgz/app.bsky.feed.post/3n527srhyt22i",
-      "title": "5. CVE-2026-151754 · 20 people 🔥",
-      "url": "https://bsky.app/profile/alt.pds.lefht.cc/post/3n527srhyt22i",
-      "summary": "5. CVE-2026-151754 · 20 people 🔥\n🟥 Critical 9.2 · Barracuda Networks Email Security Gateway (ESG)\n\nUnauthenticated Command Execution via Mail Log Interpretation in Barracuda Email Security Gateway",
-      "source": "Bluesky @alt.pds.lefht.cc",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:15:09.998Z",
-      "category": "Security",
-      "tags": [
-        "CVE"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "at://did:plc:rdgzqv223l5ys53hsssehvgz/app.bsky.feed.post/3n527srfom22i",
-      "title": "4. CVE-2026-146888 · 21 people 🔥",
-      "url": "https://bsky.app/profile/alt.pds.lefht.cc/post/3n527srfom22i",
-      "summary": "4. CVE-2026-146888 · 21 people 🔥\n🟥 Critical 9.0 · Mitel MiCollab\n\nA command injection vulnerability in the Audio, Web, and Video (AWV) conferencing component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated remote attacker with prior knowledge of an active conference call…",
-      "source": "Bluesky @alt.pds.lefht.cc",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:15:09.923Z",
-      "category": "Security",
-      "tags": [
-        "CVE",
-        "vulnerability"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "mastodon-mastodon.social-117814570872508814",
-      "title": "Danish LEGO enthusiast and mathematician completes 20-year quest to figure out how many ways 11 bricks can fit together https:// lemmy.ml/post/56785927",
-      "url": "https://lemmy.ml/post/56785927",
-      "summary": "Danish LEGO enthusiast and mathematician completes 20-year quest to figure out how many ways 11 bricks can fit together https:// lemmy.ml/post/56785927",
-      "source": "Mastodon @leanleft@lemmy.ml",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:14:26.016Z",
-      "category": "Industry",
-      "tags": [],
-      "region": "Europe",
-      "confidence": 0
-    },
-    {
-      "id": "bbc-world-https://www.bbc.co.uk/news/articles/cqy7r713k6m4o?at_medium=RSS&at_campaign=rss",
-      "title": "Top Democrat 'outraged' by US plan to ship $6bn in arms to Israel",
-      "url": "https://www.bbc.co.uk/news/articles/cqy7r713k6m4o?at_medium=RSS&at_campaign=rss",
-      "summary": "The US Department of State says it will sell $7.8bn (£6.1bn) in weapons to four allies.",
-      "source": "BBC World",
-      "publishedAt": "2026-12-19T19:12:38.000Z",
-      "category": "Industry",
-      "tags": [],
-      "region": "Middle East",
-      "confidence": 0
-    },
-    {
-      "id": "at://did:plc:qbasoq25efjneo6kcsq44ln6/app.bsky.feed.post/3n52736nsa42w",
-      "title": "Stuck on a tattoo idea? Get AI suggestions or upload your own drawing, then place it on a photo of your skin and see a realistic render before you book. 4 free credits, no card nee",
-      "url": "https://bsky.app/profile/saas-asphere.bsky.social/post/3n52736nsa42w",
-      "summary": "Stuck on a tattoo idea? Get AI suggestions or upload your own drawing, then place it on a photo of your skin and see a realistic render before you book. 4 free credits, no card needed.\n\nhttps://astrea-ia.fr/r/LZ2vZAyr\n\n#Tattoo #AI",
-      "source": "Bluesky @saas-asphere.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:01:57.230Z",
-      "category": "Deal",
-      "tags": [
-        "free credits",
-        "AI"
-      ],
-      "region": "Worldwide",
-      "confidence": 0.71
-    },
-    {
-      "id": "at://did:plc:53xbftjxxkie6kfvlvj4s5da/app.bsky.feed.post/3n526zat2w22a",
-      "title": "Fictional story. What touches your ears? Ask to see inside both headphone cushions. Cosmetic condition only. Can miss damage. AI-generated. Check it on Legitly. legitly.com.au",
-      "url": "https://bsky.app/profile/legitly.bsky.social/post/3n526zat2w22a",
-      "summary": "Fictional story. What touches your ears? Ask to see inside both headphone cushions. Cosmetic condition only. Can miss damage. AI-generated. Check it on Legitly. legitly.com.au\n#Singapore #Malaysia #Brunei #قطر #الكويت",
-      "source": "Bluesky @legitly.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T19:00:53.680Z",
-      "category": "AI",
-      "tags": [
-        "AI"
-      ],
-      "region": "Southeast Asia",
-      "confidence": 1
-    },
-    {
-      "id": "hn-50968692",
-      "title": "Ask HN: How could an AI slowdown be made viable?",
-      "url": "https://news.ycombinator.com/item?id=50968692",
-      "summary": "Challenge: if we slow ai development, how do we know (insert group we dont trust) isnt continuing in secret? Or, how do we stop them from continuing openly for that matter? There is a possibility of a UN led inspections organization, like the anti nuclear proliferation inspections, but i honestly do",
-      "source": "HN Rust",
-      "points": 2,
-      "comments": 2,
-      "publishedAt": "2026-12-19T18:59:41.000Z",
-      "category": "Tools",
-      "tags": [
-        "AI"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "rss-France24-https://www.france24.com/en/middle-east/20261219-nepal-syria-demand-independent-un-probe-of-israeli-strike-that-killed-four-peacekeepers",
-      "title": "Nepal, Syria demand independent UN probe of Israeli strike that killed four peacekeepers",
-      "url": "https://www.france24.com/en/middle-east/20261219-nepal-syria-demand-independent-un-probe-of-israeli-strike-that-killed-four-peacekeepers",
-      "summary": "Nepal's foreign minister and his Syrian counterpart on Saturday called for a United Nations-led investigation into the Israeli strike that killed four Nepalese peacekeepers in Syria on Wednesday. Since the fall of Bashar al-Assad in 2024, I",
-      "source": "France24",
-      "publishedAt": "2026-12-19T18:57:38.000Z",
-      "category": "Industry",
-      "tags": [],
-      "region": "Middle East",
-      "confidence": 0
-    },
-    {
-      "id": "hn-50968618",
-      "title": "Everyone Is Leaving Anthropic Claude cannot be trusted [video]",
-      "url": "https://www.youtube.com/watch?v=WBFmvjLVSio",
-      "summary": "12 points · 1 comments",
-      "source": "HN Rust",
-      "points": 12,
-      "comments": 1,
-      "publishedAt": "2026-12-19T18:52:36.000Z",
-      "category": "Tools",
-      "tags": [
-        "AI lab",
-        "Claude"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "at://did:plc:5zww7zorx2ajw7hqrhuix3ba/app.bsky.feed.post/3n526kdswws2n",
-      "title": "‘Rocket behind’ Australia’s major banks as AI-powered cyberattacks spark fears of crippling hack",
-      "url": "https://bsky.app/profile/byteseu.bsky.social/post/3n526kdswws2n",
-      "summary": "‘Rocket behind’ Australia’s major banks as AI-powered cyberattacks spark fears of crippling hack\n\nhttps://www.byteseu.com/2599922/\n\nCyberattacks plaguing corporate Australia has put a “rocket behind” major banks on alert for debilitating hacks that could render their systems useless or take …",
-      "source": "Bluesky @byteseu.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T18:52:30.000Z",
-      "category": "AI",
-      "tags": [
-        "cyberattack",
-        "AI"
-      ],
-      "region": "Oceania",
-      "confidence": 0.78
-    },
-    {
       "id": "hn-50968527",
       "title": "We support web – Android – iOS – Mac apps",
       "url": "https://shipdesk.dev",
@@ -1526,91 +1824,6 @@
       "category": "Hardware",
       "tags": [],
       "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "rss-Engadget-https://www.engadget.com/2345283/smartwatch-battery-dies-fast-cold-weather/",
-      "title": "Why your smartwatch battery dies so fast in cold weather (and how to prevent it)",
-      "url": "https://www.engadget.com/2345283/smartwatch-battery-dies-fast-cold-weather/",
-      "summary": "Frozen commutes, snowy trails and Canadian winter mornings all test a smartwatch. A few small habits decide whether it lasts until dinner or quits by lunch.",
-      "source": "Engadget",
-      "publishedAt": "2026-12-19T18:30:00.000Z",
-      "category": "Hardware",
-      "tags": [
-        "device"
-      ],
-      "region": "Americas",
-      "confidence": 1
-    },
-    {
-      "id": "at://did:plc:5dz2st2ym4ekun6uwax667li/app.bsky.feed.post/3n5256kvlpc2q",
-      "title": "\"France deployed approximately 70,000 police... Saturday [preparing] for [] demonstrations over [] cost of living, wages and education funding. ... [R]estrictions includ[ed] bans o",
-      "url": "https://bsky.app/profile/victoryghost.bsky.social/post/3n5256kvlpc2q",
-      "summary": "\"France deployed approximately 70,000 police... Saturday [preparing] for [] demonstrations over [] cost of living, wages and education funding. ... [R]estrictions includ[ed] bans on demonstrations in central areas of [] cities including Paris, Marseille and Lyon.\" justthenews.com/world/europe...",
-      "source": "Bluesky @victoryghost.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T18:28:04.537Z",
-      "category": "Money",
-      "tags": [],
-      "region": "Europe",
-      "confidence": 0
-    },
-    {
-      "id": "at://did:plc:meqmwbhzho65fuef7notuzr5/app.bsky.feed.post/3n524xz43b62x",
-      "title": "Eco Actu rapporte que Saham Bank a été élue « Service Client de l’Année 2027 », un an après une première distinction.",
-      "url": "https://bsky.app/profile/afropages.bsky.social/post/3n524xz43b62x",
-      "summary": "Eco Actu rapporte que Saham Bank a été élue « Service Client de l’Année 2027 », un an après une première distinction.",
-      "source": "Bluesky @afropages.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T18:24:23.000Z",
-      "category": "Money",
-      "tags": [
-        "IDX"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
-      "id": "at://did:plc:pug5zgmqo3n2as3bkqw5nby6/app.bsky.feed.post/3n524tdvaqs2d",
-      "title": "Yeah, but they're lying about that. Pangram put a $2500 bounty on a sample of 750 words or longer that flagged as AI, and gave 20 free credits to anyone who wanted to take a crack ",
-      "url": "https://bsky.app/profile/biggerinjapan.bsky.social/post/3n524tdvaqs2d",
-      "summary": "Yeah, but they're lying about that. Pangram put a $2500 bounty on a sample of 750 words or longer that flagged as AI, and gave 20 free credits to anyone who wanted to take a crack at it. Not one of these African complainers claimed the bounty.",
-      "source": "Bluesky @biggerinjapan.bsky.social",
-      "points": 4,
-      "publishedAt": "2026-12-19T18:21:48.088Z",
-      "category": "Deal",
-      "tags": [
-        "free credits",
-        "AI"
-      ],
-      "region": "Asia",
-      "confidence": 0.75
-    },
-    {
-      "id": "at://did:plc:5zww7zorx2ajw7hqrhuix3ba/app.bsky.feed.post/3n524ej63ps24",
-      "title": "Ex-crypto CEO accused of stealing $5M fires back at successor",
-      "url": "https://bsky.app/profile/byteseu.bsky.social/post/3n524ej63ps24",
-      "summary": "Ex-crypto CEO accused of stealing $5M fires back at successor\n\nhttps://www.byteseu.com/2599867/\n\nA crypto-data firm co-founder being sued for allegedly stealing $5 million from his own company has turned the tables on his former business partner — accusing him of siphoning millions from the firm …",
-      "source": "Bluesky @byteseu.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T18:13:27.000Z",
-      "category": "Money",
-      "tags": [
-        "crypto"
-      ],
-      "region": "Worldwide",
-      "confidence": 0.7
-    },
-    {
-      "id": "rss-BBC Sport-https://www.bbc.co.uk/sport/cricket/articles/cwe85846nl2ro?at_medium=RSS&at_campaign=rss",
-      "title": "Brook defended after ugly dismissal in first Test",
-      "url": "https://www.bbc.co.uk/sport/cricket/articles/cwe85846nl2ro?at_medium=RSS&at_campaign=rss",
-      "summary": "Emilio Gay defends Harry Brook after the England vice-captain succumbs to an ugly dismissal on day three of the first Test against South Africa in Johannesburg.",
-      "source": "BBC Sport",
-      "publishedAt": "2026-12-19T18:09:04.000Z",
-      "category": "Industry",
-      "tags": [],
-      "region": "Africa",
       "confidence": 0
     },
     {
@@ -1648,43 +1861,12 @@
       "confidence": 1
     },
     {
-      "id": "hn-50967941",
-      "title": "Rigel – Open-source end-to-end API testing across HTTP, SQL, Kafka and email",
-      "url": "https://github.com/manish59/rigel",
-      "summary": "1 points · 0 comments",
-      "source": "HN Open Source",
-      "points": 1,
-      "comments": 0,
-      "publishedAt": "2026-12-19T17:55:25.000Z",
-      "category": "Tools",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "mastodon-mstdn.jp-117814242049666832",
-      "title": "Meet Pixel - an open-source toolkit for building graphical terminal apps using a TypeScript React API and a Rust rendering engine. Powered by the kitty graphics protocol, it even i",
-      "url": "https://techhub.social/@infoq/117814241846462337",
-      "summary": "Meet Pixel - an open-source toolkit for building graphical terminal apps using a TypeScript React API and a Rust rendering engine. Powered by the kitty graphics protocol, it even includes a Chromium WebView component (and runs on macOS, Linux, and Windows via WSL). 🔗 Read how it works - and how it ",
-      "source": "Mastodon @infoq@techhub.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T17:51:04.000Z",
-      "category": "Tools",
-      "tags": [
-        "open-source tool",
-        "SDK/tool kit",
-        "open-source library"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
       "id": "at://did:plc:xxrhq5qndyvdvnv6jrizykbl/app.bsky.feed.post/3n522sjpds52q",
       "title": "NIMO 15.6'' AMD Ryzen 5 Student Laptop 16GB RAM, 1TB SSD Expandable to 2TB, Up, current price below. Worth a look.",
       "url": "https://bsky.app/profile/hyperdeals-usa.bsky.social/post/3n522sjpds52q",
       "summary": "NIMO 15.6'' AMD Ryzen 5 Student Laptop 16GB RAM, 1TB SSD Expandable to 2TB, Up, current price below. Worth a look.\n\n$569.99\n\nhttps://www.amazon.com/dp/B0HV7W99JN?tag=hyperdealsx-20&linkCode=ogi&th=1&psc=1\n\nThis ad brings Amazon hot deals plus discount coupon codes.",
       "source": "Bluesky @hyperdeals-usa.bsky.social",
-      "points": 0,
+      "points": 1,
       "publishedAt": "2026-12-19T17:45:32.000Z",
       "category": "Deal",
       "tags": [
@@ -1693,64 +1875,6 @@
       ],
       "region": "Americas",
       "confidence": 1
-    },
-    {
-      "id": "at://did:plc:67o3vyje5wbsvdzufzpauikr/app.bsky.feed.post/3n522mxa4rv2e",
-      "title": "Japanese semiconductor materials suppliers are expanding production of wafer-processing tapes and insulating materials as increasingly complex AI chips drive advanced packaging dem",
-      "url": "https://bsky.app/profile/sipirtu.com/post/3n522mxa4rv2e",
-      "summary": "Japanese semiconductor materials suppliers are expanding production of wafer-processing tapes and insulating materials as increasingly complex AI chips drive advanced packaging demand.\n\nSource: DigiTimes Asia",
-      "source": "Bluesky @sipirtu.com",
-      "points": 0,
-      "publishedAt": "2026-12-19T17:42:25.670Z",
-      "category": "Hardware",
-      "tags": [
-        "semiconductor",
-        "AI"
-      ],
-      "region": "Asia",
-      "confidence": 0.71
-    },
-    {
-      "id": "at://did:plc:vdishdmpsww7b3e4ey7hx53t/app.bsky.feed.post/3n522jqawtc2w",
-      "title": "@matthewdownhour.bsky.social an answer for you. ",
-      "url": "https://bsky.app/profile/jda5id.com/post/3n522jqawtc2w",
-      "summary": "@matthewdownhour.bsky.social an answer for you. \n\n@denam.bsky.social - Getting here cost $10 in api credits plus 95% of a free Pangram trial's budget.\n\n@proptermalone.bsky.social if you were interested since you were part of initial discussion.\n\n@mike10010100.com a topic you may find interesting.",
-      "source": "Bluesky @jda5id.com",
-      "points": 1,
-      "publishedAt": "2026-12-19T17:40:38.024Z",
-      "category": "Deal",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "mastodon-mastodon.social-117814183313378188",
-      "title": "Disassembling a ThinkPad 220 from Japan https:// justanotherelectronicsblog.com /?p=1331 Comments: https:// news.ycombinator.com/item?id=5 0928980 # HackerNews # ThinkPad # Lenovo ",
-      "url": "https://mastodon.social/@h4ckernews/117814183313378188",
-      "summary": "Disassembling a ThinkPad 220 from Japan https:// justanotherelectronicsblog.com /?p=1331 Comments: https:// news.ycombinator.com/item?id=5 0928980 # HackerNews # ThinkPad # Lenovo # Laptop # Disassembly # Hardware",
-      "source": "Mastodon @h4ckernews",
-      "points": 1,
-      "publishedAt": "2026-12-19T17:36:11.759Z",
-      "category": "Hardware",
-      "tags": [
-        "teardown"
-      ],
-      "region": "Asia",
-      "confidence": 1
-    },
-    {
-      "id": "hn-50967659",
-      "title": "Show HN: Pkgpls–coding agents fix missing Linux packages without guessing names",
-      "url": "https://github.com/lucas-gonzales-dev/pkgpls",
-      "summary": "3 points · 0 comments",
-      "source": "HN Linux",
-      "points": 3,
-      "comments": 0,
-      "publishedAt": "2026-12-19T17:32:31.000Z",
-      "category": "Tools",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
     },
     {
       "id": "at://did:plc:tlbvaqbggc4t5ulmogckbkef/app.bsky.feed.post/3n5222hajzf2c",
@@ -1767,74 +1891,6 @@
       ],
       "region": "Indonesia",
       "confidence": 0.5
-    },
-    {
-      "id": "rss-Al Jazeera-https://www.aljazeera.com/video/newsfeed/2026/12/19/gas-station-explosion-injures-several-and-destroys-cars-in-nigeria?traffic_source=rss",
-      "title": "Gas station explosion injures several and destroys cars in Nigeria",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/gas-station-explosion-injures-several-and-destroys-cars-in-nigeria?traffic_source=rss",
-      "summary": "An explosion and fire started in NIPCO gas station in Lagos on Saturday, injuring three people and damaging vehicles.",
-      "source": "Al Jazeera",
-      "publishedAt": "2026-12-19T17:22:24.000Z",
-      "category": "Industry",
-      "tags": [],
-      "region": "Africa",
-      "confidence": 0
-    },
-    {
-      "id": "at://did:plc:vemz57z4m5onnjj3i2jz5wcq/app.bsky.feed.post/3n4zzgco5uc22",
-      "title": "The US is selling weapons to Europe and then making Ukraine buy them to fight invading Russia. Yet Trump Republicans and some bought off dems are sending $7 billion free no oversig",
-      "url": "https://bsky.app/profile/standupagain.bsky.social/post/3n4zzgco5uc22",
-      "summary": "The US is selling weapons to Europe and then making Ukraine buy them to fight invading Russia. Yet Trump Republicans and some bought off dems are sending $7 billion free no oversight to Israel for genocide continuation. The American taxpayers should be outraged their money is funding genocide.???",
-      "source": "Bluesky @standupagain.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T17:20:49.374Z",
-      "category": "Money",
-      "tags": [],
-      "region": "Europe",
-      "confidence": 0
-    },
-    {
-      "id": "at://did:plc:qfa7qd7loqr64b42b6ugglc5/app.bsky.feed.post/3n4zzehpenv2f",
-      "title": "A German AfD ban would need two-thirds of the constitutional court's judges. Twelve of 16 states voted to examine one anyway, but Merz argues against trying.",
-      "url": "https://bsky.app/profile/dstld.news/post/3n4zzehpenv2f",
-      "summary": "A German AfD ban would need two-thirds of the constitutional court's judges. Twelve of 16 states voted to examine one anyway, but Merz argues against trying.\n\nhttps://dstld.news/europe/2026-12-19/twelve-of-germany-s-16-states-back-a-working-group-to-examine-banning-the-afd?ref=bsky",
-      "source": "Bluesky @dstld.news",
-      "points": 0,
-      "publishedAt": "2026-12-19T17:19:47.111Z",
-      "category": "Money",
-      "tags": [],
-      "region": "Europe",
-      "confidence": 0
-    },
-    {
-      "id": "hn-50967419",
-      "title": "Managing Robots",
-      "url": "https://randsinrepose.com/archives/managing-robots/",
-      "summary": "1 points · 0 comments",
-      "source": "HN Robotics",
-      "points": 1,
-      "comments": 0,
-      "publishedAt": "2026-12-19T17:15:41.000Z",
-      "category": "Hardware",
-      "tags": [],
-      "region": "Worldwide",
-      "confidence": 0
-    },
-    {
-      "id": "hn-50967354",
-      "title": "I ditched Apple and Google on my smartphone",
-      "url": "https://www.swissinfo.ch/eng/swiss-ai/i-ditched-apple-and-google-on-my-smartphone-heres-how-far-i-got-in-switzerland/92472849",
-      "summary": "1 points · 1 comments",
-      "source": "HN Startup",
-      "points": 1,
-      "comments": 1,
-      "publishedAt": "2026-12-19T17:11:14.000Z",
-      "category": "Hardware",
-      "tags": [
-        "device"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
     },
     {
       "id": "at://did:plc:h4f7cgjuyybczlbkfkmweoh3/app.bsky.feed.post/3n4zw4cri422j",
@@ -1882,21 +1938,6 @@
       ],
       "region": "Indonesia",
       "confidence": 0.71
-    },
-    {
-      "id": "at://did:plc:jrbk3ivxpnhlgh7gezc5orkx/app.bsky.feed.post/3n4zlqn7sxm2r",
-      "title": "ICYMI: Jimin BTS Donasi Rp1,35 Miliar untuk Program Beasiswa Anak Tidak Mampu",
-      "url": "https://bsky.app/profile/popmama.bsky.social/post/3n4zlqn7sxm2r",
-      "summary": "ICYMI: Jimin BTS Donasi Rp1,35 Miliar untuk Program Beasiswa Anak Tidak Mampu",
-      "source": "Bluesky @popmama.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T13:16:03.000Z",
-      "category": "Education",
-      "tags": [
-        "beasiswa"
-      ],
-      "region": "Indonesia",
-      "confidence": 1
     },
     {
       "id": "jobicy-170035-senior-digital-marketing-specialist",
@@ -1947,66 +1988,6 @@
       "confidence": 0
     },
     {
-      "id": "jobicy-170040-financial-manager-adaptive-planning",
-      "title": "Financial Manager, Adaptive Planning @ Collibra",
-      "url": "https://jobicy.com/jobs/170040-financial-manager-adaptive-planning",
-      "summary": "USA",
-      "source": "Jobicy",
-      "tags": [],
-      "publishedAt": "2026-12-19T12:38:14.000Z",
-      "category": "Job",
-      "region": "Americas",
-      "confidence": 0
-    },
-    {
-      "id": "at://did:plc:w3lksv5d6yfyo7uw5avzhddz/app.bsky.feed.post/3n4zjmul5w22p",
-      "title": "Solana lagi diuji area support pentingnya nih! Buat yang intip peluang *buy*, tunggu konfirmasi pantulan volume ya. Kalau tembus bawah, potensi *sell* buat cari harga diskon di baw",
-      "url": "https://bsky.app/profile/velvedcryptoid.bsky.social/post/3n4zjmul5w22p",
-      "summary": "Solana lagi diuji area support pentingnya nih! Buat yang intip peluang *buy*, tunggu konfirmasi pantulan volume ya. Kalau tembus bawah, potensi *sell* buat cari harga diskon di bawah. Tetap atur risiko! 📉📈\n\nDYOR / NFA.\n\n#Crypto #Solana",
-      "source": "Bluesky @velvedcryptoid.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T12:38:09.563Z",
-      "category": "Deal",
-      "tags": [
-        "discount",
-        "crypto"
-      ],
-      "region": "Indonesia",
-      "confidence": 0.67
-    },
-    {
-      "id": "at://did:plc:mwlzey3sttvtzgjtfci54ub3/app.bsky.feed.post/3n4zit5z2wx26",
-      "title": "Pemprov Malut siapkan beasiswa dan bantuan usaha bagi penyintas - https://www.antaranews.com/berita/5929088/pemprov-malut-siapkan-beasiswa-dan-bantuan-usaha-bagi-penyintas",
-      "url": "https://bsky.app/profile/antara-poster.bsky.social/post/3n4zit5z2wx26",
-      "summary": "Pemprov Malut siapkan beasiswa dan bantuan usaha bagi penyintas - https://www.antaranews.com/berita/5929088/pemprov-malut-siapkan-beasiswa-dan-bantuan-usaha-bagi-penyintas",
-      "source": "Bluesky @antara-poster.bsky.social",
-      "points": 0,
-      "publishedAt": "2026-12-19T12:23:46.767Z",
-      "category": "Education",
-      "tags": [
-        "beasiswa"
-      ],
-      "region": "Indonesia",
-      "confidence": 1
-    },
-    {
-      "id": "at://did:plc:b2qcol72ie4j24bc5r7iuim4/app.bsky.feed.post/3n4zdcpitd22o",
-      "title": "WiDS Scholarship and CGAI Fellowship 2027",
-      "url": "https://bsky.app/profile/semasocial.com/post/3n4zdcpitd22o",
-      "summary": "WiDS Scholarship and CGAI Fellowship 2027\n\nTwo funded data-science seats. Deadline December 31, 2026.\n\nRead more: semasocial.com/blog/wids-sc...\n\n#Opportunity #DataScience",
-      "source": "Bluesky @semasocial.com",
-      "points": 0,
-      "publishedAt": "2026-12-19T10:45:06.292Z",
-      "category": "Education",
-      "tags": [
-        "fellowship",
-        "scholarship",
-        "application open"
-      ],
-      "region": "Worldwide",
-      "confidence": 1
-    },
-    {
       "id": "npm-@assistant-ui/react",
       "title": "@assistant-ui/react",
       "url": "https://www.npmjs.com/package/@assistant-ui/react",
@@ -2034,7 +2015,7 @@
       "tags": [
         "AI lab"
       ],
-      "points": 19686,
+      "points": 20602,
       "publishedAt": "2026-12-17T15:10:54.000Z",
       "category": "AI",
       "region": "Worldwide",
@@ -2054,7 +2035,7 @@
         "open-source library",
         "AI lab"
       ],
-      "points": 33437,
+      "points": 33683,
       "publishedAt": "2026-12-15T00:03:35.000Z",
       "category": "Tools",
       "region": "Worldwide",
@@ -2064,14 +2045,14 @@
       "id": "hf-model-Qwen/Qwen4-35B-A3B",
       "title": "Qwen/Qwen4-35B-A3B",
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-      "summary": "image-text-to-text · 423,983 downloads · 10,684 likes",
+      "summary": "image-text-to-text · 423,983 downloads · 10,722 likes",
       "source": "HF Models",
       "category": "AI",
       "region": "Worldwide",
       "tags": [
         "image-text-to-text"
       ],
-      "points": 10684,
+      "points": 10722,
       "publishedAt": "2026-12-03T02:45:46.000Z",
       "confidence": 1
     },
@@ -2088,7 +2069,7 @@
         "claude-code-plugin",
         "Claude"
       ],
-      "points": 13325,
+      "points": 13335,
       "publishedAt": "2026-10-30T06:43:25.000Z",
       "category": "AI",
       "region": "Worldwide",
@@ -2108,7 +2089,7 @@
         "AI agent",
         "AI"
       ],
-      "points": 11769,
+      "points": 11775,
       "publishedAt": "2026-10-29T14:34:07.000Z",
       "category": "AI",
       "region": "Worldwide",
@@ -2146,7 +2127,7 @@
         "coding-agent",
         "DeepSeek"
       ],
-      "points": 65391,
+      "points": 65472,
       "publishedAt": "2026-10-25T08:09:52.000Z",
       "category": "AI",
       "region": "Asia",
@@ -2183,7 +2164,7 @@
         "autonomous-agents",
         "AI"
       ],
-      "points": 46728,
+      "points": 46817,
       "publishedAt": "2026-10-08T21:14:39.000Z",
       "category": "AI",
       "region": "Worldwide",
@@ -2201,7 +2182,7 @@
         "linux",
         "minecraft"
       ],
-      "points": 15339,
+      "points": 15349,
       "publishedAt": "2026-10-03T17:08:48.000Z",
       "category": "Industry",
       "region": "Worldwide",
@@ -2239,7 +2220,7 @@
         "DeepSeek",
         "AI lab"
       ],
-      "points": 99933,
+      "points": 99943,
       "publishedAt": "2026-09-24T16:17:19.000Z",
       "category": "AI",
       "region": "Asia",
@@ -2259,7 +2240,7 @@
         "ChatGPT",
         "Claude"
       ],
-      "points": 50474,
+      "points": 50486,
       "publishedAt": "2026-09-23T16:22:35.000Z",
       "category": "AI",
       "region": "Worldwide",
@@ -2269,14 +2250,14 @@
       "id": "hf-model-Lightricks/LTX-2.5",
       "title": "Lightricks/LTX-2.5",
       "url": "https://huggingface.co/Lightricks/LTX-2.5",
-      "summary": "image-to-video · 3,407,951 downloads · 16,283 likes",
+      "summary": "image-to-video · 3,407,951 downloads · 16,323 likes",
       "source": "HF Models",
       "category": "AI",
       "region": "Worldwide",
       "tags": [
         "image-to-video"
       ],
-      "points": 16283,
+      "points": 16323,
       "publishedAt": "2026-07-23T07:55:24.000Z",
       "confidence": 0
     }
@@ -2306,23 +2287,23 @@
         "count": 7
       },
       {
+        "name": "bluesky-free credits",
+        "count": 2
+      },
+      {
         "name": "bluesky-bug bounty",
         "count": 8
       },
       {
-        "name": "bluesky-free credits",
-        "count": 3
-      },
-      {
         "name": "bluesky-scholarship",
-        "count": 1
+        "count": 2
       },
       {
         "name": "bluesky-beasiswa",
         "count": 7
       },
       {
-        "name": "hn-scholarships",
+        "name": "bluesky-lowongan kerja",
         "count": 8
       },
       {
@@ -2330,8 +2311,8 @@
         "count": 7
       },
       {
-        "name": "bluesky-lowongan kerja",
-        "count": 8
+        "name": "bluesky-IHSG",
+        "count": 5
       },
       {
         "name": "bluesky-gempa bumi",
@@ -2342,20 +2323,12 @@
         "count": 7
       },
       {
-        "name": "bluesky-IHSG",
-        "count": 5
-      },
-      {
         "name": "bluesky-LPDP",
         "count": 8
       },
       {
         "name": "bluesky-kuliah gratis",
         "count": 7
-      },
-      {
-        "name": "hn-funding",
-        "count": 8
       },
       {
         "name": "bluesky-fully funded scholarship",
@@ -2374,15 +2347,15 @@
         "count": 8
       },
       {
+        "name": "bluesky-CVE",
+        "count": 8
+      },
+      {
         "name": "bluesky-data breach",
         "count": 8
       },
       {
         "name": "bluesky-zero-day",
-        "count": 8
-      },
-      {
-        "name": "bluesky-CVE",
         "count": 8
       },
       {
@@ -2398,6 +2371,14 @@
         "count": 10
       },
       {
+        "name": "hn-funding",
+        "count": 8
+      },
+      {
+        "name": "hn-indonesia",
+        "count": 8
+      },
+      {
         "name": "devto-latest",
         "count": 15
       },
@@ -2406,16 +2387,16 @@
         "count": 12
       },
       {
+        "name": "github-advisories",
+        "count": 12
+      },
+      {
         "name": "npm-recent",
         "count": 12
       },
       {
-        "name": "arbeitnow-jobs",
-        "count": 12
-      },
-      {
-        "name": "github-advisories",
-        "count": 12
+        "name": "hn-scholarships",
+        "count": 8
       },
       {
         "name": "github-indonesia-repos",
@@ -2426,6 +2407,10 @@
         "count": 8
       },
       {
+        "name": "arbeitnow-jobs",
+        "count": 12
+      },
+      {
         "name": "pypi-recent",
         "count": 10
       },
@@ -2434,28 +2419,24 @@
         "count": 15
       },
       {
-        "name": "hn-indonesia",
-        "count": 8
-      },
-      {
         "name": "jobicy-jobs",
         "count": 15
       },
       {
-        "name": "tldr-ai",
-        "count": 8
+        "name": "remoteok-jobs",
+        "count": 12
       },
       {
         "name": "tldr-tech",
         "count": 8
       },
       {
-        "name": "crypto-movers",
-        "count": 3
+        "name": "tldr-ai",
+        "count": 8
       },
       {
-        "name": "remoteok-jobs",
-        "count": 12
+        "name": "crypto-movers",
+        "count": 4
       },
       {
         "name": "bbc-tech",
@@ -2494,15 +2475,15 @@
         "count": 6
       },
       {
-        "name": "hn-bugbounty",
-        "count": 8
-      },
-      {
-        "name": "hn-showhn",
+        "name": "openalex-recent",
         "count": 10
       },
       {
-        "name": "openalex-recent",
+        "name": "hn-fully-funded",
+        "count": 6
+      },
+      {
+        "name": "hn-showhn",
         "count": 10
       },
       {
@@ -2510,13 +2491,13 @@
         "count": 10
       },
       {
+        "name": "hn-llm",
+        "count": 8
+      },
+      {
         "name": "osv-recent",
         "count": 0,
         "failed": true
-      },
-      {
-        "name": "hn-fully-funded",
-        "count": 6
       },
       {
         "name": "verge-tech",
@@ -2528,16 +2509,16 @@
         "failed": true
       },
       {
+        "name": "hn-bugbounty",
+        "count": 8
+      },
+      {
         "name": "hn-vuln",
         "count": 8
       },
       {
         "name": "tool-releases",
         "count": 6
-      },
-      {
-        "name": "hn-llm",
-        "count": 8
       },
       {
         "name": "hn-startup",
@@ -2548,15 +2529,7 @@
         "count": 8
       },
       {
-        "name": "hn-semiconductor",
-        "count": 8
-      },
-      {
         "name": "hn-hardware",
-        "count": 8
-      },
-      {
-        "name": "hn-privacy",
         "count": 8
       },
       {
@@ -2564,7 +2537,11 @@
         "count": 8
       },
       {
-        "name": "hn-climate",
+        "name": "hn-semiconductor",
+        "count": 8
+      },
+      {
+        "name": "hn-privacy",
         "count": 8
       },
       {
@@ -2572,7 +2549,15 @@
         "count": 8
       },
       {
+        "name": "hn-climate",
+        "count": 8
+      },
+      {
         "name": "hn-robotics",
+        "count": 8
+      },
+      {
+        "name": "hn-typescript",
         "count": 8
       },
       {
@@ -2584,15 +2569,11 @@
         "count": 8
       },
       {
-        "name": "hn-typescript",
+        "name": "hn-openai",
         "count": 8
       },
       {
         "name": "hn-linux",
-        "count": 8
-      },
-      {
-        "name": "hn-openai",
         "count": 8
       },
       {
@@ -2640,12 +2621,12 @@
         "count": 273
       },
       {
-        "name": "google-news-id",
-        "count": 40
-      },
-      {
         "name": "github-search",
         "count": 114
+      },
+      {
+        "name": "google-news-id",
+        "count": 40
       },
       {
         "name": "google-news",
@@ -2657,562 +2638,562 @@
       },
       {
         "name": "bluesky-matrix",
-        "count": 636
+        "count": 635
       }
     ],
     "health": {
       "usgs-earthquakes": {
         "ok": true,
         "count": 10,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hacker-news-top": {
         "ok": true,
         "count": 15,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "bluesky-student discount": {
         "ok": true,
         "count": 7,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "bluesky-free credits": {
+        "ok": true,
+        "count": 2,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "bluesky-bug bounty": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "bluesky-free credits": {
-        "ok": true,
-        "count": 3,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "bluesky-scholarship": {
         "ok": true,
-        "count": 1,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "count": 2,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "bluesky-beasiswa": {
         "ok": true,
         "count": 7,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "hn-scholarships": {
-        "ok": true,
-        "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "bluesky-diskon": {
-        "ok": true,
-        "count": 7,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "bluesky-lowongan kerja": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
-      "bluesky-gempa bumi": {
-        "ok": true,
-        "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "bluesky-startup indonesia": {
+      "bluesky-diskon": {
         "ok": true,
         "count": 7,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "bluesky-IHSG": {
         "ok": true,
         "count": 5,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "bluesky-gempa bumi": {
+        "ok": true,
+        "count": 8,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "bluesky-startup indonesia": {
+        "ok": true,
+        "count": 7,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "bluesky-LPDP": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "bluesky-kuliah gratis": {
         "ok": true,
         "count": 7,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "hn-funding": {
-        "ok": true,
-        "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "bluesky-fully funded scholarship": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "bluesky-scholarship deadline": {
         "ok": true,
         "count": 7,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hacker-news-frontpage": {
         "ok": true,
         "count": 10,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "bluesky-LLM release": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "bluesky-data breach": {
-        "ok": true,
-        "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "bluesky-zero-day": {
-        "ok": true,
-        "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "bluesky-CVE": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "bluesky-data breach": {
+        "ok": true,
+        "count": 8,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "bluesky-zero-day": {
+        "ok": true,
+        "count": 8,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "cisa-kev": {
         "ok": true,
         "count": 12,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hf-models": {
         "ok": true,
         "count": 12,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hf-papers": {
         "ok": true,
         "count": 10,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
-      "devto-latest": {
-        "ok": true,
-        "count": 15,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "lobsters-hottest": {
-        "ok": true,
-        "count": 12,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "npm-recent": {
-        "ok": true,
-        "count": 12,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "arbeitnow-jobs": {
-        "ok": true,
-        "count": 12,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "github-advisories": {
-        "ok": true,
-        "count": 12,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "github-indonesia-repos": {
-        "ok": true,
-        "count": 7,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "openrouter-new-models": {
+      "hn-funding": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "pypi-recent": {
-        "ok": true,
-        "count": 10,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "github-trending-repos": {
-        "ok": true,
-        "count": 15,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hn-indonesia": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "devto-latest": {
+        "ok": true,
+        "count": 15,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "lobsters-hottest": {
+        "ok": true,
+        "count": 12,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "github-advisories": {
+        "ok": true,
+        "count": 12,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "npm-recent": {
+        "ok": true,
+        "count": 12,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "hn-scholarships": {
+        "ok": true,
+        "count": 8,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "github-indonesia-repos": {
+        "ok": true,
+        "count": 7,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "openrouter-new-models": {
+        "ok": true,
+        "count": 8,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "arbeitnow-jobs": {
+        "ok": true,
+        "count": 12,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "pypi-recent": {
+        "ok": true,
+        "count": 10,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "github-trending-repos": {
+        "ok": true,
+        "count": 15,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "jobicy-jobs": {
         "ok": true,
         "count": 15,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "tldr-ai": {
-        "ok": true,
-        "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "tldr-tech": {
-        "ok": true,
-        "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "crypto-movers": {
-        "ok": true,
-        "count": 3,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "remoteok-jobs": {
         "ok": true,
         "count": 12,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "tldr-tech": {
+        "ok": true,
+        "count": 8,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "tldr-ai": {
+        "ok": true,
+        "count": 8,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "crypto-movers": {
+        "ok": true,
+        "count": 4,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "bbc-tech": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "bbc-world": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "ars-technica": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "wired-ai": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "techcrunch": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "remotive-jobs": {
         "ok": true,
         "count": 13,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hf-spaces": {
         "ok": true,
         "count": 10,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hf-datasets": {
         "ok": true,
         "count": 10,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "usgs-significant": {
         "ok": true,
         "count": 6,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "hn-bugbounty": {
-        "ok": true,
-        "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "hn-showhn": {
-        "ok": true,
-        "count": 10,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "openalex-recent": {
         "ok": true,
         "count": 10,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "hn-fully-funded": {
+        "ok": true,
+        "count": 6,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "hn-showhn": {
+        "ok": true,
+        "count": 10,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hf-daily-papers": {
         "ok": true,
         "count": 10,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "hn-llm": {
+        "ok": true,
+        "count": 8,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "osv-recent": {
         "ok": false,
         "count": 0,
         "lastOkIso": null,
-        "consecutiveFailures": 21
-      },
-      "hn-fully-funded": {
-        "ok": true,
-        "count": 6,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
+        "consecutiveFailures": 22
       },
       "verge-tech": {
         "ok": true,
         "count": 0,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "sec-filings": {
         "ok": false,
         "count": 0,
         "lastOkIso": null,
-        "consecutiveFailures": 29
+        "consecutiveFailures": 30
+      },
+      "hn-bugbounty": {
+        "ok": true,
+        "count": 8,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
       },
       "hn-vuln": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "tool-releases": {
         "ok": true,
         "count": 6,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "hn-llm": {
-        "ok": true,
-        "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hn-startup": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hn-open-source": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "hn-semiconductor": {
-        "ok": true,
-        "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hn-hardware": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "hn-privacy": {
-        "ok": true,
-        "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hn-rust": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
-      "hn-climate": {
+      "hn-semiconductor": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "hn-privacy": {
+        "ok": true,
+        "count": 8,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hn-space": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "hn-climate": {
+        "ok": true,
+        "count": 8,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hn-robotics": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "hn-quantum": {
-        "ok": true,
-        "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "hn-android": {
-        "ok": true,
-        "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hn-typescript": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
-      "hn-linux": {
+      "hn-quantum": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "hn-android": {
+        "ok": true,
+        "count": 8,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hn-openai": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "hn-linux": {
+        "ok": true,
+        "count": 8,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hn-education": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hn-jobs": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hf-pipe-text-generation": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hf-pipe-image-classification": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hf-pipe-audio-classification": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hf-pipe-summarization": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hf-pipe-translation": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "hf-pipe-depth-estimation": {
         "ok": true,
         "count": 8,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "openalex-topics": {
         "ok": true,
         "count": 30,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "arxiv-ai": {
         "ok": true,
         "count": 90,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "rss-bundle": {
         "ok": true,
         "count": 273,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
-        "consecutiveFailures": 0
-      },
-      "google-news-id": {
-        "ok": true,
-        "count": 40,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "github-search": {
         "ok": true,
         "count": 114,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
+        "consecutiveFailures": 0
+      },
+      "google-news-id": {
+        "ok": true,
+        "count": 40,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "google-news": {
         "ok": true,
         "count": 160,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "mastodon-matrix": {
         "ok": true,
         "count": 300,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       },
       "bluesky-matrix": {
         "ok": true,
-        "count": 636,
-        "lastOkIso": "2026-12-19T19:46:28.931Z",
+        "count": 635,
+        "lastOkIso": "2026-12-19T22:58:20.570Z",
         "consecutiveFailures": 0
       }
     },
     "sensorRegistry": {
       "registered": 800,
-      "polledThisRun": 642,
+      "polledThisRun": 643,
       "rssFeeds": 259,
-      "rssInSlice": 101,
+      "rssInSlice": 102,
       "blueskyQueries": 242,
       "mastodonSensors": 120,
       "githubQueries": 40,
@@ -3223,6 +3204,6 @@
       "openalexTerms": 6,
       "baseTasks": 62
     },
-    "fingerprint": "924e72b1"
+    "fingerprint": "f07335ca"
   }
 }
